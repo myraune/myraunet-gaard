@@ -1,239 +1,190 @@
 import type { Metadata } from "next";
-import {
-  ButtonLink,
-  CtaBand,
-  FactList,
-  PageHero,
-  Section,
-  SectionHead,
-} from "@/components/site/Bits";
-import { site } from "@/lib/content";
+import Link from "next/link";
+import Gallery from "@/components/site/Gallery";
 
 export const metadata: Metadata = {
-  title: "Familiebedriften og RÅGO",
-  description:
-    "Hanne og Gustav Myraune driver Myraunet Gård på Frosta. I 2014 ble kufjøset bygget om til pakkesentral, og RÅGO, merkevaren til Trondheims Kjøkkenhage AS, så dagens lys.",
+  title: "Familien og RÅGO",
+  description: "Hanne og Gustav Myraune driver Myraunet Gård med selskapslokaler, jordbruk og RÅGO, matkasser med grønnsaker fra Frosta pakket i det gamle fjøset.",
   alternates: { canonical: "/familiebedriften" },
-  openGraph: {
-    title: "Familiebedriften og RÅGO | Myraunet Gård",
-    description:
-      "Hanne og Gustav Myraune driver Myraunet Gård på Frosta. RÅGO leverer sesongbaserte matkasser i Trondheimsregionen.",
-    url: "/familiebedriften",
-    images: ["/lovable-uploads/hanne-gustav-vegetables.jpeg"],
-  },
 };
-
-const raagoFacts = [
-  { label: "Etablert", value: "2014, på Myraunet Gård" },
-  { label: "Selskap", value: "Trondheims Kjøkkenhage AS" },
-  { label: "Lansering", value: "Trøndersk Matfestival" },
-  { label: "Leverer til", value: "Trondheimsregionen" },
-];
-
-const gallery = [
-  {
-    src: "/lovable-uploads/raago-hero.avif",
-    alt: "Gustav med en RÅGO-kasse full av grønnsaker i pakkesentralen",
-  },
-  {
-    src: "/lovable-uploads/raago-packing.webp",
-    alt: "Pakking av grønnsakskasser på samlebåndet i pakkesentralen",
-  },
-  {
-    src: "/lovable-uploads/raago-business-2.avif",
-    alt: "Tre medarbeidere bærer ferdigpakkede kasser ut av pakkerommet",
-  },
-  {
-    src: "/lovable-uploads/raago-extra-3.avif",
-    alt: "Ferdige matkasser klare til levering, sortert etter innhold",
-  },
-  {
-    src: "/lovable-uploads/raago-business-4.avif",
-    alt: "Kasser lastes inn i varebilen før leveringsruta",
-  },
-  {
-    src: "/lovable-uploads/raago-extra-2.avif",
-    alt: "RÅGO-varebilen lastet med grønnsakskasser",
-  },
-  {
-    src: "/lovable-uploads/raago-extra-6.avif",
-    alt: "Hanne og Gustav høster bønner på åkeren",
-  },
-  {
-    src: "/lovable-uploads/raago-extra-1.avif",
-    alt: "Gustav ser til maisplantene ute på jordet",
-  },
-  {
-    src: "/lovable-uploads/raago-business-3.avif",
-    alt: "Smaksprøver til publikum på matfestival",
-  },
-  {
-    src: "/lovable-uploads/raago-business-5.avif",
-    alt: "RÅGO-disk med grønnsaker i butikk, merket Smaker fra Trøndelag",
-  },
-  {
-    src: "/lovable-uploads/raago-extra-5.avif",
-    alt: "Utlevering av matkasser til kunder ved bilen",
-  },
-  {
-    src: "/lovable-uploads/raago-extra-4.avif",
-    alt: "Levering av matkasse på døra hos en kunde",
-  },
-  {
-    src: "/lovable-uploads/raago-team.jpg",
-    alt: "Teamet bak RÅGO samlet i pakkesentralen",
-  },
-  {
-    src: "/lovable-uploads/raago-business-7.avif",
-    alt: "Matlaging med sesongens grønnsaker foran kamera",
-  },
-  {
-    src: "/lovable-uploads/raago-farm-scene.webp",
-    alt: "Gårdstunet på Frosta en vinterdag",
-  },
-  {
-    src: "/lovable-uploads/raago-business-1.avif",
-    alt: "Varebilen utenfor pakkesentralen i snøvær",
-  },
-];
 
 export default function FamiliebedriftenPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Familiebedriften"
-        title="Hanne og Gustav driver gården, jorda og RÅGO"
-        lead="Selskapslokaler i den gamle driftsbygningen, tradisjonelt jordbruk på jordene, og en pakkesentral i det som var kufjøset."
-        image="/lovable-uploads/hanne-gustav-vegetables.jpeg"
-        alt="Hanne og Gustav Myraune med grønnsakskasser foran varebilen"
-      />
-
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
-          <div>
-            <p className="font-serif text-2xl font-light leading-[1.45] text-foreground md:text-[1.85rem]">
-              Myraunet Gård ligger midt i Frosta, kjent som Trondheims
-              kjøkkenhage. Her har det vært husdyr og grønnsaker i generasjoner.
+      <section className="phero">
+        <div className="wrap">
+          <div className="top">
+            <div>
+              <svg className="ic" aria-hidden="true"><use href="#i-tun"></use></svg>
+              <p className="eyebrow">Familiebedriften</p>
+              <h1>Selskap, jord og råvarer på samme gård</h1>
+            </div>
+            <div className="side">
+              <p>
+                På Myraunet gård har jorda forsørget mange generasjoner. I dag driver Hanne og Gustav selskapslokalene, åkrene og RÅGO herfra.
+              </p>
+              <Link className="btn" href="/kontakt">Sjekk dato for selskap</Link>
+            </div>
+          </div>
+          <div className="photo">
+            <img src="/img/hanne-gustav-gronnsaker.jpg" alt="Hanne og Gustav med kasser av grønnsaker foran bilen" />
+          </div>
+        </div>
+      </section>
+      <section className="reveal">
+        <div className="wrap intro">
+          <p className="eyebrow">Røtter og drift</p>
+          <div className="body">
+            <p className="lead">Myraunet gård ligger midt på Frosta, kjent som Trondheims kjøkkenhage.</p>
+            <p>
+              Her har det vært husdyr og grønnsaker i generasjoner. Driftsbygningen er rehabilitert til selskapslokaler, mens tunet og åkerlappene fortsatt er daglig arbeidsplass. Vi dyrker blant annet potet, gulrot og utvalgte sesonggrønnsaker, og samarbeider tett med andre produsenter på Frosta.
             </p>
-            <div className="mt-7 space-y-5 text-base leading-[1.75] text-muted-foreground md:text-lg">
-              <p>
-                I dag driver ekteparet {site.drivers} gården videre. Den gamle
-                driftsbygningen er rehabilitert til selskapslokaler, mens
-                gårdstunet og åkerlappene fortsatt er daglig arbeidsplass.
-              </p>
-              <p>
-                Vi dyrker blant annet potet, gulrot og utvalgte sesonggrønnsaker,
-                og samarbeider tett med andre produsenter på Frosta.
-              </p>
-            </div>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/historie" variant="soft">
-                Gårdens historie fra 1557
-              </ButtonLink>
-            </div>
-          </div>
-
-          <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[420px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/lovable-uploads/02e53cf1-81be-43b0-acda-0603c8aabe14.png"
-              alt="Myraunet Gård omgitt av jordene på Frosta"
-              className="h-full w-full object-cover"
-            />
           </div>
         </div>
-      </Section>
-
-      <Section tone="muted">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <div className="relative aspect-[4/3] overflow-hidden lg:order-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/lovable-uploads/raago-packing.webp"
-              alt="Pakking av grønnsakskasser i pakkesentralen som en gang var kufjøs"
-              className="h-full w-full object-cover"
-            />
+      </section>
+      <section className="paper reveal">
+        <div className="wrap split">
+          <div className="img">
+            <img src="/img/raago-pakking.jpg" alt="Pakking av grønnsakskasser i pakkesentralen i det gamle fjøset" loading="lazy" />
           </div>
-
-          <div className="lg:order-1">
-            <SectionHead
-              eyebrow="2014"
-              title="Fra kufjøs til pakkesentral"
-              lead="Hanne og Gustav gjorde en enkel idé til handling: koble lokale råvarer direkte til folk."
-            />
-            <div className="mt-7 space-y-5 text-base leading-[1.75] text-muted-foreground md:text-lg">
+          <div className="body">
+            <p className="eyebrow" style={{ margin: "0" }}>2014</p>
+            <h2>Fra fjøs til pakkesentral</h2>
+            <p>
+              I 2014 gjorde Hanne og Gustav en enkel idé til handling: koble lokale råvarer direkte til folk. Det gamle kufjøset ble bygget om til kjølelager og pakkesentral, og RÅGO ble til.
+            </p>
+            <p>
+              Samtidig utviklet de gården videre som møteplass. Resultatet er et sted der selskap, jord og råvarer henger naturlig sammen.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="reveal">
+        <div className="wrap split rev">
+          <div className="img">
+            <img src="/img/raago-hero.jpg" alt="Gustav med en kasse grønnsaker fra RÅGO" loading="lazy" />
+          </div>
+          <div className="body">
+            <p className="eyebrow" style={{ margin: "0" }}>RÅGO</p>
+            <h2>Matkasser fra Frosta</h2>
+            <p>
+              RÅGO er merkevaren til Trondheims Kjøkkenhage AS, etablert på Myraunet gård i 2014. Konseptet er sesongbaserte matkasser med grønnsaker og lokalmat fra Frosta og resten av Trøndelag, levert hjem.
+            </p>
+            <p>
+              I sesong løfter RÅGO fram rundt 100 ulike grønnsakstyper og samarbeider med over 50 produsenter i regionen. Kassene er solide gjenbrukskasser som vaskes og desinfiseres. RÅGO leverer i Trondheimsregionen, fra Melhus og Buvika i sør til Steinkjer i nord.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="paper reveal">
+        <div className="wrap">
+          <div className="head">
+            <div>
+              <p className="eyebrow">Milepæler</p>
+              <h2>Ti år med RÅGO</h2>
+            </div>
+          </div>
+          <ul className="events">
+            <li>
+              <span className="k">2014</span>
+              <h3>Oppstart</h3>
+              <p>Lansert under Trøndersk Matfestival. De første 50 abonnementene solgt.</p>
+            </li>
+            <li>
+              <span className="k">2015</span>
+              <h3>Vekst</h3>
+              <p>Fra 150 til 600 kunder fram til 2017. Fjøset tas i bruk som pakkesentral.</p>
+            </li>
+            <li>
+              <span className="k">2018</span>
+              <h3>Bygdeutviklingsprisen</h3>
+              <p>Tildelt Bygdeutviklingsprisen for Trøndelag.</p>
+            </li>
+            <li>
+              <span className="k">2019</span>
+              <h3>Gasellebedrift</h3>
+              <p>Kåret til Gasellebedrift fire år på rad, 2019 til 2022.</p>
+            </li>
+            <li>
+              <span className="k">2022</span>
+              <h3>Bærekraftsprisen</h3>
+              <p>Bærekraftsprisen på Trøndersk Matfestival.</p>
+            </li>
+            <li>
+              <span className="k">2024</span>
+              <h3>Ti år</h3>
+              <p>Ti år med RÅGO, og stabil drift.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section className="reveal">
+        <div className="wrap">
+          <div className="head">
+            <div>
+              <p className="eyebrow">I bilder</p>
+              <h2>Fra pakking til levering</h2>
+            </div>
+          </div>
+          <Gallery
+            items={[
+              {"w": "w6", "src": "/img/raago-team.jpg", "alt": "RÅGO-teamet med grønnsaker i pakkesentralen"},
+              {"w": "w6", "src": "/img/raago-aker.jpg", "alt": "Hanne og Gustav i grønnsaksåkeren"},
+              {"w": "w4", "src": "/img/raago-kasser.jpg", "alt": "Ferdigpakkede kasser med grønnsaker"},
+              {"w": "w4", "src": "/img/raago-dor.jpg", "alt": "Levering av en kasse på døra"},
+              {"w": "w4", "src": "/img/raago-stand.jpg", "alt": "RÅGO-stand med grønnsaker fra Trøndelag"},
+              {"w": "w6", "src": "/img/raago-vinter.jpg", "alt": "Varebil foran fjøset om vinteren"},
+              {"w": "w6", "src": "/img/raago-tun.jpg", "alt": "Tunet med våningshuset og det røde fjøset"}
+            ]}
+          />
+        </div>
+      </section>
+      <section className="paper reveal">
+        <div className="wrap">
+          <div className="head">
+            <div>
+              <p className="eyebrow">Spørsmål</p>
+              <h2>RÅGO og gården</h2>
+            </div>
+          </div>
+          <div className="faq">
+            <details>
+              <summary>Hvordan henger RÅGO sammen med Myraunet gård?</summary>
               <p>
-                Det gamle kufjøset ble bygget om til kjølelager og pakkesentral,
-                og RÅGO så dagens lys. Konseptet ble lansert under Trøndersk
-                Matfestival, der de første abonnementene ble solgt.
+                RÅGO er merkevaren til Trondheims Kjøkkenhage AS, etablert på gården. Gården er base for både selskapslokalene og RÅGO.
               </p>
+            </details>
+            <details>
+              <summary>Kan dere levere mat til arrangementet hos dere?</summary>
               <p>
-                Parallelt ble gården videreutviklet som møteplass. Resultatet er
-                et sted der selskap, jord og råvarer henger naturlig sammen.
+                Etter kapasitet og i sesong kan RÅGO og samarbeidspartnere bidra med lokale råvarer og servering. Dette avklares ved booking.
               </p>
+            </details>
+            <details>
+              <summary>Hva betyr sesongbasert?</summary>
+              <p>
+                Når en råvare er ute av sesong, venter vi til den er tilbake. Det gir bedre smak, mindre svinn og kortere vei fra jord til bord.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section className="reveal" style={{ paddingTop: "0" }}>
+        <div className="wrap">
+          <div className="cta">
+            <div>
+              <h2>Vil dere feire på gården?</h2>
+              <p style={{ color: "var(--mute)", marginTop: "10px" }}>
+                Send oss datoen, så svarer vi vanligvis innen 24 timer.
+              </p>
+            </div>
+            <div className="btns">
+              <Link className="btn" href="/kontakt">Sjekk dato</Link>
+              <a className="btn ghost" href="tel:+4795284333">Ring 952 84 333</a>
             </div>
           </div>
         </div>
-      </Section>
-
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
-          <div>
-            <SectionHead eyebrow="Lokalmat" title="Hva RÅGO er" />
-            <div className="mt-7 space-y-5 text-base leading-[1.75] text-muted-foreground md:text-lg">
-              <p>
-                RÅGO er merkevaren til Trondheims Kjøkkenhage AS, etablert på
-                Myraunet Gård i 2014. RÅGO leverer sesongbaserte matkasser til
-                kunder i Trondheimsregionen, og samarbeider med en rekke lokale
-                produsenter på Frosta og ellers i Trøndelag.
-              </p>
-              <p>
-                Utvalget følger årstidene. Kassene er solide gjenbrukskasser som
-                vaskes og desinfiseres mellom leveringene, og ruteplanleggingen
-                er lagt opp for færrest mulig kilometer per levering, slik at
-                råvarene kommer raskt fra jord til kjøkken.
-              </p>
-            </div>
-            <div className="mt-9">
-              <ButtonLink href="https://raago.no" variant="soft" external>
-                raago.no
-              </ButtonLink>
-            </div>
-          </div>
-
-          <div className="lg:pt-16">
-            <div className="border-t border-foreground/20">
-              <FactList items={raagoFacts} />
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      <Section tone="muted">
-        <SectionHead
-          eyebrow="Bilder"
-          title="RÅGO i praksis"
-          lead="Fra åkeren og pakkesentralen til leveringsruta."
-        />
-        <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          {gallery.map((image) => (
-            <figure key={image.src} className="relative aspect-square overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={image.src}
-                alt={image.alt}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </figure>
-          ))}
-        </div>
-      </Section>
-
-      <CtaBand
-        title="Skal dere samle folk på gården?"
-        lead="Send en uforpliktende forespørsel med dato og antall gjester, så tar vi kontakt."
-      />
+      </section>
     </>
   );
 }

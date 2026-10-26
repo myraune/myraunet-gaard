@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
-import StickyCta from "@/components/site/StickyCta";
+import Reveal from "@/components/site/Reveal";
+import { SYMBOLS } from "@/components/site/symbols";
 import { site, venues } from "@/lib/content";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const serif = Newsreader({
+  variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  axes: ["opsz"],
 });
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const sans = Instrument_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500"],
 });
 
-const heroImage = "/lovable-uploads/02e53cf1-81be-43b0-acda-0603c8aabe14.png";
+const heroImage = "/bilder/tunet-sommer.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -51,8 +52,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: heroImage,
-        width: 1600,
-        height: 1067,
+        width: 1800,
+        height: 1350,
         alt: "Myraunet Gård selskapslokaler på Frosta",
       },
     ],
@@ -78,7 +79,7 @@ const jsonLd = {
   description:
     "Opplevelsesgård på Frosta i Trøndelag med selskapslokaler for bryllup, konfirmasjon, julebord, kurs og konferanser. Registrert i Norsk Kulturarv med Olavsrosa.",
   url: site.url,
-  telephone: "+4795284333",
+  telephone: site.phoneHref.replace("tel:", ""),
   email: site.email,
   address: {
     "@type": "PostalAddress",
@@ -110,7 +111,7 @@ const jsonLd = {
     "@type": "EventVenue",
     name: venue.name,
     description: venue.lead,
-    url: `${site.url}/lokaler/${venue.slug}`,
+    url: `${site.url}/lokaler#${venue.slug}`,
   })),
 };
 
@@ -120,18 +121,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="nb" className={`${cormorant.variable} ${montserrat.variable}`}>
-      <body className="min-h-screen bg-background pb-[76px] antialiased lg:pb-0">
-        <a
-          href="#innhold"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-        >
-          Hopp til innhold
-        </a>
+    <html lang="nb" className={`${serif.variable} ${sans.variable}`}>
+      <body>
+        <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+          <defs dangerouslySetInnerHTML={{ __html: SYMBOLS }} />
+        </svg>
+        <noscript>
+          <style>{".reveal{opacity:1;transform:none}"}</style>
+        </noscript>
+        <a className="skip" href="#innhold">Hopp til innhold</a>
         <Header />
         <main id="innhold">{children}</main>
         <Footer />
-        <StickyCta />
+        <Reveal />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -1,242 +1,290 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import {
-  Banner,
-  ButtonLink,
-  CtaBand,
-  Eyebrow,
-  PageHero,
-  Photo,
-  Section,
-  SectionHead,
-  wrap,
-} from "@/components/site/Bits";
-import VenueCard from "@/components/site/VenueCard";
-import EventGrid from "@/components/site/EventGrid";
-import PriceTable from "@/components/site/PriceTable";
-import FaqList from "@/components/site/FaqList";
-import MapBlock from "@/components/site/MapBlock";
-import DateCheck from "@/components/site/DateCheck";
-import WeekendTimeline from "@/components/site/WeekendTimeline";
-import LodgingBar from "@/components/site/LodgingBar";
-import {
-  faqs,
-  galleryCategories,
-  galleryImages,
-  home,
-  otherOccasions,
-  venues,
-  visit,
-} from "@/lib/content";
+import Link from "next/link";
+import Gallery from "@/components/site/Gallery";
 
 export const metadata: Metadata = {
+  title: { absolute: "Myraunet Gård - Selskapslokaler på Frosta i Trøndelag" },
+  description: "Myraunet Gård på Frosta. Selskapslokaler i gamle gårdsbygninger for bryllup, selskap, julebord, kurs og fotografering.",
   alternates: { canonical: "/" },
 };
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.q,
-    acceptedAnswer: { "@type": "Answer", text: faq.a },
-  })),
-};
-
-/** Ett bilde per kategori, så mosaikken viser hele bredden i galleriet. */
-const mosaic = galleryCategories
-  .filter((category) => category.id !== "alle")
-  .flatMap((category) => galleryImages.find((image) => image.category === category.id) ?? []);
-
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <PageHero
-        eyebrow={home.hero.eyebrow}
-        title={home.hero.title}
-        lead={home.hero.lead}
-        image={home.hero.image}
-        alt={home.hero.alt}
-        priority
-      >
-        <ButtonLink href="/arrangement/bryllup">Bryllup på gården</ButtonLink>
-        <ButtonLink href="/lokaler" variant="soft">
-          Se lokalene
-        </ButtonLink>
-        <ButtonLink href={visit.href} variant="soft">
-          {visit.button}
-        </ButtonLink>
-      </PageHero>
-
-      <section className="py-2 md:py-3">
-        <div className={wrap}>
-          <Banner tone="sage">
-            <div className="grid gap-8 lg:grid-cols-[0.7fr_1.6fr] lg:items-end lg:gap-16">
-              <div>
-                <Eyebrow>{home.dateCheck.eyebrow}</Eyebrow>
-                <h2 className="mt-3 font-serif text-2xl font-light text-foreground md:text-3xl">
-                  {home.dateCheck.title}
-                </h2>
-              </div>
-              <DateCheck anledning="Arrangement" />
-            </div>
-          </Banner>
+      <section className="cover">
+        <img src="/bilder/tunet-sommer.jpg" alt="Tunet mellom de røde bygningene en sommerdag, gjester ved langbord" fetchPriority="high" />
+        <div className="cover-in">
+          <svg className="t" viewBox="0 0 198.56 71.29" aria-hidden="true">
+            <use href="#tegning-tykk"></use>
+          </svg>
+          <h1>
+            <svg className="s" viewBox="0 0 797.2 146.0" role="img" aria-label="Myraunet Gård">
+              <use href="#skrift"></use>
+            </svg>
+          </h1>
+          <p className="since">Selskapslokaler på Frosta, siden 1557</p>
+          <a className="btn lys" href="#velkommen">Se gården</a>
         </div>
       </section>
-
-      <LodgingBar />
-
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-          <div>
-            <Eyebrow>{home.about.eyebrow}</Eyebrow>
-            <p className="mt-6 font-serif text-2xl font-light leading-[1.45] text-foreground md:text-[1.85rem]">
-              {home.about.lead}
-            </p>
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-              {home.about.body}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/historie" variant="soft">
-                Gårdens historie
-              </ButtonLink>
-              <ButtonLink href="/familiebedriften" variant="soft">
-                Familiebedriften
-              </ButtonLink>
+      <section id="velkommen" className="welcome">
+        <div className="wrap">
+          <h2>Feir på et gårdstun som har stått her siden 1557.</h2>
+          <p>
+            Gildesalen, Grisehuset og Stabburet ligger rundt ett tun på Frosta. Dere leier lokalet, tar med egen mat og drikke, og festen har ingen sluttid.
+          </p>
+          <form className="quick" action="/kontakt" method="get">
+            <select name="type" aria-label="Anledning">
+              <option>Bryllup</option>
+              <option>Konfirmasjon eller selskap</option>
+              <option>Julebord</option>
+              <option>Kurs eller konferanse</option>
+              <option>Foto eller film</option>
+            </select>
+            <input type="date" name="dato" aria-label="Dato" />
+            <button className="btn" type="submit">Sjekk dato</button>
+          </form>
+          <div className="usp">
+            <div>
+              <svg className="ic" aria-hidden="true"><use href="#i-vielse"></use></svg>
+              <div><b>Bryllupshelg kr 7 000</b><span>Fredag til søndag, inkl. rengjøring</span></div>
+            </div>
+            <div>
+              <svg className="ic" aria-hidden="true"><use href="#i-julebord"></use></svg>
+              <div><b>Ingen sluttid</b><span>Festen varer så lenge dere vil</span></div>
+            </div>
+            <div>
+              <svg className="ic" aria-hidden="true"><use href="#i-langbord"></use></svg>
+              <div><b>Egen mat og drikke</b><span>Kjøkkenet følger med</span></div>
+            </div>
+            <div>
+              <svg className="ic" aria-hidden="true"><use href="#i-parkering"></use></svg>
+              <div><b>120 gjester</b><span>Og parkering til over 100 biler</span></div>
             </div>
           </div>
-
-          <dl className="grid content-start gap-4 sm:grid-cols-3 lg:grid-cols-1">
-            {home.keyNumbers.map((item) => (
-              <div key={item.label} className="rounded-3xl bg-tint-cream px-7 py-6">
-                <dt className="font-serif text-4xl font-light text-primary md:text-5xl">
-                  {item.value}
-                </dt>
-                <dd className="mt-2 text-sm text-muted-foreground">{item.label}</dd>
+        </div>
+      </section>
+      <section className="reveal">
+        <div className="wrap">
+          <div className="head">
+            <div>
+              <p className="eyebrow">Hva skal dere feire?</p>
+              <h2>Ett tun, mange anledninger</h2>
+            </div>
+          </div>
+          <div className="occ">
+            <Link className="big" href="/bryllup">
+              <img src="/img/gildesalen-dekket-bred.jpg" alt="Gildesalen dekket til bryllup" loading="lazy" />
+              <div className="tx">
+                <svg className="ic" aria-hidden="true"><use href="#i-vielse"></use></svg>
+                <h3>Bryllup</h3>
+                <p>Hele helga, vielse på tunet og middag i Gildesalen.</p>
               </div>
-            ))}
-          </dl>
-        </div>
-      </Section>
-
-      <Section id="lokaler">
-        <SectionHead
-          eyebrow={home.venues.eyebrow}
-          title={home.venues.title}
-          lead={home.venues.lead}
-        />
-        <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-3">
-          {venues.map((venue) => (
-            <VenueCard key={venue.slug} venue={venue} />
-          ))}
-        </div>
-        <div className="mt-12">
-          <ButtonLink href="/lokaler">Se alle lokaler</ButtonLink>
-        </div>
-      </Section>
-
-      <Section id="arrangement" tone="muted">
-        <SectionHead
-          eyebrow={home.events.eyebrow}
-          title={home.events.title}
-          lead={home.events.lead}
-        />
-        <div className="mt-12">
-          <EventGrid />
-        </div>
-        <p className="mt-10 text-sm leading-relaxed text-muted-foreground">
-          Også holdt her: {otherOccasions.join(", ").toLowerCase()}.
-        </p>
-      </Section>
-
-      <Section>
-        <SectionHead
-          eyebrow={home.wedding.eyebrow}
-          title={home.wedding.title}
-          lead={home.wedding.lead}
-        />
-        <div className="mt-12">
-          <WeekendTimeline />
-        </div>
-        <div className="mt-12">
-          <ButtonLink href="/arrangement/bryllup" variant="soft">
-            {home.wedding.link}
-          </ButtonLink>
-        </div>
-      </Section>
-
-      <Section tone="sage">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-          <div>
-            <SectionHead
-              eyebrow={home.prices.eyebrow}
-              title={home.prices.title}
-              lead={home.prices.lead}
-            />
-            <div className="mt-8">
-              <ButtonLink href="/priser" variant="soft">
-                Hele prislisten
-              </ButtonLink>
-            </div>
-          </div>
-          <PriceTable withNotes={false} />
-        </div>
-      </Section>
-
-      <Section>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead
-            eyebrow={home.gallery.eyebrow}
-            title={home.gallery.title}
-            lead={home.gallery.lead}
-          />
-          <ButtonLink href="/galleri" variant="soft">
-            Se hele galleriet
-          </ButtonLink>
-        </div>
-        <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          {mosaic.map((image, index) => (
-            <Link
-              key={image.src}
-              href="/galleri"
-              className={`group relative aspect-square overflow-hidden rounded-2xl md:rounded-3xl ${
-                index === 0 ? "col-span-2 row-span-2" : ""
-              }`}
-            >
-              <Photo
-                src={image.src}
-                alt={image.alt}
-                className="transition-transform duration-700 group-hover:scale-[1.04]"
-              />
             </Link>
-          ))}
+            <Link href="/selskap">
+              <img src="/bilder/gildesalen-langbord.jpg" alt="Langbord med markblomster" loading="lazy" />
+              <div className="tx">
+                <svg className="ic" aria-hidden="true"><use href="#i-langbord"></use></svg>
+                <h3>Selskap</h3>
+                <p>Konfirmasjon og familiefest.</p>
+              </div>
+            </Link>
+            <Link href="/julebord">
+              <img src="/bilder/tun-vinter.jpg" alt="Tunet i snø med lysslynger" loading="lazy" />
+              <div className="tx">
+                <svg className="ic" aria-hidden="true"><use href="#i-julebord"></use></svg>
+                <h3>Julebord</h3>
+                <p>Tømmervegger og snø på tunet.</p>
+              </div>
+            </Link>
+            <Link href="/bedrift">
+              <img src="/bilder/gildesalen-sal.jpg" alt="Gildesalen med tømmervegger" loading="lazy" />
+              <div className="tx">
+                <svg className="ic" aria-hidden="true"><use href="#i-stabbur"></use></svg>
+                <h3>Kurs og konferanse</h3>
+                <p>Lunsj i Stabburet.</p>
+              </div>
+            </Link>
+            <Link href="/foto-og-film">
+              <img src="/bilder/hovedhuset-trapp.jpg" alt="Steintrappen opp til våningshuset" loading="lazy" />
+              <div className="tx">
+                <svg className="ic" aria-hidden="true"><use href="#i-kamera"></use></svg>
+                <h3>Foto og film</h3>
+                <p>Lei gården som location.</p>
+              </div>
+            </Link>
+          </div>
         </div>
-      </Section>
-
-      <Section tone="muted">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
-          <SectionHead eyebrow={home.faq.eyebrow} title={home.faq.title} />
-          <div>
-            <FaqList limit={5} />
-            <div className="mt-10">
-              <ButtonLink href="/priser" variant="soft">
-                Priser og vilkår
-              </ButtonLink>
+      </section>
+      <section className="reveal" style={{ paddingTop: "0" }}>
+        <div className="wrap paint">
+          <img className="blend" src="/gemini/tunet-akvarell.jpg" alt="Akvarell av tunet på Myraunet Gård: våningshuset, låven, stabburet og treet" loading="lazy" />
+          <div className="body">
+            <p className="eyebrow" style={{ margin: "0" }}>Velkommen</p>
+            <p className="lead">Vi driver gården sammen og har gjort den klar for de store dagene.</p>
+            <p>
+              Alt ligger samlet rundt tunet: Gildesalen til middagen, Grisehuset til de mindre selskapene, Stabburet til lunsj og pauser, og plenen til vielsen.
+            </p>
+            <p className="eyebrow" style={{ margin: "0" }}>Hanne og Gustav</p>
+          </div>
+        </div>
+      </section>
+      <section className="paper reveal">
+        <div className="wrap">
+          <div className="head">
+            <div>
+              <p className="eyebrow">Lokaler</p>
+              <h2>Tre hus rundt ett tun</h2>
+            </div>
+            <p>Lei ett lokale eller begge. Stabburet er med som rom for lunsj og pauser.</p>
+          </div>
+          <div className="halls">
+            <Link className="hall" href="/lokaler#gildesalen" style={{ textDecoration: "none" }}>
+              <div className="img">
+                <img src="/bilder/gildesalen-sal.jpg" alt="Gildesalen pyntet med hvite stoltrekk og tømmervegger" loading="lazy" />
+              </div>
+              <h3>Gildesalen</h3>
+              <p>Den store salen, med tømmervegger og runde stolper.</p>
+              <dl>
+                <dt>Størrelse</dt>
+                <dd>180 kvm</dd>
+                <dt>Gjester</dt>
+                <dd>ca. 120</dd>
+                <dt>Pris</dt>
+                <dd>kr 4 000</dd>
+              </dl>
+            </Link>
+            <Link className="hall" href="/lokaler#grisehuset" style={{ textDecoration: "none" }}>
+              <div className="img">
+                <img src="/bilder/grisehuset.jpg" alt="Grisehuset med bord satt opp i hestesko" loading="lazy" />
+              </div>
+              <h3>Grisehuset</h3>
+              <p>Det mindre lokalet, levert ferdig vasket.</p>
+              <dl>
+                <dt>Størrelse</dt>
+                <dd>80 kvm</dd>
+                <dt>Gjester</dt>
+                <dd>ca. 35</dd>
+                <dt>Pris</dt>
+                <dd>kr 2 500</dd>
+              </dl>
+            </Link>
+            <Link className="hall" href="/lokaler#stabburet" style={{ textDecoration: "none" }}>
+              <div className="img">
+                <img src="/bilder/stabburet.jpg" alt="Det røde stabburet" loading="lazy" />
+              </div>
+              <h3>Stabburet</h3>
+              <p>Det gamle stabburet, brukt som lunsj- eller pauserom.</p>
+              <dl>
+                <dt>Bruk</dt>
+                <dd>Lunsj og pauser</dd>
+              </dl>
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section className="reveal">
+        <div className="wrap">
+          <div className="head">
+            <div>
+              <p className="eyebrow">Slik booker dere</p>
+              <h2>Tre steg til datoen er deres</h2>
+            </div>
+          </div>
+          <div className="steps">
+            <div>
+              <span className="n">1</span>
+              <h3>Sjekk datoen</h3>
+              <p>Send oss dato og anledning. Vi svarer vanligvis innen 24 timer.</p>
+            </div>
+            <div>
+              <span className="n">2</span>
+              <h3>Kom og se gården</h3>
+              <p>Vi viser dere rundt i lokalene og på tunet før dere bestemmer dere.</p>
+            </div>
+            <div>
+              <span className="n">3</span>
+              <h3>Datoen er deres</h3>
+              <p>Dere ordner mat, pynt og program selv, og vi er en telefon unna.</p>
             </div>
           </div>
         </div>
-      </Section>
-
-      <Section>
-        <MapBlock />
-      </Section>
-
-      <CtaBand />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      </section>
+      <section className="paper reveal">
+        <div className="wrap line">
+          <div>
+            <p className="eyebrow">Brukerrekka</p>
+            <h2>22 brukere siden 1557</h2>
+            <p style={{ color: "var(--mute)", margin: "16px 0 22px", maxWidth: "36ch" }}>
+              Fra Torger Myrum til Hanne og Gustav. Kirka eide jorda til 1832, siden har gården gått i slekta.
+            </p>
+            <Link className="btn ghost" href="/historie#brukerrekka">Se hele rekka</Link>
+          </div>
+          <ol>
+            <li className="now"><span>2013–</span>Hanne Askestad Myraune og Gustav Myraune</li>
+            <li><span>1982–2012</span>Kjersti Sannes Myraune og Lars Myraune</li>
+            <li><span>1941–1982</span>Julianne Sandvik Myraunet og Gustav Johan Myraunet</li>
+            <li><span>1913–1941</span>Dina Storset Myraunet og Lars Myraunet</li>
+            <li className="more"><span></span>17 brukere til</li>
+            <li><span>1557–1559</span>Torger Myrum</li>
+          </ol>
+        </div>
+      </section>
+      <section className="reveal">
+        <div className="wrap split rev">
+          <div className="img">
+            <img src="/img/hanne-gustav-gronnsaker.jpg" alt="Hanne og Gustav med kasser av grønnsaker" loading="lazy" />
+          </div>
+          <div className="body">
+            <p className="eyebrow" style={{ margin: "0" }}>Familiebedriften</p>
+            <h2>Gården lever fortsatt</h2>
+            <p>
+              Hanne og Gustav driver både selskapslokalene og RÅGO, matkassene med grønnsaker fra Frosta som pakkes i det gamle fjøset.
+            </p>
+            <Link className="btn ghost" href="/familiebedriften" style={{ justifySelf: "start" }}>
+              Familien og RÅGO
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section className="reveal">
+        <div className="wrap">
+          <div className="head">
+            <div>
+              <p className="eyebrow">Galleri</p>
+              <h2>Fra gården</h2>
+            </div>
+          </div>
+          <Gallery
+            items={[
+              {"w": "w6", "src": "/img/tun-arrangement.jpg", "alt": "Gjester og telt på tunet"},
+              {"w": "w6", "src": "/img/gildesalen-bord-6.jpg", "alt": "Bord med blomster i Gildesalen"},
+              {"w": "w3", "src": "/bilder/detalj-blomster.jpg", "alt": "Markblomster i vase på et trebord"},
+              {"w": "w3", "src": "/img/stemning.jpg", "alt": "Dekket bord mot tømmervegg"},
+              {"w": "w3", "src": "/bilder/tunet-sommer.jpg", "alt": "Gjester ved langbord på tunet"},
+              {"w": "w3", "src": "/img/detalj-vase.jpg", "alt": "Vase med blomster og glass"}
+            ]}
+          />
+          <p style={{ marginTop: "22px" }}>
+            <Link className="btn ghost" href="/galleri">Se alle bildene</Link>
+          </p>
+        </div>
+      </section>
+      <section className="reveal" style={{ paddingTop: "0" }}>
+        <div className="wrap">
+          <div className="cta">
+            <div>
+              <h2>Kom og se gården</h2>
+              <p style={{ color: "var(--mute)", marginTop: "10px" }}>
+                Vi viser dere gjerne rundt før dere bestemmer dere.
+              </p>
+            </div>
+            <div className="btns">
+              <Link className="btn" href="/kontakt">Sjekk dato</Link>
+              <a className="btn ghost" href="tel:+4795284333">Ring 952 84 333</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

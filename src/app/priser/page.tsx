@@ -1,124 +1,79 @@
 import type { Metadata } from "next";
-import {
-  ButtonLink,
-  CtaBand,
-  PageHero,
-  Section,
-  SectionHead,
-} from "@/components/site/Bits";
-import PriceTable from "@/components/site/PriceTable";
-import FaqList from "@/components/site/FaqList";
-import { priserPage, site, venues } from "@/lib/content";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: priserPage.metaTitle,
-  description: priserPage.metaDescription,
+  title: "Priser",
+  description: "Priser for leie av Myraunet Gård: bryllupshelg kr 7 000, Gildesalen kr 4 000, Grisehuset kr 2 500, begge lokaler kr 5 000.",
   alternates: { canonical: "/priser" },
 };
-
-function ScopeList({
-  label,
-  items,
-  strong = false,
-}: {
-  label: string;
-  items: string[];
-  strong?: boolean;
-}) {
-  return (
-    <div>
-      <p
-        className={`text-[11px] font-medium uppercase tracking-[0.18em] ${
-          strong ? "text-primary" : "text-muted-foreground"
-        }`}
-      >
-        {label}
-      </p>
-      <ul className="mt-5 divide-y divide-foreground/10 border-t border-foreground/10">
-        {items.map((item) => (
-          <li
-            key={item}
-            className={`py-4 text-base ${strong ? "text-foreground/85" : "text-muted-foreground"}`}
-          >
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 export default function PriserPage() {
   return (
     <>
-      <PageHero {...priserPage.hero} priority />
-
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-          <div>
-            <SectionHead {...priserPage.list} />
-            <div className="mt-8">
-              <ButtonLink href="/kontakt">Send forespørsel</ButtonLink>
+      <section className="phero">
+        <div className="wrap">
+          <div className="top">
+            <div>
+              <p className="eyebrow">Priser</p>
+              <h1>Enkle priser</h1>
+            </div>
+            <div className="side">
+              <p>Dere leier lokalet og tar med egen mat og drikke. Alle priser er inkludert mva.</p>
             </div>
           </div>
-          <PriceTable />
         </div>
-      </Section>
-
-      <Section tone="muted">
-        <SectionHead eyebrow={priserPage.scope.eyebrow} title={priserPage.scope.title} />
-        <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-16">
-          <ScopeList label={priserPage.scope.includedLabel} items={priserPage.included} strong />
-          <ScopeList label={priserPage.scope.extraLabel} items={priserPage.notIncluded} />
-        </div>
-      </Section>
-
-      <Section>
-        <SectionHead {...priserPage.capacity} />
-        <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
-          {venues.map((venue) => (
-            <div key={venue.slug} className="rounded-3xl bg-tint-sage p-8">
-              <h3 className="font-serif text-2xl font-light text-foreground">
-                {venue.name}
-              </h3>
-              <p className="mt-4 font-serif text-3xl font-light text-primary">
-                {venue.price}
-              </p>
-              {venue.priceNote && (
-                <p className="mt-2 text-sm text-muted-foreground">{venue.priceNote}</p>
-              )}
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                {venue.lead}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section tone="muted">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
-          <SectionHead eyebrow={priserPage.terms.eyebrow} title={priserPage.terms.title} />
+      </section>
+      <section className="reveal" style={{ paddingTop: "clamp(40px,5vw,60px)" }}>
+        <div className="wrap prices">
           <div>
-            <FaqList />
-            <p className="mt-8 text-sm text-muted-foreground">
-              Er noe uklart, ring{" "}
-              <a href={site.phoneHref} className="text-primary hover:underline">
-                {site.phone}
-              </a>{" "}
-              eller send en e-post til{" "}
-              <a
-                href={`mailto:${site.email}`}
-                className="text-primary hover:underline"
-              >
-                {site.email}
-              </a>
-              .
-            </p>
+            <p className="eyebrow">Leie</p>
+            <h2>Lokaler</h2>
+          </div>
+          <table>
+            <tr>
+              <td>Bryllupshelg<small>Fredag til søndag, inkl. rengjøring</small></td>
+              <td>kr 7 000</td>
+            </tr>
+            <tr>
+              <td>Gildesalen<small>kr 6 000 ved 3 dager eller mer</small></td>
+              <td>kr 4 000</td>
+            </tr>
+            <tr>
+              <td>Grisehuset<small>Ferdig vasket</small></td>
+              <td>kr 2 500</td>
+            </tr>
+            <tr>
+              <td>Begge lokaler</td>
+              <td>kr 5 000</td>
+            </tr>
+            <tr>
+              <td>Rengjøring<small>Gildesalen / Grisehuset</small></td>
+              <td>kr 1 000 / 500</td>
+            </tr>
+            <tr>
+              <td>Kjøkkenhjelp</td>
+              <td>kr 300 per time</td>
+            </tr>
+            <tr>
+              <td>Foto og film<small>Halv eller hel dag</small></td>
+              <td>Etter avtale</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+      <section className="reveal" style={{ paddingTop: "0" }}>
+        <div className="wrap">
+          <div className="cta">
+            <div>
+              <h2>Klar til å sjekke datoen?</h2>
+            </div>
+            <div className="btns">
+              <Link className="btn" href="/kontakt">Sjekk dato</Link>
+              <a className="btn ghost" href="tel:+4795284333">Ring 952 84 333</a>
+            </div>
           </div>
         </div>
-      </Section>
-
-      <CtaBand title={priserPage.cta.title} lead={priserPage.cta.lead} />
+      </section>
     </>
   );
 }

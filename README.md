@@ -3,28 +3,33 @@
 Nettsted for Myraunet Gård på Frosta i Trøndelag: selskapslokaler, arrangement,
 priser, gårdshistorie og familiebedriften bak RÅGO.
 
-- Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind v3
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript, ren CSS i `src/app/globals.css`
+- Fonter: Newsreader + Instrument Sans. Logo og ikoner er SVG-symboler i `src/components/site/symbols.ts`
 - Dev: `npm run dev -- --port 3024`
-- Prod: myraunet.no (per september 2026 serverer domenet fortsatt den gamle
-  PHP-siden, dette prosjektet er ikke satt på domenet ennå)
+- Prod: myraunet.no (domenet serverer fortsatt den gamle PHP-siden, dette
+  prosjektet er ikke satt på domenet ennå)
 
 ## Struktur
 
+Designet er portet fra den statiske final-siden i `~/dev/myraunet-inspirasjon/final`.
+
 | Rute | Innhold |
 | --- | --- |
-| `/` | Forside: hero, gården, lokaler, arrangement, priser, galleri, FAQ, kart |
-| `/lokaler` + `/lokaler/[slug]` | Gildesalen, Grisehuset, Stabburet |
-| `/arrangement` + `/arrangement/[slug]` | Bryllup, konfirmasjon, julebord, kurs og konferanse |
-| `/priser` | Full prisliste, inkludert og ikke inkludert |
-| `/galleri` | Filtrerbart galleri med lightbox |
-| `/historie` | Milepæler fra 1557 og hele brukerrekka |
+| `/` | Forside: fullskjermsbilde, hurtigskjema, anledninger, lokaler, booking, brukerrekka, galleri |
+| `/lokaler` | Gildesalen, Grisehuset, Stabburet og tunet |
+| `/bryllup`, `/selskap`, `/julebord`, `/bedrift` | Én side per anledning |
+| `/foto-og-film` | Gården som location, eget skjema |
+| `/priser` | Prisliste |
+| `/historie` | Tidslinje og hele brukerrekka |
 | `/familiebedriften` | Hanne og Gustav, RÅGO |
-| `/kontakt` | Forespørselsskjema, kontaktinfo, kart |
+| `/galleri`, `/overnatting`, `/kontakt` | Galleri med lightbox, overnatting på Frosta, forespørsel |
 
-## Innhold er data, ikke markup
+Gamle adresser (`/arrangement/*`, `/lokaler/*`, `/for-gjester`) sendes videre i `next.config.ts`.
 
-Alle tall, priser, lokaler, arrangementstyper, FAQ og bildetekster ligger i
-`src/lib/content.ts`. Endre der, ikke i komponentene, så holder sidene seg like.
+## Innhold
+
+Kontaktinfo, menyer og lokalene ligger i `src/lib/content.ts`. Sideteksten
+står i hver side under `src/app`. Skjemaene sender til `/api/foresporsel`.
 
 Kilden til faktaopplysningene er den gamle myraunet.no (lokaler, priser per
 20.04.2020, gårdshistorien og brukerrekka). Ikke legg til påstander som ikke
