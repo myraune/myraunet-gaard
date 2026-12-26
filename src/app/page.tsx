@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Gallery from "@/components/site/Gallery";
+import Segl from "@/components/site/Segl";
 
 export const metadata: Metadata = {
   title: { absolute: "Myraunet Gård - Selskapslokaler på Frosta i Trøndelag" },
@@ -124,7 +125,10 @@ export default function HomePage() {
             <p>
               Alt ligger samlet rundt tunet: Gildesalen til middagen, Grisehuset til de mindre selskapene, Stabburet til lunsj og pauser, og plenen til vielsen.
             </p>
-            <p className="eyebrow" style={{ margin: "0" }}>Hanne og Gustav</p>
+            <div className="signatur">
+              <Segl className="segl-stempel" />
+              <p className="eyebrow" style={{ margin: "0" }}>Hanne og Gustav</p>
+            </div>
           </div>
         </div>
       </section>
@@ -215,7 +219,7 @@ export default function HomePage() {
             <p className="eyebrow">Brukerrekka</p>
             <h2>22 brukere siden 1557</h2>
             <p style={{ color: "var(--mute)", margin: "16px 0 22px", maxWidth: "36ch" }}>
-              Fra Torger Myrum til Hanne og Gustav. Kirka eide jorda til 1832, siden har gården gått i slekta.
+              Fra Torger Myrum til Hanne og Gustav. Slekta som driver gården i dag, kom hit i 1874.
             </p>
             <Link className="btn ghost" href="/historie#brukerrekka">Se hele rekka</Link>
           </div>
@@ -223,7 +227,7 @@ export default function HomePage() {
             <li className="now"><span>2013–</span>Hanne Askestad Myraune og Gustav Myraune</li>
             <li><span>1982–2012</span>Kjersti Sannes Myraune og Lars Myraune</li>
             <li><span>1941–1982</span>Julianne Sandvik Myraunet og Gustav Johan Myraunet</li>
-            <li><span>1913–1941</span>Dina Storset Myraunet og Lars Myraunet</li>
+            <li><span>1913–1941</span>Dina Størset Myraunet og Lars Myraunet</li>
             <li className="more"><span></span>17 brukere til</li>
             <li><span>1557–1559</span>Torger Myrum</li>
           </ol>

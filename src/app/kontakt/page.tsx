@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import InquiryForm from "@/components/site/InquiryForm";
+import Norgeskart, { reisetider } from "@/components/site/Norgeskart";
 
 export const metadata: Metadata = {
   title: "Kontakt",
@@ -41,18 +42,23 @@ export default async function KontaktPage({
         </div>
       </section>
       <section className="reveal">
-        <div className="wrap split">
+        <div className="wrap finnfram">
           <div className="body">
             <p className="eyebrow" style={{ margin: "0" }}>Finn fram</p>
-            <h2>Kvamdalsvegen 355, 7633 Frosta</h2>
-            <p>Parkering for over 100 biler på gården.</p>
+            <h2>Midt i Trøndelag, lett å komme til</h2>
+            <p>Kvamdalsvegen 355, 7633 Frosta. Parkering for over 100 biler på gården.</p>
             <a className="btn ghost" style={{ justifySelf: "start" }} href="https://www.google.com/maps/search/?api=1&query=Kvamdalsvegen+355,+7633+Frosta" rel="noopener" target="_blank">
               Åpne i kart
             </a>
           </div>
-          <div>
-            <img className="blend" src="/gemini/tunet-akvarell.jpg" alt="Akvarell av tunet på Myraunet Gård: våningshuset, låven, stabburet og treet" loading="lazy" />
-          </div>
+          <Norgeskart />
+          <ul className="reiser">
+            {reisetider.map((r) => (
+              <li key={r.hvordan}>
+                <b>{r.tid}</b> {r.hvordan}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

@@ -3,7 +3,7 @@
   --bg:#fbfaf5; --paper:#f3f1e8; --ink:#1c1c1a; --mute:#6b6a64; --line:rgba(28,28,26,.12);
   --red:#8e2a22;
   --serif:var(--font-serif),"Newsreader",Georgia,serif; --sans:var(--font-sans),"Instrument Sans",system-ui,sans-serif;
-  --w:1180px; --gut:clamp(16px,4vw,40px);
+  --w:1560px; --gut:clamp(16px,4vw,40px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -25,10 +25,12 @@ section{padding:clamp(80px,11vw,140px) 0}
 header{position:sticky;top:0;z-index:20;background:rgba(251,250,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
 header.scrolled{border-color:var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+/* Tre kolonner: menyen står midt på siden også når logoen er skjult over forsidebildet */
+@media (min-width:901px){.bar{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}.bar .brand{grid-column:1;justify-self:start}.bar nav{grid-column:2}.bar .btn{grid-column:3;justify-self:end}}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
 .brand .t{width:96px;height:auto}
 .brand .s{width:150px;height:auto}
-nav{display:flex;gap:30px;font-size:14px}
+nav{display:flex;gap:clamp(16px,2.2vw,30px);font-size:14px;white-space:nowrap}
 nav a{text-decoration:none;color:var(--mute)}
 nav a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font:500 14px var(--sans);text-decoration:none;border:0;cursor:pointer}
@@ -332,15 +334,14 @@ img.blend{mix-blend-mode:multiply;border-radius:0;-webkit-mask-image:radial-grad
 /* ---- forside: fullskjermsbilde ---- */
 header.home{position:fixed;left:0;right:0;background:transparent;backdrop-filter:none;color:#fbfaf5;transition:background .3s,color .3s,border-color .3s}
 header.home .brand{color:#fbfaf5}
+header.home:not(.scrolled) .brand{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 header.home nav a{color:rgba(251,250,245,.85)}
 header.home nav a:hover{color:#fff}
 header.home .btn{background:transparent;color:#fbfaf5;box-shadow:inset 0 0 0 1px rgba(251,250,245,.6)}
 header.home .menu summary{color:#fbfaf5;box-shadow:inset 0 0 0 1px rgba(251,250,245,.6)}
 header.home .menu .panel{color:var(--ink)}
-header.home .brand .t,header.home .brand .s{opacity:0;transition:opacity .3s}
 header.home.scrolled{background:rgba(251,250,245,.94);backdrop-filter:blur(8px);color:var(--ink)}
 header.home.scrolled .brand{color:var(--ink)}
-header.home.scrolled .brand .t,header.home.scrolled .brand .s{opacity:1}
 header.home.scrolled nav a{color:var(--mute)}
 header.home.scrolled .btn{background:var(--ink);color:var(--bg);box-shadow:none}
 header.home.scrolled .menu summary{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
@@ -365,3 +366,88 @@ header.home.scrolled .menu summary{color:var(--ink);box-shadow:inset 0 0 0 1px v
 /* hopp til innhold */
 .skip{position:absolute;left:-9999px;top:16px;z-index:60;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px}
 .skip:focus{left:16px}
+
+/* Finn fram: kart over Norge + reisetider */
+.finnfram{display:grid;grid-template-columns:1fr minmax(300px,440px) 1fr;gap:clamp(28px,4vw,60px);align-items:center}
+.finnfram .body{display:grid;gap:18px}
+.finnfram .body p{color:var(--mute)}
+.norgeskart{width:100%;height:auto;color:#5c6b3c;overflow:visible}
+.norgeskart text{font-family:var(--serif);fill:var(--ink)}
+.norgeskart .gard{font-size:54px;paint-order:stroke;stroke:var(--bg);stroke-width:14px;stroke-linejoin:round}
+.reiser{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.reiser li{font:300 clamp(19px,1.8vw,23px)/1.4 var(--serif);padding-left:22px;position:relative}
+.reiser li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.reiser b{font-weight:400}
+@media (max-width:900px){.finnfram{grid-template-columns:1fr}.norgeskart{max-width:300px;margin:0 auto}}
+
+/* Slekta på historiesiden */
+.historie section{padding:clamp(48px,5vw,76px) 0}
+.historie h2{font-size:clamp(30px,3vw,42px);margin-bottom:28px}
+.historie .eyebrow{margin-bottom:12px}
+.historie [id]{scroll-margin-top:60px}
+.topp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,72px);align-items:center}
+.historie .topp{padding:clamp(24px,3vw,44px) 0}
+.topp h1{text-wrap:balance;font-size:clamp(38px,4.6vw,68px);line-height:1.04}
+.topp p:not(.eyebrow){color:var(--mute);max-width:46ch;margin:20px 0 24px}
+.topp img{width:100%;height:auto}
+.hopp{display:flex;flex-wrap:wrap;gap:10px}
+.tid .years{grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 24px;margin:0}
+.tid .years div{display:block;padding-top:14px}
+.tid .years b{display:block;font-size:26px;margin-bottom:10px;white-space:nowrap}
+.tid .years p{font-size:15px;line-height:1.5}
+.foto-rad{display:flex;gap:10px;align-items:flex-start}
+.foto{display:block;min-width:0;padding:0;border:0;background:none;border-radius:5px;overflow:hidden;cursor:zoom-in}
+.foto img{display:block;width:100%;height:auto;transition:transform .6s ease}
+.foto:hover img{transform:scale(1.03)}
+.foto:focus-visible,.viser button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.ledd{display:grid;gap:40px}
+.ledd ol{list-style:none;margin:0;padding:0;display:flex;gap:24px}
+.ledd li{min-width:0}
+.ledd h3{font-size:22px;line-height:1.2;margin:16px 0 8px}
+.ledd h3 span{display:block;color:var(--red);font-size:28px;line-height:1.1}
+.ledd p{color:var(--mute);font-size:15px;line-height:1.55;max-width:62ch}
+.nekrolog{display:flex;gap:24px;align-items:center;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.nekrolog img{display:block;width:150px;height:150px;object-fit:cover;object-position:top;border-radius:5px}
+.nekrolog .q{font:300 clamp(20px,2vw,28px)/1.35 var(--serif);max-width:46ch;margin-bottom:10px}
+.nekrolog .src,.historie .kilde{color:var(--mute);font-size:13px}
+.nekrolog .src a{text-decoration:underline;text-underline-offset:3px}
+.fotoalbum{display:grid;gap:10px}
+.historie .kilde{margin-top:14px}
+.viser{max-width:96vw}
+.viser[open]{display:grid;justify-items:center;gap:12px}
+.viser>img{max-height:82vh}
+.viser .linje{display:flex;align-items:center;gap:10px;color:#fbfaf5;width:100%}
+.viser .linje p{flex:1;text-align:center;margin:0}
+.viser button{min-height:44px;padding:0 16px;border:1px solid rgba(251,250,245,.4);border-radius:999px;background:transparent;color:inherit;font:500 14px var(--sans);cursor:pointer}
+.historie .ark{max-width:none;padding:clamp(24px,3vw,44px)}
+.historie .ark h2{margin-bottom:0}
+.historie .ark .sub{max-width:80ch;margin-bottom:20px}
+.historie .ark .periods{margin-bottom:20px}
+.tiar h3{font-size:24px;margin:32px 0 14px}
+.historie .fam{grid-template-columns:minmax(0,.6fr) minmax(0,1fr)}
+@media (min-width:1000px){
+  /* Bredden på hvert ledd følger bildeformatet, så bildene i en rad blir like høye uten å beskjæres. */
+  .historie .ark ol{columns:4;column-gap:36px}
+  .historie .ark li{grid-template-columns:22px 84px 1fr;font-size:14px;padding:9px 0}
+}
+@media (max-width:999px){
+  .topp .wrap{grid-template-columns:1fr}
+  .tid .years{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ledd{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
+  .ledd ol{display:contents}
+  .historie .fam{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .ledd{grid-template-columns:1fr}
+  .fotoalbum{display:block;columns:2;column-gap:10px}
+  .fotoalbum .foto-rad{display:contents}
+  .fotoalbum .foto{width:100%;margin-bottom:10px;break-inside:avoid}
+  .nekrolog{align-items:flex-start}
+  .nekrolog img{width:96px;height:120px}
+}
+
+/* Seglet: tunet i ring (Segl.tsx) */
+.flogo .segl{width:min(240px,60vw);height:auto;color:var(--red)}
+.signatur{display:flex;align-items:center;gap:18px}
+.segl-stempel{width:96px;height:auto;flex:none;color:var(--red);transform:rotate(-8deg)}
+

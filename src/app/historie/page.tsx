@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Bildeviser from "@/components/site/Bildeviser";
 
 export const metadata: Metadata = {
   title: "Historie",
@@ -7,36 +8,126 @@ export const metadata: Metadata = {
   alternates: { canonical: "/historie" },
 };
 
+type Bilde = { fil: string; b: number; h: number; alt: string; tekst?: string };
+
+const slekta: { ar: string; navn: string; tekst: string; bilder: Bilde[] }[] = [
+  {
+    ar: "1874",
+    navn: "Gunnar og Mette",
+    tekst: "Gunnar Andreassen (1841–1933) vokste opp på ytre Hovdal, som sønn av Karen og Andreas. Han giftet seg med Mette Larsdatter Rekkebo (1845–1927). Broren Johan Arnt hadde hatt Myraunet siden 1868, og i 1874 kjøpte Gunnar og Mette gården. De tok gårdsnavnet som etternavn.",
+    bilder: [{ fil: "slekta/gunnar-og-mette", b: 786, h: 416, alt: "Gunnar og Mette Myraunet som gamle, foran et bord med planter", tekst: "Gunnar og Mette" }],
+  },
+  {
+    ar: "1913",
+    navn: "Lars og Dina",
+    tekst: "Sønnen Lars (1873–1940) kjøpte gården av foreldrene og drev den sammen med Dina Størset (1876–1951).",
+    bilder: [
+      { fil: "slekta/lars", b: 593, h: 855, alt: "Portrett av Lars Myraunet som ung", tekst: "Lars" },
+      { fil: "slekta/dina", b: 588, h: 855, alt: "Portrett av Dina Myraunet", tekst: "Dina" },
+    ],
+  },
+  {
+    ar: "1941",
+    navn: "Gustav Johan og Julianne",
+    tekst: "Gustav Johan (1917–1984) overtok året etter at faren døde. Samme år giftet han seg med Julianne Sandvik (1913–1998), og de drev gården i over 40 år. Bildet er fra omkring 1953.",
+    bilder: [{ fil: "slekta/gustav-familie-1953", b: 1007, h: 653, alt: "Gustav Myraunet med familien på plenen foran hovedhuset", tekst: "Gustav med familien, omkring 1953" }],
+  },
+  {
+    ar: "1982",
+    navn: "Lars og Kjersti",
+    tekst: "Lars Myraune og Kjersti Sannes Myraune drev gården i 30 år. Lars var også ordfører på Frosta og stortingsrepresentant. Her er de med barna.",
+    bilder: [{ fil: "slekta/lars-kjersti-barna", b: 988, h: 665, alt: "Lars og Kjersti Myraune med barna, i bunad og med gamle gårdsredskaper", tekst: "Lars og Kjersti med barna" }],
+  },
+  {
+    ar: "2013",
+    navn: "Gustav og Hanne",
+    tekst: "Gustav Myraune og Hanne Askestad Myraune driver gården i dag, med selskapslokalene og RÅGO.",
+    bilder: [{ fil: "/img/hanne-gustav-gronnsaker", b: 980, h: 653, alt: "Hanne og Gustav Myraune med kasser av grønnsaker foran bilen", tekst: "Hanne og Gustav med kasser fra RÅGO" }],
+  },
+  {
+    ar: "I dag",
+    navn: "Familien Myraune",
+    tekst: "Familien samlet i Sør-Frankrike. To fettere mangler på bildet.",
+    bilder: [{ fil: "slekta/familien-i-dag", b: 1024, h: 768, alt: "Familien Myraune samlet på en terrasse i Sør-Frankrike", tekst: "Familien samlet i Sør-Frankrike" }],
+  },
+  {
+    ar: "Neste",
+    navn: "Andreas og Magnus",
+    tekst: "Andreas og Magnus er de eldste barna til Hanne og Gustav, og neste generasjon på Myraunet.",
+    bilder: [{ fil: "slekta/andreas-og-magnus", b: 614, h: 768, alt: "Andreas Myraune i dress og Magnus Myraune i uniform", tekst: "Andreas til venstre, Magnus til høyre" }],
+  },
+];
+
+const album: Bilde[][] = [
+  [
+    { fil: "slekta/11-stor-gruppe-ved-doera", b: 1200, h: 893, alt: "Stor gruppe samlet foran inngangsdøra" },
+    { fil: "slekta/15-seks-i-atelier", b: 918, h: 1358, alt: "Familien til Gunnar Myraunet, tre sittende og tre stående, fotografert foran et malt bakteppe", tekst: "Familien til Gunnar Myraunet" },
+    { fil: "slekta/08-familie-paa-trappa", b: 1073, h: 1400, alt: "Familie med tre barn på trappa" },
+    { fil: "slekta/01-fire-ved-grunnmuren", b: 837, h: 1324, alt: "To kvinner, en mann og et lite barn ved grunnmuren" },
+    { fil: "slekta/12-eldre-med-barn-paa-fanget", b: 983, h: 1310, alt: "Eldre kvinne med et barn på fanget" },
+    { fil: "slekta/09-mann-med-barnevogn", b: 1033, h: 1349, alt: "Lars Myraunet med Gustav i barnevogn", tekst: "Lars med Gustav" },
+    { fil: "slekta/07-par-i-atelier", b: 871, h: 1400, alt: "Dina og Lars Myraunet fotografert i atelier", tekst: "Dina og Lars" },
+  ],
+  [
+    { fil: "slekta/06-tre-i-hestevogn", b: 1130, h: 734, alt: "Lars og Bergitte i hestevogn på et tun, sammen med en tredje person", tekst: "Lars og Bergitte i vogna" },
+    { fil: "slekta/05-mann-med-foll", b: 1156, h: 786, alt: "Mann med føll foran en driftsbygning" },
+    { fil: "slekta/myraunet-1950", b: 1007, h: 676, alt: "Hovedhuset, låven og stabburet på Myraunet, med hesjer på jordet", tekst: "Myraunet omkring 1950" },
+    { fil: "slekta/lars-kjorer-hoy", b: 1007, h: 719, alt: "Lars med hest og høylass på veien", tekst: "Lars kjører høy" },
+    { fil: "slekta/traktor-og-folk", b: 1007, h: 650, alt: "Voksne og barn samlet rundt en traktor på jordet", tekst: "Voksne og barn ved traktoren" },
+  ],
+];
+
+const garden: { tittel: string; bilder: Bilde[] }[] = [
+  { tittel: "Gården på 1940- og 50-tallet", bilder: [
+    { fil: "garden/1950-lia", b: 916, h: 626, alt: "Myraunet med låve og hovedhus under den skogkledde lia", tekst: "Myraunet Gård, 1940- og 50-tallet" },
+    { fil: "garden/1950-slatten", b: 732, h: 626, alt: "Gården sett fra jordet, med nyslått høy i forgrunnen", tekst: "Myraunet Gård, 1940- og 50-tallet" },
+    { fil: "garden/1950-traktor", b: 500, h: 538, alt: "Traktor med høylass foran hesjene", tekst: "Myraunet Gård, 1940- og 50-tallet" },
+    { fil: "garden/1950-ku", b: 520, h: 538, alt: "Kvinne med ei ku på beite", tekst: "Myraunet Gård, 1940- og 50-tallet" },
+    { fil: "garden/1950-hoyonn", b: 579, h: 538, alt: "Høyonn med voksne og barn ved hesja", tekst: "Myraunet Gård, 1940- og 50-tallet" },
+  ] },
+  { tittel: "Gården på 1970- og 80-tallet", bilder: [
+    { fil: "garden/1970-garden", b: 1633, h: 598, alt: "Myraunet i farger, med rød låve, hvitt hovedhus og siloer", tekst: "Myraunet Gård, 1970- og 80-tallet" },
+    { fil: "garden/1970-barn-paa-ku", b: 339, h: 516, alt: "Barn som sitter på ei ku i fjøset", tekst: "Myraunet Gård, 1970- og 80-tallet" },
+    { fil: "garden/1970-kalv", b: 325, h: 516, alt: "Kvinne som gir en kalv melk fra flaske", tekst: "Myraunet Gård, 1970- og 80-tallet" },
+    { fil: "garden/1970-fjoset", b: 382, h: 516, alt: "Kyr på bås i fjøset", tekst: "Myraunet Gård, 1970- og 80-tallet" },
+    { fil: "garden/1970-matpause", b: 440, h: 508, alt: "Matpause på jordet ved traktoren", tekst: "Myraunet Gård, 1970- og 80-tallet" },
+  ] },
+];
+
+// Ganget med 10 fordi flex-grow under 1 ikke fyller hele bredden.
+const forhold = (b: Bilde) => (10 * b.b) / b.h;
+
+function Foto({ bilde }: { bilde: Bilde }) {
+  const src = `${bilde.fil.startsWith("/") ? "" : "/bilder/"}${bilde.fil}.jpg`;
+  return (
+    <button type="button" className="foto" data-tekst={bilde.tekst ?? ""} style={{ flex: `${forhold(bilde)} 1 0` }}>
+      <img src={src} width={bilde.b} height={bilde.h} alt={bilde.alt} loading="lazy" />
+    </button>
+  );
+}
+
 export default function HistoriePage() {
   return (
-    <>
-      <section className="phero">
+    <div className="historie">
+      <section className="topp">
         <div className="wrap">
-          <div className="top">
-            <div>
-              <svg className="ic" aria-hidden="true"><use href="#i-tre"></use></svg>
-              <p className="eyebrow">Historie</p>
-              <h1>Nevnt første gang i 1557</h1>
-            </div>
-            <div className="side">
-              <p>
-                Gården het den gang Myrum. Kirka eide jorda til 1832, siden har den gått i slekta. I dag driver Hanne og Gustav den, og den bærer Olavsrosa fra Norsk Kulturarv.
-              </p>
-              <a className="btn" href="#brukerrekka">Se brukerrekka</a>
+          <div>
+            <p className="eyebrow">Historie</p>
+            <h1>Nevnt første gang i 1557</h1>
+            <p>
+              Gården het den gang Myrum. Kirka eide jorda til 1832. Slekta som driver gården i dag, kom hit fra Hovdal i 1874, og Hanne og Gustav er femte generasjon.
+            </p>
+            <div className="hopp">
+              <a className="btn" href="#slekta">Slekta</a>
+              <a className="btn ghost" href="#familiealbumet">Bildene</a>
+              <a className="btn ghost" href="#brukerrekka">Brukerrekka</a>
             </div>
           </div>
-        </div>
-      </section>
-      <section style={{ paddingTop: "clamp(40px,5vw,60px)" }}>
-        <div className="wrap">
-          <img className="blend" src="/gemini/tunet-akvarell.jpg" alt="Akvarell av tunet på Myraunet Gård: våningshuset, låven, stabburet og treet" loading="lazy" />
+          <img className="blend" src="/gemini/tunet-akvarell.jpg" alt="Akvarell av tunet på Myraunet Gård: våningshuset, låven, stabburet og treet" />
         </div>
       </section>
       <section className="paper reveal">
-        <div className="wrap hist">
-          <div className="img">
-            <img src="/bilder/historie-arkiv.jpg" alt="Gamle svart-hvitt-bilder av gården" loading="lazy" />
-          </div>
+        <div className="wrap tid">
           <div>
             <p className="eyebrow">Tidslinje</p>
             <h2>Over 450 år på samme sted</h2>
@@ -72,6 +163,10 @@ export default function HistoriePage() {
                 <p>54 dekar dyrka jord og 4 dekar dyrkbar, pluss skog til brensel.</p>
               </div>
               <div>
+                <b>1874</b>
+                <p>Gunnar og Mette kjøper Myraunet og flytter hit. Gården har vært i slekta siden.</p>
+              </div>
+              <div>
                 <b>1940-tallet</b>
                 <p>Tradisjonell gårdsdrift med storfe gjennom 1940- og 50-tallet.</p>
               </div>
@@ -95,23 +190,65 @@ export default function HistoriePage() {
           </div>
         </div>
       </section>
-      <section className="reveal">
-        <div className="wrap split rev">
-          <div className="img">
-            <img src="/img/arkiv-1970.jpg" alt="Gården og dyrene på 1970- og 80-tallet, svart-hvitt- og fargebilder" loading="lazy" />
+      <Bildeviser>
+        <section id="slekta" className="reveal">
+          <div className="wrap">
+            <p className="eyebrow">Slekta</p>
+            <h2>Fem generasjoner på Myraunet</h2>
+            <div className="ledd">
+              {[slekta.slice(0, 3), slekta.slice(3)].map((rad) => (
+                <ol key={rad[0].ar}>
+                  {rad.map((ledd) => (
+                    <li key={ledd.ar} style={{ flex: `${ledd.bilder.reduce((sum, b) => sum + forhold(b), 0)} 1 ${(ledd.bilder.length - 1) * 10}px` }}>
+                      <div className="foto-rad">
+                        {ledd.bilder.map((b) => <Foto key={b.fil} bilde={b} />)}
+                      </div>
+                      <h3><span>{ledd.ar}</span> {ledd.navn}</h3>
+                      <p>{ledd.tekst}</p>
+                    </li>
+                  ))}
+                </ol>
+              ))}
+            </div>
+            <aside className="nekrolog">
+              <a href="https://www.nb.no/items/78230c756fd592e28e3ad18408f52937">
+                <img src="/bilder/nekrolog-1933.jpg" width={760} height={1974} alt="Avisutklipp fra 1933 med overskriften Dødsfall: Gunnar Myraunet er død, 92 år gammel" loading="lazy" />
+              </a>
+              <div>
+                <p className="q">Gunnar ble 92 år. Bygdeavisa skrev at han «kunde fortelle mang ei historie fra gammal tid».</p>
+                <p className="src">
+                  <a href="https://www.nb.no/items/78230c756fd592e28e3ad18408f52937">Les Frostingen fra 22. desember 1933 hos Nasjonalbiblioteket</a>
+                </p>
+                <p className="src">Kilder: kirkebøker og folketellinger i Digitalarkivet, Frostingen 1933 og gårdshistorien på myraunet.no</p>
+              </div>
+            </aside>
           </div>
-          <div className="body">
-            <p className="eyebrow" style={{ margin: "0" }}>1970- og 80-tallet</p>
-            <h2>Dyr, fjøs og åker</h2>
-            <p>
-              Bildene fra arkivet viser gården mens den fortsatt var full av dyr. Det gamle kufjøset er i dag pakkesentral, og driftsbygningen er Gildesalen.
-            </p>
-            <Link className="btn ghost" href="/familiebedriften" style={{ justifySelf: "start" }}>
-              Familien og RÅGO
-            </Link>
+        </section>
+        <section id="familiealbumet" className="paper reveal">
+          <div className="wrap">
+            <p className="eyebrow">Fra familiealbumet</p>
+            <h2>Slekta i bilder</h2>
+            <div className="fotoalbum">
+              {album.map((rad) => (
+                <div className="foto-rad" key={rad[0].fil}>
+                  {rad.map((b) => <Foto key={b.fil} bilde={b} />)}
+                </div>
+              ))}
+            </div>
+            {garden.map((tiar) => (
+              <div className="tiar" key={tiar.tittel}>
+                <h3>{tiar.tittel}</h3>
+                <div className="fotoalbum">
+                  <div className="foto-rad">
+                    {tiar.bilder.map((b) => <Foto key={b.fil} bilde={b} />)}
+                  </div>
+                </div>
+              </div>
+            ))}
+            <p className="kilde">Trykk på et bilde for å se det stort. Bilder og navn: familiens album og Frosta historielag.</p>
           </div>
-        </div>
-      </section>
+        </section>
+      </Bildeviser>
       <section id="brukerrekka" className="reveal">
         <div className="wrap">
           <div className="ark">
@@ -219,7 +356,7 @@ export default function HistoriePage() {
               <li>
                 <span className="i">19</span>
                 <span className="y">1913–1941</span>
-                <span className="n">Dina Storset Myraunet og Lars Myraunet</span>
+                <span className="n">Dina Størset Myraunet og Lars Myraunet</span>
               </li>
               <li>
                 <span className="i">20</span>
@@ -237,7 +374,7 @@ export default function HistoriePage() {
                 <span className="n">Hanne Askestad Myraune og Gustav Myraune</span>
               </li>
             </ol>
-            <p className="src">Kilde: gårdshistorien på myraunet.no</p>
+            <p className="src">Kilde: gårdens egen liste over drivere. Folketellingen fra 1875 og Frostingen 1933 tyder på at Gunnar og Mette overtok allerede i 1874.</p>
           </div>
         </div>
       </section>
@@ -251,10 +388,10 @@ export default function HistoriePage() {
             <p className="q">
               Hanne og Gustav har drevet gården siden 2013. Kom gjerne innom og se den før dere bestemmer dere.
             </p>
-            <p className="by">Hanne Askestad Myraune og Gustav Myraune</p>
+            <Link className="btn ghost" href="/familiebedriften">Familien og RÅGO</Link>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
