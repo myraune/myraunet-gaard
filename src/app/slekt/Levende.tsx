@@ -165,23 +165,26 @@ export default function Levende({ topp, personer, historie, bilder }: { topp: Sl
     setOppe(ny);
   }
 
-  // Begynner med paret på toppen midt i kartet, og gir kartet piltastene.
-  useLayoutEffect(() => {
+  /** Viser paret på toppen midt i kartet, med så mange forfedre over seg som det er plass til. */
+  function midtstill() {
     const r = rulle.current;
-    const rot = r?.querySelector(".rot > .par");
-    if (!r || !rot) return;
+    const rot = r?.querySelector(".rot > .par"), tre = r?.querySelector(".topp-ul");
+    if (!r || !rot || !tre) return;
     const a = r.getBoundingClientRect(), b = rot.getBoundingClientRect();
     r.scrollLeft += b.left + b.width / 2 - (a.left + a.width / 2);
-    r.focus({ preventScroll: true });
-  }, []);
+    r.scrollTop += b.top - a.top - Math.min(44 + b.top - tre.getBoundingClientRect().top, a.height * 0.45);
+  }
+
+  useLayoutEffect(() => rulle.current?.focus({ preventScroll: true }), []);
 
   // Treet endrer størrelse når en gren åpnes. Vi flytter kartet etter, så knappen blir liggende under pekeren.
   // Åpnes forfedre, får knappen likevel synke så mye at de nye kortene synes.
+  // Uten en knapp i treet er siden nettopp åpnet, eller hele treet er åpnet eller lukket. Da begynner vi på midten.
   useLayoutEffect(() => {
     const t = trykket.current, r = rulle.current;
     const knapp = t && r?.querySelector(t.hvem);
     trykket.current = null;
-    if (!t || !knapp || !r) return;
+    if (!t || !knapp || !r) return midtstill();
     const k = knapp.getBoundingClientRect(), ramme = r.getBoundingClientRect();
     r.scrollLeft += k.left + k.width / 2 - t.x;
     const plass = knapp.matches('.opp[aria-expanded="true"]') ? Math.max(t.y, Math.min(ramme.top + 230, ramme.bottom - 60)) : t.y;
@@ -249,7 +252,7 @@ export default function Levende({ topp, personer, historie, bilder }: { topp: Sl
       <div className="wrap">
         <h2>Slekta fra 1700-tallet til i dag</h2>
         <p className="ingress">
-          Dra med musa eller bruk piltastene for å flytte deg i treet. Trykk på et kort med «i» for å lese notatet. Grå kort er de som er døde. Vi vet om minst {medNavn(topp) + utenNavn(topp)} etterkommere av Gunnar og Mette som lever i dag, og har navnet på {medNavn(topp)}. Dødslistene på nett stopper i 2017.
+          Dra treet dit du vil, eller bruk piltastene. Trykk på et kort med «i» for å lese notatet. Grå kort er de som er døde. Vi vet om minst {medNavn(topp) + utenNavn(topp)} etterkommere av Gunnar og Mette som lever i dag, og har navnet på {medNavn(topp)}. Dødslistene på nett stopper i 2017.
         </p>
         <div className="styring">
           <button type="button" className="btn ghost" disabled={lukket.size === 0 && medForeldre.every((n) => oppe.has(n))} onClick={() => { setLukket(new Set()); setOppe(new Set(medForeldre)); }}>Åpne alle grener</button>
@@ -263,6 +266,7 @@ export default function Levende({ topp, personer, historie, bilder }: { topp: Sl
               <ul className="topp-ul"><Ledd p={topp} sti="0" f={f} /></ul>
             </div>
           </div>
+          <button type="button" className="midten" onClick={midtstill}>Til midten</button>
           {valgt && <Notat valgt={valgt} personer={personer} historie={historie} bilder={bilder} lukk={lukkNotat} />}
         </div>
       </div>

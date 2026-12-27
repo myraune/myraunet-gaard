@@ -58,11 +58,14 @@
   .styring button:disabled{opacity:.45;cursor:default}
   .kartflate{position:relative;margin-top:24px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
   .rulle{height:min(82svh,900px);overflow:auto;container-type:inline-size;cursor:grab;padding:0 8px;overscroll-behavior-x:contain}
+  .midten{position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:22px;background:var(--bg);color:var(--ink);font:400 15px var(--sans);cursor:pointer}
+  .midten:hover{background:var(--ink);color:var(--bg)}
   .rulle:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:8px}
   .rulle.drar{cursor:grabbing;user-select:none}
   .rulle.drar *{cursor:grabbing}
-  /* Kortene er så brede som treet tillater. --n er antall kort i bredden. */
-  .stamtre{--strek:rgba(28,28,26,.42);--g:6px;--w:clamp(84px,(100cqw - 1px)/var(--n) - var(--g),150px);--ned:26px;width:max-content;min-width:100%;padding:44px 0 40px}
+  /* Luften rundt treet gjør at det kan dras i alle retninger, også når alt får plass.
+     Kortene er så brede som treet tillater. --n er antall kort i bredden. */
+  .stamtre{--strek:rgba(28,28,26,.42);--g:6px;--w:clamp(84px,(100cqw - 1px)/var(--n) - var(--g),150px);--ned:26px;width:max-content;min-width:100%;box-sizing:content-box;padding:min(42svh,460px) 60cqw}
   .stamtre ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center}
   .stamtre li{position:relative}
   /* luften ligger på kortene, ikke på hvert ledd, ellers vokser treet for hver generasjon */
