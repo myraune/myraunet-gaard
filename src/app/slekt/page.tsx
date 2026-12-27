@@ -20,22 +20,22 @@ const album = [
 export default async function SlektPage() {
   if (!(await innlogget())) {
     return (
-      <section className="slekt-inn">
+      <div className="slekt-side"><section className="slekt-inn">
         <div className="wrap">
           <h1>For familien</h1>
           <p>Denne siden er bare for familien. Skriv inn passordet du har fått.</p>
           <Innlogging />
         </div>
-      </section>
+      </section></div>
     );
   }
 
   const { levende, fortellinger, historie, personer, bilder } = await lesTre();
   return (
-    <div className="slekt">
+    <div className="slekt-side"><div className="slekt">
       <Bildeviser>
         <Slektstre fortellinger={fortellinger} historie={historie} personer={personer} bilder={bilder}>
-          <Levende grener={levende} />
+          <Levende topp={levende} />
         </Slektstre>
         {album.map((a) => (
           <section key={a.nr} className={a.nr === 2 ? "paper" : ""}>
@@ -64,6 +64,6 @@ export default async function SlektPage() {
           <form action={loggUt}><button className="btn ghost">Logg ut</button></form>
         </div>
       </section>
-    </div>
+    </div></div>
   );
 }

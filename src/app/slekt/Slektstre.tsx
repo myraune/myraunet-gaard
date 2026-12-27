@@ -160,7 +160,7 @@ export default function Slektstre({ fortellinger, historie, personer, bilder, ch
         <div className="wrap">
           <h2>Slik kom slekta til Myraunet</h2>
           <p className="ingress">Dette fant vi i kirkebøker, folketellinger og aviser.</p>
-          <ol className="historie">
+          <ol className="livshistorier">
             {historie.map((h) => (
               <li key={`${h.ar}-${h.nr}`}>
                 <b>{h.ar}</b>
