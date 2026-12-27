@@ -52,59 +52,97 @@
   .gruppe li p{margin-top:2px;font-size:15px}
 
   
-  /* Smal skjerm: innrykket liste. Bred skjerm: rader ovenfra og ned, med par side om side. */
-  .stamtre{--strek:rgba(28,28,26,.42);--g:8px;margin:28px 0 0}
-  .stamtre ul{list-style:none;margin:0;padding:0}
-  .stamtre li li{position:relative;padding:10px 0 0 18px}
-  .stamtre li li::before{content:"";position:absolute;left:6px;top:0;width:12px;height:34px;border:solid var(--strek);border-width:0 0 1px 1px}
-  .stamtre li li:not(:last-child)::after{content:"";position:absolute;left:6px;top:34px;bottom:0;border-left:1px solid var(--strek)}
-  .par{display:flex;gap:var(--g);position:relative}
+  /* Treet ligger i et kart man flytter seg rundt i. Forfedrene går opp fra toppen, etterkommerne ned. */
+  .levende .wrap.vid{width:100%;max-width:2000px;padding-inline:24px}
+  .styring{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .styring button:disabled{opacity:.45;cursor:default}
+  .kartflate{position:relative;margin-top:24px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .rulle{height:min(82svh,900px);overflow:auto;container-type:inline-size;cursor:grab;padding:0 8px;overscroll-behavior-x:contain}
+  .rulle:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:8px}
+  .rulle.drar{cursor:grabbing;user-select:none}
+  .rulle.drar *{cursor:grabbing}
+  /* Kortene er så brede som treet tillater. --n er antall kort i bredden. */
+  .stamtre{--strek:rgba(28,28,26,.42);--g:6px;--w:clamp(84px,(100cqw - 1px)/var(--n) - var(--g),150px);--ned:26px;width:max-content;min-width:100%;padding:44px 0 40px}
+  .stamtre ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center}
+  .stamtre li{position:relative}
+  /* luften ligger på kortene, ikke på hvert ledd, ellers vokser treet for hver generasjon */
+  .par{display:flex;justify-content:center;gap:var(--g);position:relative;padding-inline:calc(var(--g)/2)}
   .par .navn + .navn::before{content:"";position:absolute;left:calc(-1*var(--g) - 1px);top:50%;width:var(--g);border-top:1px solid var(--strek)}
-  .navn{flex:1 1 0;min-width:0;position:relative;padding:8px 6px;border:1px solid rgba(28,28,26,.28);border-radius:6px;background:#fffefb;text-align:center;text-decoration:none;color:inherit;overflow-wrap:break-word}
-  a.navn:hover{border-color:var(--ink)}
-  .navn b{display:block;font:400 16px/1.18 var(--serif)}
-  .navn small,.navn i{display:block;font:400 12.5px/1.3 var(--sans);color:var(--mute)}
+  .navn{flex:none;width:var(--w);position:relative;padding:8px 2px;border:1px solid rgba(28,28,26,.28);border-radius:6px;background:#fffefb;text-align:center;color:inherit;font:inherit;overflow-wrap:break-word}
+  .navn > *{pointer-events:none}
+  button.navn{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+  button.navn:hover,.navn[aria-expanded=true]{border-color:var(--ink)}
+  .navn[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--ink)}
+  .navn b{display:block;max-width:100%;font:400 15px/1.18 var(--serif)}
+  .navn small,.navn i{display:block;max-width:100%;font:400 12.5px/1.3 var(--sans);color:var(--mute)}
   .navn .ansikt{width:48px;height:48px;margin:0 auto 6px;font-size:19px}
+  .navn .mer{position:absolute;top:5px;right:5px;width:16px;height:16px;border-radius:50%;border:1px solid currentColor;font:500 11px/14px var(--sans);color:var(--mute)}
   .navn.borte{background:var(--paper)}
   .navn.borte span.ansikt{background:#fffefb}
   .navn.meg{border-color:var(--red)}
   .navn.ukjent{border-style:dashed;background:none;font-size:13px;line-height:1.35;color:var(--mute)}
-  .merknad{margin:6px 0 0;font-size:13px;line-height:1.35;color:var(--mute);text-align:center}
-  .styring{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-  .styring button:disabled{opacity:.45;cursor:default}
-  /* knappen sitter der streken går ned til barna */
+  .merknad{margin:6px auto 0;max-width:calc(2*var(--w));font-size:13px;line-height:1.35;color:var(--mute);text-align:center}
+  .stamtre li:not(.gift) > .merknad{max-width:var(--w)}
+  /* knappen sitter der streken går til neste ledd */
   .gren > .par{margin-bottom:16px}
   .bryter{position:absolute;z-index:1;left:50%;bottom:-15px;transform:translateX(-50%);min-width:30px;height:30px;padding:0 9px;border:1px solid var(--ink);border-radius:15px;background:var(--bg);color:var(--ink);font:500 15px/1 var(--sans);white-space:nowrap;cursor:pointer}
   .bryter::before{content:"";position:absolute;inset:-7px}
   .bryter[aria-expanded=false]{background:var(--ink);color:var(--bg)}
   .bryter:hover{border-color:var(--red)}
-  @media (max-width:899px){.navn span.ansikt{display:none}}
-  @media (min-width:900px){
-    .levende .wrap.vid{width:100%;max-width:2000px;padding-inline:24px}
-    .rulle{overflow-x:auto;container-type:inline-size;padding-bottom:20px}
-    /* Kortene er så brede som treet tillater. --n er antall kort i bredden. */
-    .stamtre{--g:6px;--w:clamp(84px,100cqw/var(--n) - var(--g) - .1px,150px);--ned:26px;width:max-content;margin-inline:auto}
-    .stamtre ul{display:flex;justify-content:center}
-    .stamtre li,.stamtre li li{padding:0;position:relative}
-    /* luften ligger på kortene, ikke på hvert ledd, ellers vokser treet for hver generasjon */
-    .par{justify-content:center;padding-inline:calc(var(--g)/2)}
-    .navn{flex:none;width:var(--w);padding-inline:2px}
-    .navn b{font-size:15px}
-    .merknad{max-width:calc(2*var(--w));margin-inline:auto}
-    .stamtre li:not(.gift) > .merknad{max-width:var(--w)}
-    .stamtre ul ul{padding-top:var(--ned);position:relative}
-    .stamtre ul ul::before{content:"";position:absolute;left:50%;top:0;height:var(--ned);border-left:1px solid var(--strek)}
-    .stamtre ul ul > li{padding-top:var(--ned)}
-    /* streken treffer den som er barn i familien, ikke ektefellen */
-    .stamtre li{--inn:50%}
-    .stamtre li.gift{--inn:calc(50% - (var(--w) + var(--g))/2)}
-    .stamtre ul ul > li::before{left:0;right:0;top:0;width:auto;height:0;border:0;border-top:1px solid var(--strek)}
-    .stamtre ul ul > li:first-child::before{left:var(--inn)}
-    .stamtre ul ul > li:last-child::before{right:calc(100% - var(--inn))}
-    .stamtre ul ul > li:only-child::before{left:var(--inn);right:50%}
-    .stamtre ul ul > li::after,.stamtre ul ul > li:not(:last-child)::after{content:"";left:var(--inn);top:0;bottom:auto;height:var(--ned);position:absolute;border-left:1px solid var(--strek)}
-    /* fra midten av paret og ned */
-    .stamtre li.harbarn.gift > .par::after{content:"";position:absolute;left:50%;top:50%;bottom:-16px;border-left:1px solid var(--strek)}
+  .bryter.opp{bottom:auto;top:-32px}
+
+  /* etterkommerne */
+  .stamtre li > ul:not(.opp){padding-top:var(--ned);position:relative}
+  .stamtre li > ul:not(.opp)::before{content:"";position:absolute;left:50%;top:0;height:var(--ned);border-left:1px solid var(--strek)}
+  .stamtre li > ul:not(.opp) > li{padding-top:var(--ned)}
+  /* streken treffer den som er barn i familien, ikke ektefellen */
+  .stamtre li{--inn:50%}
+  .stamtre li.gift{--inn:calc(50% - (var(--w) + var(--g))/2)}
+  .stamtre li > ul:not(.opp) > li::before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px solid var(--strek)}
+  .stamtre li > ul:not(.opp) > li:first-child::before{left:var(--inn)}
+  .stamtre li > ul:not(.opp) > li:last-child::before{right:calc(100% - var(--inn))}
+  .stamtre li > ul:not(.opp) > li:only-child::before{left:var(--inn);right:50%}
+  .stamtre li > ul:not(.opp) > li::after{content:"";position:absolute;left:var(--inn);top:0;height:var(--ned);border-left:1px solid var(--strek)}
+  /* fra midten av paret og ned */
+  .stamtre li.harbarn.gift > .par::after{content:"";position:absolute;left:50%;top:50%;bottom:-16px;border-left:1px solid var(--strek)}
+
+  /* forfedrene: foreldrene står over barnet sitt, og paret på toppen står under hver sin side */
+  .opphav{display:grid;grid-template-columns:1fr 1fr;width:max-content;margin-inline:auto}
+  .opphav > div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:calc(var(--w) + var(--g))}
+  .rot{display:grid;justify-content:center;position:relative}
+  .rot .par{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:0}
+  .rot .par > .navn + .navn::before{content:none}
+  .rot .par::before{content:"";position:absolute;left:25%;right:25%;top:50%;border-top:1px solid var(--strek)}
+  .rot .par::after{content:"";position:absolute;left:50%;top:50%;bottom:-16px;border-left:1px solid var(--strek)}
+  ul.opp{--ned:20px;align-items:flex-end;padding-bottom:42px;position:relative}
+  ul.opp::after{content:"";position:absolute;left:50%;bottom:0;height:42px;border-left:1px solid var(--strek)}
+  ul.opp > li{display:flex;flex-direction:column;align-items:center;padding:0 5px var(--ned)}
+  ul.opp > li::before{content:"";position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--strek)}
+  ul.opp > li:first-child::before{left:50%}
+  ul.opp > li:last-child::before{right:50%}
+  ul.opp > li::after{content:"";position:absolute;left:50%;bottom:0;height:var(--ned);border-left:1px solid var(--strek)}
+  ul.opp .kortboks{--w:124px}
+  .kortboks{position:relative}
+  .kortboks > .navn{height:100%}
+
+  /* notatet ligger over kartet, så treet kan flyttes mens det er åpent */
+  .notat{position:absolute;z-index:2;top:12px;right:12px;width:min(380px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:22px 22px 24px;background:#fffefb;border:1px solid rgba(28,28,26,.28);border-radius:8px;box-shadow:0 10px 30px rgba(28,28,26,.14)}
+  .notat:focus{outline:none}
+  .notat h3{font-size:25px;line-height:1.15;padding-right:44px}
+  .notat .rolle{color:var(--mute);font-size:15px;margin:0 44px 4px 0}
+  .notat dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0 0;font-size:15px}
+  .notat dt{color:var(--mute)}
+  .notat dd{margin:0}
+  .notat p{margin-top:12px;font-size:16px}
+  .notat h4{font:500 15px/1.3 var(--sans);margin:18px 0 4px}
+  .notat .svak{color:var(--mute);font-size:14px}
+  .notat .slekt-album{margin-top:16px}
+  .notat .lenker{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px;font-size:15px}
+  .notat .lukk{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font:400 26px/1 var(--sans);color:var(--ink);cursor:pointer}
+  @media (max-width:640px){
+    .levende .wrap.vid{padding-inline:8px}
+    .rulle{height:74svh;padding:0 8px}
+    .notat{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:62%}
   }
 
   .kilder{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:15px}

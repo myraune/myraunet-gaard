@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import type { Fortelling, Hendelse, Person, Slektsbilde } from "@/lib/slekt";
+import type { Fortelling, Hendelse, Person, Slektning, Slektsbilde } from "@/lib/slekt";
+import { Album, Kilder, levetid, linje, slektskap } from "./deler";
+import Levende from "./Levende";
 
 /** Treet starter hos Gustav og følger bare Myraune-siden. */
 const START = 2;
@@ -25,59 +27,13 @@ const lesFane = () => {
   return FANER.find(([id]) => id === h)?.[0] ?? "levende";
 };
 
-/** Hva forfaren er for Andreas og søsknene. */
-function slektskap(nr: number) {
-  const kvinne = nr % 2 === 1;
-  const ledd = Math.floor(Math.log2(nr));
-  if (ledd === 1) return kvinne ? "Mor" : "Far";
-  if (ledd === 2) return ["Farfar", "Farmor", "Morfar", "Mormor"][nr - 4];
-  if (ledd === 3) return kvinne ? "Oldemor" : "Oldefar";
-  if (ledd === 4) return kvinne ? "Tippoldemor" : "Tippoldefar";
-  return `${ledd} ledd tilbake`;
-}
-
-function levetid(p: Person) {
-  const ar = (s?: string) => s && `${/^(ca\.|etter)/.test(s) ? s.split(" ")[0] + " " : ""}${s.match(/\d{4}/)?.[0] ?? ""}`;
-  const f = ar(p.f), d = ar(p.d);
-  if (f && (d || p.dod)) return `${f}–${d ?? ""}`;
-  return f ? `født ${f}` : d ? `død ${d}` : "";
-}
-
-const linje = (dato?: string, sted?: string) => [dato, sted].filter(Boolean).join(", ");
-
 function Ansikt({ p }: { p: Person }) {
   return p.ansikt
     ? <img className="ansikt" src={`/slekt/bilde/${p.ansikt}`} alt="" width={56} height={56} />
     : <span className="ansikt" aria-hidden="true">{p.navn[0]}</span>;
 }
 
-function Kilder({ kilder }: { kilder: Person["kilder"] }) {
-  return kilder && (
-    <span className="kilder">
-      {kilder.map((k) => <a key={k.u} href={k.u} target="_blank" rel="noopener noreferrer">{k.t}</a>)}
-    </span>
-  );
-}
-
-function Album({ ids, bilder }: { ids: string[]; bilder: Record<string, Slektsbilde> }) {
-  return (
-    <div className="slekt-album">
-      {ids.map((id) => {
-        const b = bilder[id];
-        return (
-          <figure key={id} style={{ flex: `${(10 * b.b) / b.h} 1 ${(240 * b.b) / b.h}px`, maxWidth: Math.min(b.b * 1.4, (560 * b.b) / b.h) }}>
-            <button type="button" className="foto" data-tekst={b.tekst}>
-              <img src={`/slekt/bilde/${b.navn}`} alt={b.tekst} width={b.b} height={b.h} />
-            </button>
-            <figcaption>{b.tekst}</figcaption>
-          </figure>
-        );
-      })}
-    </div>
-  );
-}
-
-export default function Slektstre({ fortellinger, historie, personer, bilder, levende, album }: { levende: ReactNode; album: ReactNode; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> }) {
+export default function Slektstre({ fortellinger, historie, personer, bilder, levende, album }: { levende: Slektning; album: ReactNode; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> }) {
   const [sok, setSok] = useState("");
   const hash = useSyncExternalStore(lytt, lesHash, () => "");
 
@@ -115,7 +71,7 @@ export default function Slektstre({ fortellinger, historie, personer, bilder, le
         </nav>
       </div>
 
-      {fane === "levende" && levende}
+      {fane === "levende" && <Levende topp={levende} personer={personer} historie={historie} bilder={bilder} />}
       {fane === "bilder" && album}
 
       {fane === "forfedre" && <><section className="tre" id="tre">

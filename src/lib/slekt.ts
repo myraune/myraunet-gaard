@@ -46,7 +46,9 @@ export type Slektning = {
   antall?: number;
   /** Hva personen er for Andreas og Magnus. */
   rel?: string;
-  partner?: { navn: string; d?: string; ansikt?: string };
+  partner?: { navn: string; d?: string; ansikt?: string; person?: number };
+  /** Id i "personer", når vi vet mer enn det som står på kortet. */
+  person?: number;
   /** Toppen av en hovedgren, som kan lukkes samlet. */
   tre?: string;
   /** Leveår for dem som er døde. */
