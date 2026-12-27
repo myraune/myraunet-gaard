@@ -27,7 +27,7 @@ export default function FamiliebedriftenPage() {
             </div>
           </div>
           <div className="photo">
-            <img src="/img/hanne-gustav-gronnsaker.jpg" alt="Hanne og Gustav med kasser av grønnsaker foran bilen" />
+            <img src="/img/hanne-gustav-gronnsaker.jpg" alt="Hanne og Gustav med kasser av grønnsaker foran bilen" style={{ objectPosition: "50% 12%" }} />
           </div>
         </div>
       </section>

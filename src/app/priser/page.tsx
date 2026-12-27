@@ -29,7 +29,7 @@ export default function PriserPage() {
             <p className="eyebrow">Leie</p>
             <h2>Lokaler</h2>
           </div>
-          <table>
+          <table><tbody>
             <tr>
               <td>Bryllupshelg<small>Fredag til søndag, inkl. rengjøring</small></td>
               <td>kr 7 000</td>
@@ -58,7 +58,7 @@ export default function PriserPage() {
               <td>Foto og film<small>Halv eller hel dag</small></td>
               <td>Etter avtale</td>
             </tr>
-          </table>
+          </tbody></table>
         </div>
       </section>
       <section className="reveal" style={{ paddingTop: "0" }}>

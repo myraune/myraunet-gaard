@@ -4,7 +4,7 @@ import { useState } from "react";
 import { site } from "@/lib/content";
 
 type Kind = "selskap" | "foto";
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
 const TYPES: Record<Kind, string[]> = {
   selskap: ["Bryllup", "Konfirmasjon eller selskap", "Julebord", "Kurs eller konferanse", "Foto eller film", "Annet"],
@@ -74,7 +74,7 @@ export default function InquiryForm({
       if (json.fallback === "mailto") {
         // Ingen e-posttjeneste satt opp ennå: åpne e-postklienten med alt ferdig utfylt.
         window.location.href = mailto(data);
-        return setStatus("sent");
+        return setStatus("mailto");
       }
       setStatus("error");
     } catch {
@@ -120,10 +120,12 @@ export default function InquiryForm({
       <button className="btn" type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Sender..." : kind === "foto" ? "Send forespørsel" : "Sjekk om datoen er ledig"}
       </button>
-      <p className="ok" role="status" style={{ display: status === "sent" || status === "error" ? "block" : undefined }}>
+      <p className="ok" role="status" style={{ display: status !== "idle" && status !== "sending" ? "block" : undefined }}>
         {status === "error"
           ? `Noe gikk galt. Ring ${site.phone} eller send e-post til ${site.email}.`
-          : status === "sent" && DONE[kind]}
+          : status === "mailto"
+            ? `Forespørselen ligger klar i e-postprogrammet ditt. Trykk send der. Åpnet det seg ikke? Ring ${site.phone} eller skriv til ${site.email}.`
+            : status === "sent" && DONE[kind]}
       </p>
     </form>
   );

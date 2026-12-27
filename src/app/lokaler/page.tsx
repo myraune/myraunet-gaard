@@ -42,7 +42,7 @@ export default function LokalerPage() {
             <p>
               Den store salen, med tømmervegger og runde stolper. Her står middagen i bryllup og konfirmasjon, og julebordet i desember. Kjøkkenet følger med, og kjøkkenhjelp kan leies for kr 300 per time.
             </p>
-            <table>
+            <table><tbody>
               <tr>
                 <td>Leie</td>
                 <td>kr 4 000</td>
@@ -59,7 +59,7 @@ export default function LokalerPage() {
                 <td>Kjøkkenhjelp</td>
                 <td>kr 300 per time</td>
               </tr>
-            </table>
+            </tbody></table>
           </div>
         </div>
       </section>
@@ -73,7 +73,7 @@ export default function LokalerPage() {
             <p className="eyebrow" style={{ margin: "0" }}>80 kvm, ca. 35 gjester</p>
             <h2>Grisehuset</h2>
             <p>Det mindre lokalet, levert ferdig vasket. Passer til mindre selskap, møter og kurs.</p>
-            <table>
+            <table><tbody>
               <tr>
                 <td>Leie</td>
                 <td>kr 2 500</td>
@@ -82,7 +82,7 @@ export default function LokalerPage() {
                 <td>Rengjøring</td>
                 <td>kr 500</td>
               </tr>
-            </table>
+            </tbody></table>
           </div>
         </div>
       </section>

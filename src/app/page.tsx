@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Gallery from "@/components/site/Gallery";
-import Segl from "@/components/site/Segl";
 
 export const metadata: Metadata = {
   title: { absolute: "Myraunet Gård - Selskapslokaler på Frosta i Trøndelag" },
@@ -23,7 +22,7 @@ export default function HomePage() {
               <use href="#skrift"></use>
             </svg>
           </h1>
-          <p className="since">Selskapslokaler på Frosta, siden 1557</p>
+          <p className="since">Selskapslokaler på Frosta, anno 1557</p>
           <a className="btn lys" href="#velkommen">Se gården</a>
         </div>
       </section>
@@ -125,10 +124,7 @@ export default function HomePage() {
             <p>
               Alt ligger samlet rundt tunet: Gildesalen til middagen, Grisehuset til de mindre selskapene, Stabburet til lunsj og pauser, og plenen til vielsen.
             </p>
-            <div className="signatur">
-              <Segl className="segl-stempel" />
-              <p className="eyebrow" style={{ margin: "0" }}>Hanne og Gustav</p>
-            </div>
+            <p className="eyebrow" style={{ margin: "0" }}>Hanne og Gustav</p>
           </div>
         </div>
       </section>

@@ -39,7 +39,7 @@ export default function JulebordPage() {
             <p>
               Gildesalen tar ca. 120 gjester. Mindre grupper får plass i Grisehuset. Dere tar med egen mat og drikke, og avtaler kokk eller catering selv.
             </p>
-            <table>
+            <table><tbody>
               <tr>
                 <td>Gildesalen</td>
                 <td>kr 4 000</td>
@@ -52,7 +52,7 @@ export default function JulebordPage() {
                 <td>Begge lokaler</td>
                 <td>kr 5 000</td>
               </tr>
-            </table>
+            </tbody></table>
           </div>
         </div>
       </section>

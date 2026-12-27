@@ -2,7 +2,7 @@
 
 export const site = {
   name: "Myraunet Gård",
-  tagline: "Selskapslokaler på Frosta, siden 1557",
+  tagline: "Selskapslokaler på Frosta, anno 1557",
   url: "https://myraunet.no",
   address: {
     street: "Kvamdalsvegen 355",

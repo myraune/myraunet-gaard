@@ -26,7 +26,7 @@ export default function FotoOgFilmPage() {
             </div>
           </div>
           <div className="photo">
-            <img src="/bilder/vinter-kveld.jpg" alt="Gården i snø ved blåtimen" />
+            <img src="/bilder/vinter-kveld.jpg" alt="Gården i snø ved blåtimen" style={{ objectPosition: "50% 80%" }} />
           </div>
         </div>
       </section>
