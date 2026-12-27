@@ -29,13 +29,13 @@ export default async function SlektPage() {
     );
   }
 
-  const { personer, bilder } = await lesTre();
+  const { fortellinger, historie, personer, bilder } = await lesTre();
   return (
     <div className="slekt">
       <Bildeviser>
-        <Slektstre personer={personer} bilder={bilder} />
+        <Slektstre fortellinger={fortellinger} historie={historie} personer={personer} bilder={bilder} />
         {album.map((a) => (
-          <section key={a.nr} className={a.nr === 1 ? "paper" : ""}>
+          <section key={a.nr} className={a.nr === 2 ? "paper" : ""}>
             <div className="wrap">
               <h2>{a.tittel}</h2>
               {a.tekst && <p className="ingress">{a.tekst}</p>}
@@ -56,7 +56,7 @@ export default async function SlektPage() {
       <section className="tett">
         <div className="wrap slekt-bunn">
           <p>
-            Opplysningene er hentet fra slektstreet på MyHeritage i desember 2026. Mye der kommer fra andres trær og er ikke kontrollert mot kirkebøkene. Levende personer vises bare med fødselsår.
+            Treet bygger på MyHeritage og på kirkebøker og folketellinger i Digitalarkivet, hentet i desember 2026. Der det står en kilde, er opplysningen funnet der. Resten kommer fra andres slektstrær. Levende personer vises bare med fødselsår.
           </p>
           <form action={loggUt}><button className="btn ghost">Logg ut</button></form>
         </div>

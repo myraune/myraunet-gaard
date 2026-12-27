@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import type { Person, Slektsbilde } from "@/lib/slekt";
+import type { Fortelling, Hendelse, Person, Slektsbilde } from "@/lib/slekt";
 
+/** Treet starter hos Gustav og følger bare Myraune-siden. */
+const START = 2;
 const LEDD = ["", "foreldre", "besteforeldre", "oldeforeldre", "tippoldeforeldre"];
 
 const lytt = (f: () => void) => {
@@ -12,7 +14,6 @@ const lytt = (f: () => void) => {
 
 /** Hva forfaren er for Andreas og søsknene. */
 function slektskap(nr: number) {
-  if (nr === 1) return "";
   const kvinne = nr % 2 === 1;
   const ledd = Math.floor(Math.log2(nr));
   if (ledd === 1) return kvinne ? "Mor" : "Far";
@@ -37,17 +38,43 @@ function Ansikt({ p }: { p: Person }) {
     : <span className="ansikt" aria-hidden="true">{p.navn[0]}</span>;
 }
 
-export default function Slektstre({ personer, bilder }: { personer: Person[]; bilder: Record<string, Slektsbilde> }) {
+function Kilder({ kilder }: { kilder: Person["kilder"] }) {
+  return kilder && (
+    <span className="kilder">
+      {kilder.map((k) => <a key={k.u} href={k.u} target="_blank" rel="noopener noreferrer">{k.t}</a>)}
+    </span>
+  );
+}
+
+function Album({ ids, bilder }: { ids: string[]; bilder: Record<string, Slektsbilde> }) {
+  return (
+    <div className="slekt-album">
+      {ids.map((id) => {
+        const b = bilder[id];
+        return (
+          <figure key={id} style={{ flex: `${(10 * b.b) / b.h} 1 ${(240 * b.b) / b.h}px`, maxWidth: Math.min(b.b * 1.4, (560 * b.b) / b.h) }}>
+            <button type="button" className="foto" data-tekst={b.tekst}>
+              <img src={`/slekt/bilde/${b.navn}`} alt={b.tekst} width={b.b} height={b.h} />
+            </button>
+            <figcaption>{b.tekst}</figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
+
+export default function Slektstre({ fortellinger, historie, personer, bilder }: { fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> }) {
   const [sok, setSok] = useState("");
   const hash = useSyncExternalStore(lytt, () => location.hash, () => "");
 
   const aner = new Map(personer.filter((p) => p.nr).map((p) => [p.nr!, p]));
   const onsket = Number(hash.slice(2));
-  const valgt = aner.has(onsket) ? onsket : 1;
+  const valgt = aner.has(onsket) ? onsket : START;
   const person = aner.get(valgt)!;
 
   const vei: Person[] = [];
-  for (let n = valgt; n >= 1; n = Math.floor(n / 2)) vei.unshift(aner.get(n)!);
+  for (let n = valgt; n >= START; n = Math.floor(n / 2)) vei.unshift(aner.get(n)!);
 
   const kolonner = [0, 1, 2, 3].map((k) => Array.from({ length: 2 ** k }, (_, i) => valgt * 2 ** k + i));
   const slektninger = personer.filter((p) => p.ved === valgt);
@@ -62,9 +89,9 @@ export default function Slektstre({ personer, bilder }: { personer: Person[]; bi
     <>
       <section className="tre" id="tre">
         <div className="wrap">
-          <h1>Slektstreet vårt</h1>
-          <p className="ingress">Trykk på en person for å følge den grenen bakover.</p>
-          <nav className="vei" aria-label="Veien tilbake til Andreas">
+          <h1>Myraune-slekta</h1>
+          <p className="ingress">Dette er slekta til Gustav. Trykk på en person for å følge den grenen bakover. Far, farfar og oldefar er sett fra Andreas og Magnus.</p>
+          <nav className="vei" aria-label="Veien tilbake til Gustav">
             {vei.map((p) => p.nr === valgt
               ? <b key={p.id} aria-current="true">{p.navn}</b>
               : <a key={p.id} href={`#p${p.nr}`}>{p.navn}</a>)}
@@ -102,35 +129,65 @@ export default function Slektstre({ personer, bilder }: { personer: Person[]; bi
             <dl>
               {(person.f || person.fs) && <><dt>Født</dt><dd>{linje(person.f, person.fs)}</dd></>}
               {(person.d || person.ds) && <><dt>Død</dt><dd>{linje(person.d, person.ds)}</dd></>}
-              {valgt > 1 && <><dt>Barn i treet</dt><dd><a href={`#p${Math.floor(valgt / 2)}`}>{aner.get(Math.floor(valgt / 2))!.navn}</a></dd></>}
+              {valgt > START && <><dt>Barn i treet</dt><dd><a href={`#p${Math.floor(valgt / 2)}`}>{aner.get(Math.floor(valgt / 2))!.navn}</a></dd></>}
             </dl>
             {person.merk && <p>{person.merk}</p>}
+            {person.kilder
+              ? <div className="gruppe"><h3>Funnet i arkivene</h3><Kilder kilder={person.kilder} /></div>
+              : person.dod && <p>Opplysningene er fra MyHeritage og ikke sjekket mot kirkebøkene.</p>}
             {roller.map((r) => (
               <div key={r} className="gruppe">
                 <h3>{r}</h3>
                 <ul>
                   {slektninger.filter((p) => p.rolle === r).map((p) => (
-                    <li key={p.id}><b>{p.navn}</b> <span>{levetid(p)}</span>{p.merk && <p>{p.merk}</p>}</li>
+                    <li key={p.id}><b>{p.navn}</b> <span>{levetid(p)}</span>{p.merk && <p>{p.merk}</p>}<Kilder kilder={p.kilder} />{p.fortelling && <a href={`#historie-${p.id}`}>Les historien</a>}</li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-          {person.bilder && (
-            <div className="slekt-album">
-              {person.bilder.map((id) => {
-                const b = bilder[id];
-                return (
-                  <figure key={id} style={{ flex: `${(10 * b.b) / b.h} 1 ${(240 * b.b) / b.h}px`, maxWidth: Math.min(b.b * 1.4, (560 * b.b) / b.h) }}>
-                    <button type="button" className="foto" data-tekst={b.tekst}>
-                      <img src={`/slekt/bilde/${b.navn}`} alt={b.tekst} width={b.b} height={b.h} />
-                    </button>
-                    <figcaption>{b.tekst}</figcaption>
-                  </figure>
-                );
-              })}
-            </div>
-          )}
+          {person.bilder && <Album ids={person.bilder} bilder={bilder} />}
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap">
+          <h2>Slik kom slekta til Myraunet</h2>
+          <p className="ingress">Dette fant vi i kirkebøker, folketellinger og aviser.</p>
+          <ol className="historie">
+            {historie.map((h) => (
+              <li key={`${h.ar}-${h.nr}`}>
+                <b>{h.ar}</b>
+                <p>{h.tekst}</p>
+                <span className="kilder">
+                  <a href={`#p${h.nr}`} onClick={() => document.getElementById("tre")?.scrollIntoView()}>Vis i treet</a>
+                  {h.u && <a href={h.u} target="_blank" rel="noopener noreferrer">Se kilden</a>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="paper">
+        <div className="wrap fortellinger">
+          {fortellinger.map((f) => (
+            <article key={f.id} id={`historie-${f.id}`}>
+              <h2>{f.tittel}</h2>
+              <p className="ingress">{f.ingress}</p>
+              <Album ids={f.bilder} bilder={bilder} />
+              <ol>
+                {f.hendelser.map((h) => (
+                  <li key={h.ar}>
+                    <b>{h.ar}</b>
+                    <div><p>{h.tekst}</p>{h.kilde && <Kilder kilder={[h.kilde]} />}</div>
+                  </li>
+                ))}
+              </ol>
+              <h3>Det vi ikke vet</h3>
+              <p>{f.mangler}</p>
+            </article>
+          ))}
         </div>
       </section>
 

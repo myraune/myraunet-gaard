@@ -44,6 +44,24 @@ a.boks:hover{border-color:var(--ink)}
 .gruppe li span{color:var(--mute)}
 .gruppe li p{margin-top:2px;font-size:15px}
 
+.kilder{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:15px}
+.kilder a{padding:5px 0;color:var(--ink);text-underline-offset:3px}
+.gruppe li .kilder{font-size:14px}
+
+.historie{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px 36px}
+.historie li{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column}
+.historie b{font:400 30px/1.1 var(--serif)}
+.historie p{margin:6px 0 4px}
+.historie .kilder{margin-top:auto}
+
+.fortellinger{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px 72px;align-items:start}
+.fortellinger article{scroll-margin-top:100px}
+.fortellinger ol{list-style:none;margin:24px 0 28px;padding:0}
+.fortellinger li{display:grid;grid-template-columns:72px 1fr;gap:16px;border-top:1px solid var(--line);padding:12px 0}
+.fortellinger li b{font:400 24px/1.25 var(--serif)}
+.fortellinger li p{margin:0}
+.fortellinger .slekt-album{margin-top:24px}
+
 .slekt-album{display:flex;flex-wrap:wrap;gap:16px 12px}
 .slekt section > .wrap:not(.kort) > .slekt-album{margin-top:24px}
 .slekt-album figure{margin:0;min-width:0}

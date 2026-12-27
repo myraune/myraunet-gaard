@@ -18,7 +18,7 @@ const krypter = async (navn, data) => {
   await writeFile(path.join(ut, `${navn}.bin`), Buffer.concat([iv, c.getAuthTag(), innhold]));
 };
 
-const { personer, bilder, ansikter } = JSON.parse(await readFile(path.join(kilde, "slektsside.json"), "utf8"));
+const { fortellinger, historie, personer, bilder, ansikter } = JSON.parse(await readFile(path.join(kilde, "slektsside.json"), "utf8"));
 await rm(ut, { recursive: true, force: true });
 await mkdir(ut, { recursive: true });
 
@@ -39,6 +39,8 @@ const ansikt = {};
 for (const a of ansikter) ansikt[a.id] = (await lagre(a, 200)).navn;
 
 await krypter("tre", Buffer.from(JSON.stringify({
+  fortellinger,
+  historie,
   personer: personer.map((p) => ({ ...p, ansikt: ansikt[p.ansikt] })),
   bilder: bildeliste,
 })));

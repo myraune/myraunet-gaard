@@ -9,7 +9,7 @@ import { cookies } from "next/headers";
 export type Person = {
   id: number;
   navn: string;
-  /** Forfedre: 1 er Andreas, faren er 2n og moren 2n + 1. */
+  /** Forfedre: 2 er Gustav, faren er 2n og moren 2n + 1. */
   nr?: number;
   /** Andre slektninger: nummeret på forfaren de hører til, og hva de er for den personen. */
   ved?: number;
@@ -20,11 +20,25 @@ export type Person = {
   ds?: string;
   dod?: boolean;
   merk?: string;
+  /** Har sin egen historie lenger ned på siden. */
+  fortelling?: boolean;
+  /** Kirkebøker og folketellinger der opplysningene er funnet. */
+  kilder?: { t: string; u: string }[];
   ansikt?: string;
   bilder?: string[];
 };
 export type Slektsbilde = { navn: string; b: number; h: number; tekst: string; album: number };
-export type Tre = { personer: Person[]; bilder: Record<string, Slektsbilde> };
+export type Hendelse = { ar: number; nr: number; tekst: string; u: string | null };
+/** Livet til en slektning, år for år. En hendelse uten kilde er ikke bekreftet i arkivene. */
+export type Fortelling = {
+  id: number;
+  tittel: string;
+  ingress: string;
+  hendelser: { ar: string; tekst: string; kilde: { t: string; u: string } | null }[];
+  mangler: string;
+  bilder: string[];
+};
+export type Tre = { fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> };
 
 export const KAKE = "slekt";
 export const VARIGHET = 60 * 60 * 24 * 180;
