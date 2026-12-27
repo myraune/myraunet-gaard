@@ -70,21 +70,26 @@
   .navn.meg{border-color:var(--red)}
   .navn.ukjent{border-style:dashed;background:none;font-size:13px;line-height:1.35;color:var(--mute)}
   .merknad{margin:6px 0 0;font-size:13px;line-height:1.35;color:var(--mute);text-align:center}
-  .merknad a{color:var(--ink);text-underline-offset:3px;display:inline-block;padding:4px 0}
-  .slektstrar article{margin-top:64px;scroll-margin-top:96px}
-  .slektstrar article > p{color:var(--mute);margin-top:4px}
+  .styring{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .styring button:disabled{opacity:.45;cursor:default}
+  /* knappen sitter der streken går ned til barna */
+  .gren > .par{margin-bottom:16px}
+  .bryter{position:absolute;z-index:1;left:50%;bottom:-15px;transform:translateX(-50%);min-width:30px;height:30px;padding:0 9px;border:1px solid var(--ink);border-radius:15px;background:var(--bg);color:var(--ink);font:500 15px/1 var(--sans);white-space:nowrap;cursor:pointer}
+  .bryter::before{content:"";position:absolute;inset:-7px}
+  .bryter[aria-expanded=false]{background:var(--ink);color:var(--bg)}
+  .bryter:hover{border-color:var(--red)}
   @media (max-width:899px){.navn span.ansikt{display:none}}
   @media (min-width:900px){
     .levende .wrap.vid{width:100%;max-width:2000px;padding-inline:24px}
-    .slektstrar article > h3,.slektstrar article > p{text-align:center}
-    .rulle{overflow-x:auto;container-type:inline-size;padding-bottom:12px}
+    .rulle{overflow-x:auto;container-type:inline-size;padding-bottom:20px}
     /* Kortene er så brede som treet tillater. --n er antall kort i bredden. */
-    .stamtre{--w:clamp(88px,100cqw/var(--n) - var(--g) - .1px,150px);--ned:26px;width:max-content;margin-inline:auto}
+    .stamtre{--g:6px;--w:clamp(84px,100cqw/var(--n) - var(--g) - .1px,150px);--ned:26px;width:max-content;margin-inline:auto}
     .stamtre ul{display:flex;justify-content:center}
     .stamtre li,.stamtre li li{padding:0;position:relative}
     /* luften ligger på kortene, ikke på hvert ledd, ellers vokser treet for hver generasjon */
     .par{justify-content:center;padding-inline:calc(var(--g)/2)}
-    .navn{flex:none;width:var(--w)}
+    .navn{flex:none;width:var(--w);padding-inline:2px}
+    .navn b{font-size:15px}
     .merknad{max-width:calc(2*var(--w));margin-inline:auto}
     .stamtre li:not(.gift) > .merknad{max-width:var(--w)}
     .stamtre ul ul{padding-top:var(--ned);position:relative}
@@ -99,7 +104,7 @@
     .stamtre ul ul > li:only-child::before{left:var(--inn);right:50%}
     .stamtre ul ul > li::after,.stamtre ul ul > li:not(:last-child)::after{content:"";left:var(--inn);top:0;bottom:auto;height:var(--ned);position:absolute;border-left:1px solid var(--strek)}
     /* fra midten av paret og ned */
-    .stamtre li.harbarn.gift > .par::after{content:"";position:absolute;left:50%;top:50%;bottom:0;border-left:1px solid var(--strek)}
+    .stamtre li.harbarn.gift > .par::after{content:"";position:absolute;left:50%;top:50%;bottom:-16px;border-left:1px solid var(--strek)}
   }
 
   .kilder{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:15px}

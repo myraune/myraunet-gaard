@@ -47,7 +47,7 @@ export type Slektning = {
   /** Hva personen er for Andreas og Magnus. */
   rel?: string;
   partner?: { navn: string; d?: string; ansikt?: string };
-  /** Navnet på treet når etterkommerne tegnes for seg. */
+  /** Toppen av en hovedgren, som kan lukkes samlet. */
   tre?: string;
   /** Leveår for dem som er døde. */
   d?: string;

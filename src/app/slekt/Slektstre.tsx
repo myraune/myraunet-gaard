@@ -84,7 +84,7 @@ export default function Slektstre({ fortellinger, historie, personer, bilder, le
   const fane = useSyncExternalStore(lytt, lesFane, () => "levende");
   // Innholdet finnes først når fanen er tegnet, så nettleseren rekker ikke å rulle til det selv.
   useEffect(() => {
-    const mal = /^#(historie|tre)-/.test(location.hash) && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const mal = /^#historie-/.test(location.hash) && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (mal) mal.scrollIntoView();
     else if (location.hash) scrollTo(0, 0);
   }, [fane]);
