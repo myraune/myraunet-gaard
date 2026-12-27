@@ -12,6 +12,10 @@ const lytt = (f: () => void) => {
   return () => window.removeEventListener("hashchange", f);
 };
 
+/** Lenker til historiene skal ikke bytte person i treet, da flytter siden seg under leseren. */
+let sistePerson = "";
+const lesHash = () => (location.hash.startsWith("#historie-") ? sistePerson : (sistePerson = location.hash));
+
 /** Hva forfaren er for Andreas og søsknene. */
 function slektskap(nr: number) {
   const kvinne = nr % 2 === 1;
@@ -66,7 +70,7 @@ function Album({ ids, bilder }: { ids: string[]; bilder: Record<string, Slektsbi
 
 export default function Slektstre({ fortellinger, historie, personer, bilder }: { fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> }) {
   const [sok, setSok] = useState("");
-  const hash = useSyncExternalStore(lytt, () => location.hash, () => "");
+  const hash = useSyncExternalStore(lytt, lesHash, () => "");
 
   const aner = new Map(personer.filter((p) => p.nr).map((p) => [p.nr!, p]));
   const onsket = Number(hash.slice(2));
