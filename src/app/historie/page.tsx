@@ -29,7 +29,7 @@ const slekta: { ar: string; navn: string; tekst: string; bilder: Bilde[] }[] = [
   {
     ar: "1941",
     navn: "Gustav Johan og Julianne",
-    tekst: "Gustav Johan (1917–1984) overtok året etter at faren døde. Samme år giftet han seg med Julianne Sandvik (1913–1998), og de drev gården i over 40 år. Familiebildet er fra omkring 1953.",
+    tekst: "Gustav Johan (1917–1985) overtok året etter at faren døde. Samme år giftet han seg med Julianne Sandvik (1913–1998), og de drev gården i over 40 år. Familiebildet er fra omkring 1953.",
     bilder: [
       { fil: "slekta/gustav-familie-1953", b: 1007, h: 653, alt: "Gustav Myraunet med familien på plenen foran hovedhuset", tekst: "Gustav med familien, omkring 1953" },
       { fil: "slekta/gustav-johan", b: 205, h: 296, alt: "Portrett i farger av Gustav Johan Myraunet i smoking og sløyfe", tekst: "Gustav Johan" },
