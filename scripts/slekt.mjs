@@ -1,6 +1,6 @@
 // Krypterer slektstreet og familiebildene til privat/slekt. Kodelageret er offentlig, så ingenting legges der i klartekst.
 // Kjør: node --env-file=.env.local scripts/slekt.mjs "<mappa med slektsside.json>"
-import { createCipheriv, randomBytes } from "node:crypto";
+import { createCipheriv, createHmac, randomBytes } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
@@ -22,13 +22,15 @@ const { levende, fortellinger, historie, personer, bilder, ansikter } = JSON.par
 await rm(ut, { recursive: true, force: true });
 await mkdir(ut, { recursive: true });
 
-// Filnavnene i kodelageret er nummer, så de ikke røper hvem som er på bildene.
+// Navnet følger innholdet, så en adresse aldri kan få et annet bilde. Nettlesere husker bildene.
+// Nøkkelen er med, så filnavnene i kodelageret ikke røper hvilke bilder det er.
 let nr = 0;
 const lagre = async ({ fil, utsnitt }, bredde) => {
-  const navn = `b${++nr}`;
+  nr++;
   let bilde = sharp(path.resolve(kilde, fil)).rotate();
   if (utsnitt) bilde = bilde.extract({ left: utsnitt[0], top: utsnitt[1], width: utsnitt[2], height: utsnitt[3] });
   const { data, info } = await bilde.resize(bredde, null, { withoutEnlargement: bredde > 300 }).webp({ quality: 80 }).toBuffer({ resolveWithObject: true });
+  const navn = `b${createHmac("sha256", nokkel).update(data).digest("hex").slice(0, 20)}`;
   await krypter(navn, data);
   return { navn, b: info.width, h: info.height };
 };

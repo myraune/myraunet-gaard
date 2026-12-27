@@ -111,6 +111,6 @@ export async function lesTre(): Promise<Tre> {
 }
 
 export async function lesBilde(navn: string) {
-  if (!(await innlogget()) || !/^b\d{1,3}$/.test(navn)) return null;
+  if (!(await innlogget()) || !/^b[0-9a-f]{20}$/.test(navn)) return null;
   return lesFil(navn).catch(() => null);
 }
