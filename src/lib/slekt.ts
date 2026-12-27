@@ -38,7 +38,24 @@ export type Fortelling = {
   mangler: string;
   bilder: string[];
 };
-export type Tre = { fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> };
+/** En som lever i dag, eller en avdød forelder som binder dem sammen. Bare "tom" når vi mangler navnet. */
+export type Slektning = {
+  navn?: string;
+  tom?: string;
+  /** Hva personen er for Andreas og Magnus. */
+  rel?: string;
+  med?: string;
+  /** Dødsår. */
+  d?: string;
+  /** Året og avisa der navnet sist er funnet. */
+  sist?: { t: string; u: string };
+  /** Hvorfor koblingen ikke er sikker. */
+  usikker?: string;
+  ansikt?: string;
+  barn?: Slektning[];
+};
+export type Gren = { tittel: string; tekst: string; selv?: number; personer: Slektning[] };
+export type Tre = { levende: Gren[]; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> };
 
 export const KAKE = "slekt";
 export const VARIGHET = 60 * 60 * 24 * 180;

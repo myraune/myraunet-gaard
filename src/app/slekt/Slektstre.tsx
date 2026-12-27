@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Fortelling, Hendelse, Person, Slektsbilde } from "@/lib/slekt";
 
 /** Treet starter hos Gustav og følger bare Myraune-siden. */
@@ -12,9 +12,9 @@ const lytt = (f: () => void) => {
   return () => window.removeEventListener("hashchange", f);
 };
 
-/** Lenker til historiene skal ikke bytte person i treet, da flytter siden seg under leseren. */
+/** Lenker til andre deler av siden skal ikke bytte person i treet, da flytter siden seg under leseren. */
 let sistePerson = "";
-const lesHash = () => (location.hash.startsWith("#historie-") ? sistePerson : (sistePerson = location.hash));
+const lesHash = () => (/^#(?!p\d)./.test(location.hash) ? sistePerson : (sistePerson = location.hash));
 
 /** Hva forfaren er for Andreas og søsknene. */
 function slektskap(nr: number) {
@@ -68,7 +68,7 @@ function Album({ ids, bilder }: { ids: string[]; bilder: Record<string, Slektsbi
   );
 }
 
-export default function Slektstre({ fortellinger, historie, personer, bilder }: { fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> }) {
+export default function Slektstre({ fortellinger, historie, personer, bilder, children }: { children: ReactNode; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> }) {
   const [sok, setSok] = useState("");
   const hash = useSyncExternalStore(lytt, lesHash, () => "");
 
@@ -94,7 +94,7 @@ export default function Slektstre({ fortellinger, historie, personer, bilder }: 
       <section className="tre" id="tre">
         <div className="wrap">
           <h1>Myraune-slekta</h1>
-          <p className="ingress">Dette er slekta til Gustav. Trykk på en person for å følge den grenen bakover. Far, farfar og oldefar er sett fra Andreas og Magnus.</p>
+          <p className="ingress">Dette er slekta til Gustav. Trykk på en person for å følge den grenen bakover. Far, farfar og oldefar er sett fra Andreas og Magnus. <a href="#levende">Se hvem som lever i dag</a></p>
           <nav className="vei" aria-label="Veien tilbake til Gustav">
             {vei.map((p) => p.nr === valgt
               ? <b key={p.id} aria-current="true">{p.navn}</b>
@@ -154,7 +154,9 @@ export default function Slektstre({ fortellinger, historie, personer, bilder }: 
         </div>
       </section>
 
-      <section>
+      {children}
+
+      <section className="paper">
         <div className="wrap">
           <h2>Slik kom slekta til Myraunet</h2>
           <p className="ingress">Dette fant vi i kirkebøker, folketellinger og aviser.</p>
@@ -173,7 +175,7 @@ export default function Slektstre({ fortellinger, historie, personer, bilder }: 
         </div>
       </section>
 
-      <section className="paper">
+      <section>
         <div className="wrap fortellinger">
           {fortellinger.map((f) => (
             <article key={f.id} id={`historie-${f.id}`}>
@@ -195,7 +197,7 @@ export default function Slektstre({ fortellinger, historie, personer, bilder }: 
         </div>
       </section>
 
-      <section>
+      <section className="paper">
         <div className="wrap">
           <div className="alle-topp">
             <h2>Alle i treet</h2>

@@ -3,6 +3,7 @@ import Bildeviser from "@/components/site/Bildeviser";
 import { innlogget, lesTre } from "@/lib/slekt";
 import { loggUt } from "./handlinger";
 import Innlogging from "./Innlogging";
+import Levende from "./Levende";
 import Slektstre from "./Slektstre";
 import "./slekt.css";
 
@@ -29,11 +30,13 @@ export default async function SlektPage() {
     );
   }
 
-  const { fortellinger, historie, personer, bilder } = await lesTre();
+  const { levende, fortellinger, historie, personer, bilder } = await lesTre();
   return (
     <div className="slekt">
       <Bildeviser>
-        <Slektstre fortellinger={fortellinger} historie={historie} personer={personer} bilder={bilder} />
+        <Slektstre fortellinger={fortellinger} historie={historie} personer={personer} bilder={bilder}>
+          <Levende grener={levende} />
+        </Slektstre>
         {album.map((a) => (
           <section key={a.nr} className={a.nr === 2 ? "paper" : ""}>
             <div className="wrap">
@@ -56,7 +59,7 @@ export default async function SlektPage() {
       <section className="tett">
         <div className="wrap slekt-bunn">
           <p>
-            Treet bygger på MyHeritage og på kirkebøker og folketellinger i Digitalarkivet, hentet i desember 2026. Der det står en kilde, er opplysningen funnet der. Resten kommer fra andres slektstrær. Levende personer vises bare med fødselsår.
+            Treet bygger på MyHeritage og på kirkebøker og folketellinger i Digitalarkivet, hentet i desember 2026. Der det står en kilde, er opplysningen funnet der. Resten kommer fra andres slektstrær. Levende personer vises uten adresse og full fødselsdato.
           </p>
           <form action={loggUt}><button className="btn ghost">Logg ut</button></form>
         </div>
