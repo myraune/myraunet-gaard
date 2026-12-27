@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { VB_SKRIFT } from "./symbols";
-import { nav, site } from "@/lib/content";
+import { allPages, nav, site } from "@/lib/content";
 
 export default function Header() {
   const pathname = usePathname();
   const home = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
+  const menu = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -17,6 +18,11 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Mobilmenyen er en <details> og lukker seg ikke av seg selv når man bytter side.
+  useEffect(() => {
+    if (menu.current) menu.current.open = false;
+  }, [pathname]);
 
   return (
     <header id="top" className={[home && "home", scrolled && "scrolled"].filter(Boolean).join(" ")}>
@@ -31,6 +37,16 @@ export default function Header() {
             </Link>
           ))}
         </nav>
+        <details className="menu" ref={menu}>
+          <summary>Meny</summary>
+          <nav className="panel" aria-label="Alle sider">
+            {allPages.map((item) => (
+              <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </details>
       </div>
     </header>
   );

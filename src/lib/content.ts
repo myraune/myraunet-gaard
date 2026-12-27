@@ -26,13 +26,18 @@ export const venues = [
   { slug: "grisehuset", name: "Grisehuset", lead: "Det mindre lokalet, levert ferdig vasket. 80 kvm, ca. 35 gjester." },
 ] as const;
 
-// Hovedmenyen. Resten av sidene nås fra lenker på forsiden, historiesiden og kontaktsiden.
+// Hovedmenyen. Alle sidene ligger i mobilmenyen og i bunnen av siden.
 export const nav = [
+  { href: "/lokaler", label: "Lokaler" },
+  { href: "/bryllup", label: "Bryllup" },
+  { href: "/selskap", label: "Selskap" },
+  { href: "/foto-og-film", label: "Foto og film" },
+  { href: "/priser", label: "Priser" },
   { href: "/historie", label: "Historie" },
   { href: "/kontakt", label: "Kontakt oss" },
 ];
 
-// Alle sidene, til sitemap.
+// Alle sidene, til mobilmenyen, bunnen og sitemap.
 export const allPages = [
   { href: "/bryllup", label: "Bryllup" },
   { href: "/selskap", label: "Selskap" },
