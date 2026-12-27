@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { VB_SKRIFT } from "./symbols";
 import { nav, site } from "@/lib/content";
 
 export default function Header() {
@@ -20,7 +21,9 @@ export default function Header() {
   return (
     <header id="top" className={[home && "home", scrolled && "scrolled"].filter(Boolean).join(" ")}>
       <div className="wrap bar">
-        <Link className="brand" href="/">{site.name}</Link>
+        <Link className="brand" href="/">
+          <svg viewBox={VB_SKRIFT} role="img" aria-label={site.name}><use href="#skrift" /></svg>
+        </Link>
         <nav aria-label="Hovedmeny">
           {nav.map((item) => (
             <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>

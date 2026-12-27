@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { allPages, site } from "@/lib/content";
+import { site } from "@/lib/content";
 
 export default function Footer() {
   return (
@@ -10,14 +9,9 @@ export default function Footer() {
           <span>{site.address.street}<br />{site.address.postal} {site.address.city}</span>
           <a href={site.phoneHref}>{site.phone}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
-        </address>
-        <nav className="fnav" aria-label="Alle sider">
-          {allPages.map((item) => (
-            <Link key={item.href} href={item.href}>{item.label}</Link>
-          ))}
           <a href={site.facebook} rel="noopener" target="_blank">Facebook</a>
           <a href={site.olavsrosa} rel="noopener" target="_blank">Olavsrosa</a>
-        </nav>
+        </address>
       </div>
     </footer>
   );

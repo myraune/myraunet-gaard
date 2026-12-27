@@ -17,22 +17,22 @@ type Bilde = { fil: string; b: number; h: number; alt: string; tekst?: string };
 const slekta: { ar: string; navn: string; tekst: string; bilder: Bilde[] }[] = [
   {
     ar: "1874",
-    navn: "Gunnar og Mette",
-    tekst: "Gunnar Andreassen (1841–1933) vokste opp på ytre Hovdal, som sønn av Karen og Andreas. Han giftet seg med Mette Larsdatter Rekkebo (1845–1927). Broren Johan Arnt hadde hatt Myraunet siden 1868, og i 1874 kjøpte Gunnar og Mette gården. De tok gårdsnavnet som etternavn.",
-    bilder: [{ fil: "slekta/gunnar-og-mette", b: 786, h: 416, alt: "Gunnar og Mette Myraunet som gamle, foran et bord med planter", tekst: "Gunnar og Mette" }],
+    navn: "Mette og Gunnar",
+    tekst: "Gunnar Andreassen (1841–1933) vokste opp på ytre Hovdal, som sønn av Karen og Andreas. Han giftet seg med Mette Larsdatter Rekkebo (1845–1927). Broren Johan Arnt hadde hatt Myraunet siden 1868, og i 1874 kjøpte Mette og Gunnar gården. De tok gårdsnavnet som etternavn.",
+    bilder: [{ fil: "slekta/gunnar-og-mette", b: 786, h: 416, alt: "Mette og Gunnar Myraunet som gamle, foran et bord med planter", tekst: "Mette og Gunnar" }],
   },
   {
     ar: "1913",
-    navn: "Lars og Dina",
+    navn: "Dina og Lars",
     tekst: "Sønnen Lars (1873–1940) kjøpte gården av foreldrene og drev den sammen med Dina Størset (1876–1951).",
     bilder: [
-      { fil: "slekta/lars", b: 593, h: 855, alt: "Portrett av Lars Myraunet som ung", tekst: "Lars" },
       { fil: "slekta/dina", b: 588, h: 855, alt: "Portrett av Dina Myraunet", tekst: "Dina" },
+      { fil: "slekta/lars", b: 593, h: 855, alt: "Portrett av Lars Myraunet som ung", tekst: "Lars" },
     ],
   },
   {
     ar: "1941",
-    navn: "Gustav Johan og Julianne",
+    navn: "Julianne og Gustav Johan",
     tekst: "Gustav Johan (1917–1985) overtok året etter at faren døde. Samme år giftet han seg med Julianne Sandvik (1913–1998), og de drev gården i over 40 år. Familiebildet er fra omkring 1953.",
     bilder: [
       { fil: "slekta/gustav-familie-1953", b: 1007, h: 653, alt: "Gustav Myraunet med familien på plenen foran hovedhuset", tekst: "Gustav med familien, omkring 1953" },
@@ -41,14 +41,14 @@ const slekta: { ar: string; navn: string; tekst: string; bilder: Bilde[] }[] = [
   },
   {
     ar: "1982",
-    navn: "Lars og Kjersti",
-    tekst: "Lars Myraune og Kjersti Sannes Myraune drev gården i 30 år. Lars var også ordfører på Frosta og stortingsrepresentant. Her er de med barna.",
-    bilder: [{ fil: "slekta/lars-kjersti-barna", b: 988, h: 665, alt: "Lars og Kjersti Myraune med barna, i bunad og med gamle gårdsredskaper", tekst: "Lars og Kjersti med barna" }],
+    navn: "Kjersti og Lars",
+    tekst: "Kjersti Sannes Myraune og Lars Myraune drev gården i 30 år. Lars var også ordfører på Frosta og stortingsrepresentant. Her er de med barna.",
+    bilder: [{ fil: "slekta/lars-kjersti-barna", b: 988, h: 665, alt: "Kjersti og Lars Myraune med barna, i bunad og med gamle gårdsredskaper", tekst: "Kjersti og Lars med barna" }],
   },
   {
     ar: "2013",
-    navn: "Gustav og Hanne",
-    tekst: "Gustav Myraune og Hanne Askestad Myraune driver gården i dag, med selskapslokalene og RÅGO.",
+    navn: "Hanne og Gustav",
+    tekst: "Hanne Askestad Myraune og Gustav Myraune driver gården i dag, med selskapslokalene og RÅGO.",
     bilder: [{ fil: "/img/hanne-gustav-gronnsaker", b: 980, h: 653, alt: "Hanne og Gustav Myraune med kasser av grønnsaker foran bilen", tekst: "Hanne og Gustav med kasser fra RÅGO" }],
   },
   {
@@ -119,7 +119,7 @@ export default function HistoriePage() {
       <section className="topp">
         <div className="wrap">
           <div>
-            <h1>Nevnt første gang i 1557</h1>
+            <h1>Gården ble nevnt første gang i 1557</h1>
             <p>
               Gården het den gang Myrum. Kirka eide jorda til 1832. Slekta som driver gården i dag, kom hit fra Hovdal i 1874, og Hanne og Gustav er femte generasjon.
             </p>
@@ -172,7 +172,7 @@ export default function HistoriePage() {
               </div>
               <div>
                 <b>1874</b>
-                <p>Gunnar og Mette kjøper Myraunet og flytter hit. Gården har vært i slekta siden.</p>
+                <p>Mette og Gunnar kjøper Myraunet og flytter hit. Gården har vært i slekta siden.</p>
               </div>
               <div>
                 <b>1940-tallet</b>
@@ -383,20 +383,24 @@ export default function HistoriePage() {
                 <span className="n">Hanne Askestad Myraune og Gustav Myraune</span>
               </li>
             </ol>
-            <p className="src">Kilde: gårdens egen liste over drivere. Folketellingen fra 1875 og Frostingen 1933 tyder på at Gunnar og Mette overtok allerede i 1874.</p>
+            <p className="src">Kilde: gårdens egen liste over drivere. Folketellingen fra 1875 og Frostingen 1933 tyder på at Mette og Gunnar overtok allerede i 1874.</p>
           </div>
         </div>
       </section>
       <section className="paper reveal">
         <div className="wrap fam">
           <div className="img">
-            <Bilde src="/bilder/hanne-og-gustav.jpg" alt="Hanne og Gustav Myraune" />
+            <Bilde src="/bilder/hanne-og-gustav-raago.jpg" alt="Hanne og Gustav Myraune foran RÅGO-bilen" />
           </div>
           <div>
-            <p className="q">
-              Hanne og Gustav har drevet gården siden 2013. Kom gjerne innom og se den før dere bestemmer dere.
+            <h2>Hanne og Gustav har drevet gården siden 2013</h2>
+            <p>
+              De driver også matkassa RÅGO, hvor de pakker og leverer lokalmat fra Trøndelag hjem til familier fra Steinkjer i nord til Orkanger i sør. Målet er å gjøre det enkelt å handle lokalmat, regelmessig hele året.
             </p>
-            <Link className="btn ghost" href="/familiebedriften">Familien og RÅGO</Link>
+            <div className="knapper">
+              <a className="btn" href="https://raago.no" rel="noopener" target="_blank">Gå til RÅGO</a>
+              <Link className="btn ghost" href="/familiebedriften">Mer om familien og RÅGO</Link>
+            </div>
           </div>
         </div>
       </section>

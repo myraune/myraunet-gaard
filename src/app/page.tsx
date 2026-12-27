@@ -95,6 +95,7 @@ export default function HomePage() {
             <div className="knapper">
               <Link className="btn ghost" href="/lokaler">Se lokalene</Link>
               <Link className="btn ghost" href="/priser">Se prisene</Link>
+              <Link className="btn ghost" href="/overnatting">Overnatting på Frosta</Link>
             </div>
           </div>
         </div>

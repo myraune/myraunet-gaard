@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Bilde from "@/components/site/Bilde";
 import InquiryForm from "@/components/site/InquiryForm";
 import Norgeskart, { reisetider } from "@/components/site/Norgeskart";
@@ -46,9 +47,12 @@ export default async function KontaktPage({
                 <tr key={r.hvordan}><td>{r.hvordan}</td><td>{r.tid}</td></tr>
               ))}
             </tbody></table>
+            <div className="knapper">
             <a className="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Kvamdalsvegen+355,+7633+Frosta" rel="noopener" target="_blank">
               Åpne i kart
             </a>
+            <Link className="btn ghost" href="/overnatting">Overnatting på Frosta</Link>
+            </div>
           </div>
           <Norgeskart />
         </div>
