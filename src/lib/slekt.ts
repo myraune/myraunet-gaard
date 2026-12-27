@@ -1,0 +1,82 @@
+import "server-only";
+import { createDecipheriv, createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { cookies } from "next/headers";
+
+// Privat slektstre. Filene i privat/slekt er kryptert, for kodelageret er offentlig. Se scripts/slekt.mjs.
+
+export type Person = {
+  id: number;
+  navn: string;
+  /** Forfedre: 1 er Andreas, faren er 2n og moren 2n + 1. */
+  nr?: number;
+  /** Andre slektninger: nummeret på forfaren de hører til, og hva de er for den personen. */
+  ved?: number;
+  rolle?: string;
+  f?: string;
+  fs?: string;
+  d?: string;
+  ds?: string;
+  dod?: boolean;
+  merk?: string;
+  ansikt?: string;
+  bilder?: string[];
+};
+export type Slektsbilde = { navn: string; b: number; h: number; tekst: string; album: number };
+export type Tre = { personer: Person[]; bilder: Record<string, Slektsbilde> };
+
+export const KAKE = "slekt";
+export const VARIGHET = 60 * 60 * 24 * 180;
+
+/** Uten begge verdiene er siden stengt. */
+function hemmelig() {
+  const nokkel = Buffer.from(process.env.SLEKT_NOKKEL ?? "", "base64");
+  const passord = process.env.SLEKT_PASSORD ?? "";
+  return nokkel.length === 32 && passord.length >= 8 ? { nokkel, passord } : null;
+}
+
+const hash = (s: string) => createHash("sha256").update(s).digest();
+
+export function riktigPassord(forsok: string) {
+  const h = hemmelig();
+  return h !== null && timingSafeEqual(hash(forsok.trim().toLowerCase()), hash(h.passord));
+}
+
+/** Passordet er med i signaturen, så et nytt passord logger ut alle. */
+function signer(utloper: string) {
+  const h = hemmelig();
+  return h && createHmac("sha256", h.nokkel).update(`okt:${utloper}:${h.passord}`).digest("base64url");
+}
+
+export function nyOkt() {
+  const utloper = String(Math.floor(Date.now() / 1000) + VARIGHET);
+  const signatur = signer(utloper);
+  return signatur && `${utloper}.${signatur}`;
+}
+
+export async function innlogget() {
+  const [utloper = "", signatur = ""] = ((await cookies()).get(KAKE)?.value ?? "").split(".");
+  const fasit = signer(utloper);
+  return fasit !== null && Number(utloper) > Date.now() / 1000 && timingSafeEqual(hash(signatur), hash(fasit));
+}
+
+async function lesFil(navn: string) {
+  const h = hemmelig();
+  if (!h) throw new Error("SLEKT_NOKKEL mangler");
+  const fil = await readFile(path.join(process.cwd(), "privat", "slekt", `${navn}.bin`));
+  const d = createDecipheriv("aes-256-gcm", h.nokkel, fil.subarray(0, 12), { authTagLength: 16 });
+  d.setAAD(Buffer.from(navn));
+  d.setAuthTag(fil.subarray(12, 28));
+  return Buffer.concat([d.update(fil.subarray(28)), d.final()]);
+}
+
+export async function lesTre(): Promise<Tre> {
+  if (!(await innlogget())) throw new Error("Ikke innlogget");
+  return JSON.parse((await lesFil("tre")).toString("utf8"));
+}
+
+export async function lesBilde(navn: string) {
+  if (!(await innlogget()) || !/^b\d{1,3}$/.test(navn)) return null;
+  return lesFil(navn).catch(() => null);
+}

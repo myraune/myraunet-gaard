@@ -34,6 +34,8 @@ const nextConfig: NextConfig = {
     // Flere lockfiler på Desktop gjør at Next ellers gjetter feil rot.
     root: path.resolve(),
   },
+  // De krypterte slektsfilene leses ved kjøring, så de må følge med til serveren.
+  outputFileTracingIncludes: { "/slekt": ["./privat/slekt/*.bin"], "/slekt/bilde/*": ["./privat/slekt/*.bin"] },
   async redirects() {
     return [
       ...moved.map(([source, destination]) => ({ source, destination, permanent: true })),
