@@ -34,10 +34,7 @@ export default async function SlektPage() {
   return (
     <div className="slekt-side"><div className="slekt">
       <Bildeviser>
-        <Slektstre fortellinger={fortellinger} historie={historie} personer={personer} bilder={bilder}>
-          <Levende topp={levende} />
-        </Slektstre>
-        {album.map((a) => (
+        <Slektstre fortellinger={fortellinger} historie={historie} personer={personer} bilder={bilder} levende={<Levende topp={levende} />} album={album.map((a) => (
           <section key={a.nr} className={a.nr === 2 ? "paper" : ""}>
             <div className="wrap">
               <h2>{a.tittel}</h2>
@@ -54,7 +51,7 @@ export default async function SlektPage() {
               </div>
             </div>
           </section>
-        ))}
+        ))} />
       </Bildeviser>
       <section className="tett">
         <div className="wrap slekt-bunn">

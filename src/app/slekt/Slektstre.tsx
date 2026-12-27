@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Fortelling, Hendelse, Person, Slektsbilde } from "@/lib/slekt";
 
 /** Treet starter hos Gustav og følger bare Myraune-siden. */
@@ -15,6 +15,15 @@ const lytt = (f: () => void) => {
 /** Lenker til andre deler av siden skal ikke bytte person i treet, da flytter siden seg under leseren. */
 let sistePerson = "";
 const lesHash = () => (/^#(?!p\d)./.test(location.hash) ? sistePerson : (sistePerson = location.hash));
+
+/** Én del av siden vises om gangen. Adressen bestemmer hvilken, så lenker og tilbakeknappen virker. */
+const FANER = [["levende", "Familien i dag"], ["forfedre", "Forfedre"], ["historier", "Historien"], ["bilder", "Bilder"], ["alle", "Alle navn"]] as const;
+const lesFane = () => {
+  const h = location.hash.slice(1);
+  if (/^p\d/.test(h)) return "forfedre";
+  if (h.startsWith("historie-")) return "historier";
+  return FANER.find(([id]) => id === h)?.[0] ?? "levende";
+};
 
 /** Hva forfaren er for Andreas og søsknene. */
 function slektskap(nr: number) {
@@ -68,9 +77,17 @@ function Album({ ids, bilder }: { ids: string[]; bilder: Record<string, Slektsbi
   );
 }
 
-export default function Slektstre({ fortellinger, historie, personer, bilder, children }: { children: ReactNode; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> }) {
+export default function Slektstre({ fortellinger, historie, personer, bilder, levende, album }: { levende: ReactNode; album: ReactNode; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> }) {
   const [sok, setSok] = useState("");
   const hash = useSyncExternalStore(lytt, lesHash, () => "");
+
+  const fane = useSyncExternalStore(lytt, lesFane, () => "levende");
+  // Innholdet finnes først når fanen er tegnet, så nettleseren rekker ikke å rulle til det selv.
+  useEffect(() => {
+    const mal = /^#(historie|tre)-/.test(location.hash) && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (mal) mal.scrollIntoView();
+    else if (location.hash) scrollTo(0, 0);
+  }, [fane]);
 
   const aner = new Map(personer.filter((p) => p.nr).map((p) => [p.nr!, p]));
   const onsket = Number(hash.slice(2));
@@ -91,10 +108,20 @@ export default function Slektstre({ fortellinger, historie, personer, bilder, ch
 
   return (
     <>
-      <section className="tre" id="tre">
+      <div className="wrap slekt-topp">
+        <h1>Myraune-slekta</h1>
+        <nav className="faner" aria-label="Deler av slektssiden">
+          {FANER.map(([id, navn]) => <a key={id} href={`#${id}`} aria-current={fane === id ? "page" : undefined}>{navn}</a>)}
+        </nav>
+      </div>
+
+      {fane === "levende" && levende}
+      {fane === "bilder" && album}
+
+      {fane === "forfedre" && <><section className="tre" id="tre">
         <div className="wrap">
-          <h1>Myraune-slekta</h1>
-          <p className="ingress">Dette er slekta til Gustav. Trykk på en person for å følge den grenen bakover. Far, farfar og oldefar er sett fra Andreas og Magnus. <a href="#levende">Se hvem som lever i dag</a></p>
+          <h2>Forfedrene til Gustav</h2>
+          <p className="ingress">Trykk på en person for å følge den grenen bakover. Far, farfar og oldefar er sett fra Andreas og Magnus.</p>
           <nav className="vei" aria-label="Veien tilbake til Gustav">
             {vei.map((p) => p.nr === valgt
               ? <b key={p.id} aria-current="true">{p.navn}</b>
@@ -152,11 +179,9 @@ export default function Slektstre({ fortellinger, historie, personer, bilder, ch
           </div>
           {person.bilder && <Album ids={person.bilder} bilder={bilder} />}
         </div>
-      </section>
+      </section></>}
 
-      {children}
-
-      <section className="paper">
+      {fane === "historier" && <><section>
         <div className="wrap">
           <h2>Slik kom slekta til Myraunet</h2>
           <p className="ingress">Dette fant vi i kirkebøker, folketellinger og aviser.</p>
@@ -166,7 +191,7 @@ export default function Slektstre({ fortellinger, historie, personer, bilder, ch
                 <b>{h.ar}</b>
                 <p>{h.tekst}</p>
                 <span className="kilder">
-                  <a href={`#p${h.nr}`} onClick={() => document.getElementById("tre")?.scrollIntoView()}>Vis i treet</a>
+                  <a href={`#p${h.nr}`}>Vis i treet</a>
                   {h.u && <a href={h.u} target="_blank" rel="noopener noreferrer">Se kilden</a>}
                 </span>
               </li>
@@ -175,7 +200,7 @@ export default function Slektstre({ fortellinger, historie, personer, bilder, ch
         </div>
       </section>
 
-      <section>
+      <section className="paper">
         <div className="wrap fortellinger">
           {fortellinger.map((f) => (
             <article key={f.id} id={`historie-${f.id}`}>
@@ -195,9 +220,9 @@ export default function Slektstre({ fortellinger, historie, personer, bilder, ch
             </article>
           ))}
         </div>
-      </section>
+      </section></>}
 
-      <section className="paper">
+      {fane === "alle" && <section>
         <div className="wrap">
           <div className="alle-topp">
             <h2>Alle i treet</h2>
@@ -210,7 +235,7 @@ export default function Slektstre({ fortellinger, historie, personer, bilder, ch
           <ul className="alle" tabIndex={0} aria-label="Alle i treet">
             {treff.map((p) => (
               <li key={p.id}>
-                <a href={`#p${p.nr ?? p.ved}`} onClick={() => document.getElementById("tre")?.scrollIntoView()}>
+                <a href={`#p${p.nr ?? p.ved}`}>
                   <b>{p.navn}</b>
                   <span>{[levetid(p), p.fs].filter(Boolean).join(", ")}</span>
                   <small>{p.nr ? slektskap(p.nr) : `${p.rolle}${p.rolle!.startsWith("Barn av") ? "" : ` til ${aner.get(p.ved!)!.navn}`}`}</small>
@@ -219,7 +244,7 @@ export default function Slektstre({ fortellinger, historie, personer, bilder, ch
             ))}
           </ul>
         </div>
-      </section>
+      </section>}
     </>
   );
 }

@@ -74,7 +74,7 @@ function Stamtre({ p, stopp = false, navn }: { p: Slektning; stopp?: boolean; na
 
 export default function Levende({ topp }: { topp: Slektning }) {
   return (
-    <section id="levende">
+    <section className="levende">
       <div className="wrap">
         <h2>Slekta som lever i dag</h2>
         <p className="ingress">

@@ -8,6 +8,11 @@
   .slekt .ingress{color:var(--mute);margin-top:10px}
   .slekt .tre{padding-top:clamp(28px,3vw,48px)}
 
+  .slekt-topp{padding-top:clamp(28px,3vw,48px)}
+  .faner{display:flex;gap:clamp(18px,2.4vw,36px);margin-top:18px;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+  .faner a{line-height:48px;border-bottom:2px solid transparent}
+  .faner a[aria-current]{border-color:var(--red)}
+  .slekt-topp ~ section:not(.paper){padding-top:clamp(28px,3vw,48px)}
   .vei{display:flex;flex-wrap:wrap;margin:22px 0 14px;font-size:15px}
   .vei > *{padding:6px 0}
   .vei > * + *::before{content:"›";color:var(--mute);margin:0 10px;display:inline-block}
@@ -46,7 +51,7 @@
   .gruppe li span{color:var(--mute)}
   .gruppe li p{margin-top:2px;font-size:15px}
 
-  #levende{scroll-margin-top:80px}
+  
   /* Smal skjerm: innrykket liste. Bred skjerm: rader ovenfra og ned, med par side om side. */
   .stamtre{--strek:rgba(28,28,26,.42);--g:8px;margin:28px 0 0}
   .stamtre ul{list-style:none;margin:0;padding:0}
@@ -70,7 +75,7 @@
   .slektstrar article > p{color:var(--mute);margin-top:4px}
   @media (max-width:899px){.navn span.ansikt{display:none}}
   @media (min-width:900px){
-    #levende .wrap.vid{width:100%;max-width:2000px;padding-inline:24px}
+    .levende .wrap.vid{width:100%;max-width:2000px;padding-inline:24px}
     .slektstrar article > h3,.slektstrar article > p{text-align:center}
     .rulle{overflow-x:auto;container-type:inline-size;padding-bottom:12px}
     /* Kortene er så brede som treet tillater. --n er antall kort i bredden. */
@@ -124,7 +129,7 @@
 
   .alle-topp{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
   .alle-topp label{width:min(420px,100%)}
-  .alle{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));column-gap:28px;max-height:560px;overflow:auto;border-block:1px solid var(--line)}
+  .alle{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));column-gap:28px;border-block:1px solid var(--line)}
   .alle a{display:block;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line);height:100%}
   .alle a:hover b{text-decoration:underline}
   .alle b{display:block;font-weight:500;font-size:16px;line-height:1.35}
