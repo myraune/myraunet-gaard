@@ -177,6 +177,27 @@
   .alle a:hover b{text-decoration:underline}
   .alle b{display:block;font-weight:500;font-size:16px;line-height:1.35}
   .alle span,.alle small{display:block;font-size:14px;line-height:1.45;color:var(--mute)}
+  /* historiebanken */
+  .typer{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .typer button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:none;font:400 15px var(--sans);color:var(--ink);cursor:pointer}
+  .typer button:hover{border-color:var(--ink)}
+  .typer button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .typer span{opacity:.65;margin-left:6px}
+  .arkiv-rad{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;color:var(--mute);font-size:15px}
+  .arkiv-rad button{min-height:44px;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .arkiv{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));column-gap:48px;border-top:1px solid var(--line)}
+  .arkiv li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .arkiv .innhold{flex:1;min-width:0}
+  .arkiv .innhold > small{display:block;font-size:14px;color:var(--mute)}
+  .arkiv b{display:block;font:400 19px/1.25 var(--serif);overflow-wrap:break-word;margin-top:2px}
+  .arkiv p{font-size:15px;line-height:1.45;color:var(--mute);margin-top:4px;max-width:62ch}
+  .arkiv .folk{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;margin-top:6px;color:var(--mute)}
+  .arkiv a{text-decoration:none}
+  .arkiv .folk a{color:inherit;padding:3px 0}
+  .arkiv a:hover{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+  .arkiv .foto{flex:none;align-self:start;width:96px;height:96px;padding:0;border:0;border-radius:6px;overflow:hidden;background:var(--paper);cursor:zoom-in}
+  .arkiv .foto img{width:100%;height:100%;object-fit:cover}
+
   .slekt-bunn{display:flex;gap:24px 48px;align-items:center;justify-content:space-between;flex-wrap:wrap}
   .slekt-bunn p{max-width:80ch;font-size:15px;color:var(--mute);flex:1 1 320px}
 

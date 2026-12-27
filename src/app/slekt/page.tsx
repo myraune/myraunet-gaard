@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Bildeviser from "@/components/site/Bildeviser";
-import { innlogget, lesTre } from "@/lib/slekt";
+import { saker } from "@/lib/avisa";
+import { innlogget, lesTre, type Arkivsak } from "@/lib/slekt";
 import { loggUt } from "./handlinger";
 import Innlogging from "./Innlogging";
+import Arkiv from "./Arkiv";
 import Slektstre from "./Slektstre";
 import "./slekt.css";
 
@@ -15,6 +17,11 @@ const album = [
   { nr: 1, tittel: "Fra det gamle albumet", tekst: "Vet du hvem de er? Si fra til Andreas, så skriver vi inn navnene." },
   { nr: 2, tittel: "Fra familiefilmene", tekst: "" },
 ];
+
+/** Sakene på "I avisa" er med i arkivet også. Minneordet fra 1933 ligger der alt, med bilde. */
+const omGarden: Arkivsak[] = saker.filter((s) => s.dato > "1934").map((s) => ({
+  id: s.url, type: "avis", dato: s.dato, tittel: s.tittel, tekst: s.tekst, kilde: s.side ? `${s.avis}, side ${s.side}` : s.avis, u: s.url, folk: [],
+}));
 
 export default async function SlektPage() {
   if (!(await innlogget())) {
@@ -29,11 +36,11 @@ export default async function SlektPage() {
     );
   }
 
-  const { levende, fortellinger, historie, personer, bilder } = await lesTre();
+  const { arkiv, levende, fortellinger, historie, personer, bilder } = await lesTre();
   return (
     <div className="slekt-side"><div className="slekt">
       <Bildeviser>
-        <Slektstre fortellinger={fortellinger} historie={historie} personer={personer} bilder={bilder} levende={levende} album={album.map((a) => (
+        <Slektstre arkiv={<Arkiv saker={[...arkiv, ...omGarden]} bilder={bilder} />} fortellinger={fortellinger} historie={historie} personer={personer} bilder={bilder} levende={levende} album={album.map((a) => (
           <section key={a.nr} className={a.nr === 2 ? "paper" : ""}>
             <div className="wrap">
               <h2>{a.tittel}</h2>

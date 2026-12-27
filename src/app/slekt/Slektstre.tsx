@@ -19,7 +19,7 @@ let sistePerson = "";
 const lesHash = () => (/^#(?!p\d)./.test(location.hash) ? sistePerson : (sistePerson = location.hash));
 
 /** Én del av siden vises om gangen. Adressen bestemmer hvilken, så lenker og tilbakeknappen virker. */
-const FANER = [["levende", "Familien i dag"], ["forfedre", "Forfedre"], ["historier", "Historien"], ["bilder", "Bilder"], ["alle", "Alle navn"]] as const;
+const FANER = [["levende", "Familien i dag"], ["forfedre", "Forfedre"], ["historier", "Historien"], ["arkiv", "Arkiv"], ["bilder", "Bilder"], ["alle", "Alle navn"]] as const;
 const lesFane = () => {
   const h = location.hash.slice(1);
   if (/^p\d/.test(h)) return "forfedre";
@@ -33,7 +33,7 @@ function Ansikt({ p }: { p: Person }) {
     : <span className="ansikt" aria-hidden="true">{p.navn[0]}</span>;
 }
 
-export default function Slektstre({ fortellinger, historie, personer, bilder, levende, album }: { levende: Slektning; album: ReactNode; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> }) {
+export default function Slektstre({ fortellinger, historie, personer, bilder, levende, album, arkiv }: { arkiv: ReactNode; levende: Slektning; album: ReactNode; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> }) {
   const [sok, setSok] = useState("");
   const hash = useSyncExternalStore(lytt, lesHash, () => "");
 
@@ -73,6 +73,7 @@ export default function Slektstre({ fortellinger, historie, personer, bilder, le
 
       {fane === "levende" && <Levende topp={levende} personer={personer} historie={historie} bilder={bilder} />}
       {fane === "bilder" && album}
+      {fane === "arkiv" && arkiv}
 
       {fane === "forfedre" && <><section className="tre" id="tre">
         <div className="wrap">

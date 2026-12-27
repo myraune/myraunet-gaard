@@ -60,7 +60,24 @@ export type Slektning = {
   ansikt?: string;
   barn?: Slektning[];
 };
-export type Tre = { levende: Slektning; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> };
+/** Én ting i historiebanken: en kilde, et bilde eller noe familien har tatt vare på. */
+export type Arkivsak = {
+  id: string | number;
+  type: "avis" | "bok" | "kirkebok" | "telling" | "bilde" | "ting" | "brev";
+  /** 1933, 1933-12 eller 1933-12-22. Tom når vi ikke vet. */
+  dato: string;
+  /** Når tidspunktet bare er omtrentlig, som "omkring 1953". */
+  nar?: string;
+  tittel: string;
+  tekst: string;
+  kilde: string;
+  u: string | null;
+  /** Nummeret er forfaren personen vises sammen med i treet. */
+  folk: { navn: string; nr?: number }[];
+  /** Id i "bilder". */
+  bilde?: string | null;
+};
+export type Tre = { arkiv: Arkivsak[]; levende: Slektning; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> };
 
 export const KAKE = "slekt";
 export const VARIGHET = 60 * 60 * 24 * 180;
