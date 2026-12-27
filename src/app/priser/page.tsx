@@ -1,79 +1,48 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import Avslutning from "@/components/site/Avslutning";
+import Bilde from "@/components/site/Bilde";
+import { Brodsmuler } from "@/components/site/Sidetopp";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Priser",
-  description: "Priser for leie av Myraunet Gård: bryllupshelg kr 10 000, Gildesalen kr 4 000, Grisehuset kr 2 500, begge lokaler kr 5 000.",
-  alternates: { canonical: "/priser" },
-};
+export const metadata = meta({
+  tittel: "Priser på selskapslokaler og bryllup",
+  beskrivelse: "Bryllupshelg kr 10 000, Gildesalen kr 4 000, Grisehuset kr 2 500, begge lokaler kr 5 000. Alle priser på Myraunet Gård er inkludert mva.",
+  sti: "/priser",
+  bilde: "/bilder/gildesalen-sal.jpg",
+  alt: "Gildesalen med tømmervegger",
+});
+
+const priser: [string, string, string?][] = [
+  ["Bryllupshelg", "kr 10 000", "Torsdag til søndag, inkl. vask"],
+  ["Gildesalen", "kr 4 000", "kr 6 000 ved 3 dager eller mer"],
+  ["Grisehuset", "kr 2 500", "Ferdig vasket"],
+  ["Begge lokaler", "kr 5 000"],
+  ["Rengjøring", "kr 1 000 / 500", "Gildesalen / Grisehuset"],
+  ["Kjøkkenhjelp", "kr 300 per time"],
+  ["Foto og film", "Etter avtale", "Halv eller hel dag"],
+];
 
 export default function PriserPage() {
   return (
     <>
-      <section className="phero">
+      <Brodsmuler sti="/priser" navn="Priser" />
+      <section className="todelt">
         <div className="wrap">
-          <div className="top">
-            <div>
-              <p className="eyebrow">Priser</p>
-              <h1>Enkle priser</h1>
-            </div>
-            <div className="side">
-              <p>Dere leier lokalet og tar med egen mat og drikke. Alle priser er inkludert mva.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="reveal" style={{ paddingTop: "clamp(40px,5vw,60px)" }}>
-        <div className="wrap prices">
           <div>
-            <p className="eyebrow">Leie</p>
-            <h2>Lokaler</h2>
+            <h1>Enkle priser</h1>
+            <p>Dere leier lokalet og tar med egen mat og drikke. Alle priser er inkludert mva.</p>
+            <div className="img"><Bilde src="/bilder/gildesalen-sal.jpg" alt="Gildesalen med tømmervegger og langbord" forst /></div>
           </div>
-          <table><tbody>
-            <tr>
-              <td>Bryllupshelg<small>Torsdag til søndag, inkl. vask</small></td>
-              <td>kr 10 000</td>
-            </tr>
-            <tr>
-              <td>Gildesalen<small>kr 6 000 ved 3 dager eller mer</small></td>
-              <td>kr 4 000</td>
-            </tr>
-            <tr>
-              <td>Grisehuset<small>Ferdig vasket</small></td>
-              <td>kr 2 500</td>
-            </tr>
-            <tr>
-              <td>Begge lokaler</td>
-              <td>kr 5 000</td>
-            </tr>
-            <tr>
-              <td>Rengjøring<small>Gildesalen / Grisehuset</small></td>
-              <td>kr 1 000 / 500</td>
-            </tr>
-            <tr>
-              <td>Kjøkkenhjelp</td>
-              <td>kr 300 per time</td>
-            </tr>
-            <tr>
-              <td>Foto og film<small>Halv eller hel dag</small></td>
-              <td>Etter avtale</td>
-            </tr>
+          <table className="prisliste"><tbody>
+            {priser.map(([hva, pris, info]) => (
+              <tr key={hva}>
+                <td>{hva}{info && <small>{info}</small>}</td>
+                <td>{pris}</td>
+              </tr>
+            ))}
           </tbody></table>
         </div>
       </section>
-      <section className="reveal" style={{ paddingTop: "0" }}>
-        <div className="wrap">
-          <div className="cta">
-            <div>
-              <h2>Klar til å sjekke datoen?</h2>
-            </div>
-            <div className="btns">
-              <Link className="btn" href="/kontakt">Sjekk dato</Link>
-              <a className="btn ghost" href="tel:+4795284333">Ring 952 84 333</a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Avslutning tittel="Klar til å sjekke datoen?" tekst="Vi svarer vanligvis innen 24 timer." />
     </>
   );
 }

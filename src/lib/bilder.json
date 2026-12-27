@@ -1,0 +1,603 @@
+{
+ "/bilder/detalj-blomster.jpg": {
+  "b": 1800,
+  "h": 1200,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/detalj-bord.jpg": {
+  "b": 1800,
+  "h": 1200,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/gaarden-skilt.jpg": {
+  "b": 1800,
+  "h": 1200,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/garden/1950-hoyonn.jpg": {
+  "b": 579,
+  "h": 538,
+  "w": [
+   579
+  ]
+ },
+ "/bilder/garden/1950-ku.jpg": {
+  "b": 520,
+  "h": 538,
+  "w": [
+   520
+  ]
+ },
+ "/bilder/garden/1950-lia.jpg": {
+  "b": 916,
+  "h": 626,
+  "w": [
+   640,
+   916
+  ]
+ },
+ "/bilder/garden/1950-slatten.jpg": {
+  "b": 732,
+  "h": 626,
+  "w": [
+   640,
+   732
+  ]
+ },
+ "/bilder/garden/1950-traktor.jpg": {
+  "b": 500,
+  "h": 538,
+  "w": [
+   500
+  ]
+ },
+ "/bilder/garden/1970-barn-paa-ku.jpg": {
+  "b": 339,
+  "h": 516,
+  "w": [
+   339
+  ]
+ },
+ "/bilder/garden/1970-fjoset.jpg": {
+  "b": 382,
+  "h": 516,
+  "w": [
+   382
+  ]
+ },
+ "/bilder/garden/1970-garden.jpg": {
+  "b": 1633,
+  "h": 598,
+  "w": [
+   640,
+   1280,
+   1633
+  ]
+ },
+ "/bilder/garden/1970-kalv.jpg": {
+  "b": 325,
+  "h": 516,
+  "w": [
+   325
+  ]
+ },
+ "/bilder/garden/1970-matpause.jpg": {
+  "b": 440,
+  "h": 508,
+  "w": [
+   440
+  ]
+ },
+ "/bilder/gildesalen-bord.jpg": {
+  "b": 1600,
+  "h": 1066,
+  "w": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "/bilder/gildesalen-langbord.jpg": {
+  "b": 1600,
+  "h": 1066,
+  "w": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "/bilder/gildesalen-sal.jpg": {
+  "b": 1800,
+  "h": 1200,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/grisehuset.jpg": {
+  "b": 1600,
+  "h": 1025,
+  "w": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "/bilder/hanne-og-gustav.jpg": {
+  "b": 1600,
+  "h": 1108,
+  "w": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "/bilder/hovedhuset-trapp.jpg": {
+  "b": 1800,
+  "h": 1200,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/nekrolog-1933.jpg": {
+  "b": 760,
+  "h": 1974,
+  "w": [
+   640,
+   760
+  ]
+ },
+ "/bilder/slekta/01-fire-ved-grunnmuren.jpg": {
+  "b": 837,
+  "h": 1324,
+  "w": [
+   640,
+   837
+  ]
+ },
+ "/bilder/slekta/05-mann-med-foll.jpg": {
+  "b": 1156,
+  "h": 786,
+  "w": [
+   640,
+   1156
+  ]
+ },
+ "/bilder/slekta/06-tre-i-hestevogn.jpg": {
+  "b": 1130,
+  "h": 734,
+  "w": [
+   640,
+   1130
+  ]
+ },
+ "/bilder/slekta/07-par-i-atelier.jpg": {
+  "b": 871,
+  "h": 1400,
+  "w": [
+   640,
+   871
+  ]
+ },
+ "/bilder/slekta/08-familie-paa-trappa.jpg": {
+  "b": 1073,
+  "h": 1400,
+  "w": [
+   640,
+   1073
+  ]
+ },
+ "/bilder/slekta/09-mann-med-barnevogn.jpg": {
+  "b": 1033,
+  "h": 1349,
+  "w": [
+   640,
+   1033
+  ]
+ },
+ "/bilder/slekta/11-stor-gruppe-ved-doera.jpg": {
+  "b": 1200,
+  "h": 893,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "/bilder/slekta/12-eldre-med-barn-paa-fanget.jpg": {
+  "b": 983,
+  "h": 1310,
+  "w": [
+   640,
+   983
+  ]
+ },
+ "/bilder/slekta/15-seks-i-atelier.jpg": {
+  "b": 918,
+  "h": 1358,
+  "w": [
+   640,
+   918
+  ]
+ },
+ "/bilder/slekta/andreas-og-magnus.jpg": {
+  "b": 614,
+  "h": 768,
+  "w": [
+   614
+  ]
+ },
+ "/bilder/slekta/dina.jpg": {
+  "b": 588,
+  "h": 855,
+  "w": [
+   588
+  ]
+ },
+ "/bilder/slekta/familien-i-dag.jpg": {
+  "b": 1024,
+  "h": 768,
+  "w": [
+   640,
+   1024
+  ]
+ },
+ "/bilder/slekta/gunnar-og-mette.jpg": {
+  "b": 786,
+  "h": 416,
+  "w": [
+   640,
+   786
+  ]
+ },
+ "/bilder/slekta/gustav-familie-1953.jpg": {
+  "b": 1007,
+  "h": 653,
+  "w": [
+   640,
+   1007
+  ]
+ },
+ "/bilder/slekta/gustav-johan.jpg": {
+  "b": 205,
+  "h": 296,
+  "w": [
+   205
+  ]
+ },
+ "/bilder/slekta/lars-kjersti-barna.jpg": {
+  "b": 988,
+  "h": 665,
+  "w": [
+   640,
+   988
+  ]
+ },
+ "/bilder/slekta/lars-kjorer-hoy.jpg": {
+  "b": 1007,
+  "h": 719,
+  "w": [
+   640,
+   1007
+  ]
+ },
+ "/bilder/slekta/lars.jpg": {
+  "b": 593,
+  "h": 855,
+  "w": [
+   593
+  ]
+ },
+ "/bilder/slekta/myraunet-1950.jpg": {
+  "b": 1007,
+  "h": 676,
+  "w": [
+   640,
+   1007
+  ]
+ },
+ "/bilder/slekta/traktor-og-folk.jpg": {
+  "b": 1007,
+  "h": 650,
+  "w": [
+   640,
+   1007
+  ]
+ },
+ "/bilder/stabburet.jpg": {
+  "b": 1600,
+  "h": 1025,
+  "w": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "/bilder/tun-bryllup.jpg": {
+  "b": 1600,
+  "h": 1066,
+  "w": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "/bilder/tun-vinter.jpg": {
+  "b": 1600,
+  "h": 1200,
+  "w": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "/bilder/tunet-sommer.jpg": {
+  "b": 1800,
+  "h": 1350,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/vinter-kveld.jpg": {
+  "b": 1800,
+  "h": 1350,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/img/bord-blomster.jpg": {
+  "b": 1200,
+  "h": 1800,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "/img/bord-nummer.jpg": {
+  "b": 1200,
+  "h": 1800,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "/img/detalj-glass.jpg": {
+  "b": 1200,
+  "h": 1800,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "/img/detalj-vase.jpg": {
+  "b": 1200,
+  "h": 1800,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "/img/frosta-brygge-1.jpg": {
+  "b": 1408,
+  "h": 700,
+  "w": [
+   640,
+   1280,
+   1408
+  ]
+ },
+ "/img/frosta-fjordbuer-1.jpg": {
+  "b": 1600,
+  "h": 1066,
+  "w": [
+   640,
+   1280,
+   1600
+  ]
+ },
+ "/img/gildesalen-bord-6.jpg": {
+  "b": 1800,
+  "h": 1199,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/img/gildesalen-bord-hoy.jpg": {
+  "b": 1200,
+  "h": 1800,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "/img/gildesalen-dekket-bred.jpg": {
+  "b": 1800,
+  "h": 1199,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/img/gildesalen-solsikker.jpg": {
+  "b": 1800,
+  "h": 1199,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/img/hanne-gustav-dor.jpg": {
+  "b": 900,
+  "h": 600,
+  "w": [
+   640,
+   900
+  ]
+ },
+ "/img/hanne-gustav-gronnsaker.jpg": {
+  "b": 980,
+  "h": 653,
+  "w": [
+   640,
+   980
+  ]
+ },
+ "/img/hauganfjara-1.jpg": {
+  "b": 1000,
+  "h": 750,
+  "w": [
+   640,
+   1000
+  ]
+ },
+ "/img/klostergarden-1.jpg": {
+  "b": 1217,
+  "h": 1219,
+  "w": [
+   640,
+   1217
+  ]
+ },
+ "/img/raago-aker.jpg": {
+  "b": 885,
+  "h": 500,
+  "w": [
+   640,
+   885
+  ]
+ },
+ "/img/raago-dor.jpg": {
+  "b": 1000,
+  "h": 700,
+  "w": [
+   640,
+   1000
+  ]
+ },
+ "/img/raago-hero.jpg": {
+  "b": 1000,
+  "h": 750,
+  "w": [
+   640,
+   1000
+  ]
+ },
+ "/img/raago-kasser-2.jpg": {
+  "b": 750,
+  "h": 500,
+  "w": [
+   640,
+   750
+  ]
+ },
+ "/img/raago-kasser.jpg": {
+  "b": 800,
+  "h": 460,
+  "w": [
+   640,
+   800
+  ]
+ },
+ "/img/raago-pakking.jpg": {
+  "b": 1000,
+  "h": 667,
+  "w": [
+   640,
+   1000
+  ]
+ },
+ "/img/raago-skilt.jpg": {
+  "b": 1200,
+  "h": 800,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "/img/raago-stand.jpg": {
+  "b": 752,
+  "h": 500,
+  "w": [
+   640,
+   752
+  ]
+ },
+ "/img/raago-team.jpg": {
+  "b": 1200,
+  "h": 695,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "/img/raago-tun.jpg": {
+  "b": 900,
+  "h": 600,
+  "w": [
+   640,
+   900
+  ]
+ },
+ "/img/raago-vinter.jpg": {
+  "b": 800,
+  "h": 492,
+  "w": [
+   640,
+   800
+  ]
+ },
+ "/img/stemning.jpg": {
+  "b": 1200,
+  "h": 1800,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "/img/tun-arrangement.jpg": {
+  "b": 1200,
+  "h": 840,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "/img/tun-folk.jpg": {
+  "b": 1200,
+  "h": 800,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "/img/vaagen-1.jpg": {
+  "b": 1200,
+  "h": 900,
+  "w": [
+   640,
+   1200
+  ]
+ }
+}

@@ -1,143 +1,72 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import Avslutning from "@/components/site/Avslutning";
+import Bilde from "@/components/site/Bilde";
+import Sidetopp from "@/components/site/Sidetopp";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Lokaler",
-  description: "Gildesalen (180 kvm, inntil 100 gjester) og Grisehuset (80 kvm, ca. 35 gjester) på Myraunet Gård, Frosta.",
-  alternates: { canonical: "/lokaler" },
-};
+export const metadata = meta({
+  tittel: "Selskapslokaler til leie på Frosta",
+  beskrivelse: "Gildesalen er 180 kvm og tar inntil 100 gjester. Grisehuset er 80 kvm og tar ca. 35. Begge ligger på Myraunet Gård på Frosta, med kjøkken og parkering.",
+  sti: "/lokaler",
+  bilde: "/img/gildesalen-dekket-bred.jpg",
+  alt: "Gildesalen dekket med lange bord og hvite stoltrekk",
+});
 
 export default function LokalerPage() {
   return (
     <>
-      <section className="phero">
-        <div className="wrap">
-          <div className="top">
-            <div>
-              <svg className="ic" aria-hidden="true"><use href="#i-tun"></use></svg>
-              <p className="eyebrow">Lokaler</p>
-              <h1>Gildesalen og Grisehuset</h1>
-            </div>
-            <div className="side">
-              <p>
-                Gildesalen til de store selskapene, Grisehuset til de små eller som ekstra plass.
-              </p>
-              <Link className="btn" href="/kontakt">Sjekk om datoen er ledig</Link>
-            </div>
-          </div>
-          <div className="photo">
-            <img src="/bilder/tunet-sommer.jpg" alt="Tunet mellom de røde bygningene, gjester ved langbord" />
-          </div>
-        </div>
-      </section>
-      <section id="gildesalen" className="reveal">
+      <Sidetopp
+        sti="/lokaler"
+        navn="Lokaler"
+        tittel="Gildesalen og Grisehuset"
+        tekst="Gildesalen til de store selskapene, Grisehuset til de små eller som ekstra plass."
+        bilde={{ src: "/bilder/tunet-sommer.jpg", alt: "Tunet mellom de røde bygningene, gjester ved langbord" }}
+      >
+        <Link className="btn" href="/kontakt">Sjekk om datoen er ledig</Link>
+      </Sidetopp>
+      <section id="gildesalen" className="paper reveal">
         <div className="wrap split">
-          <div className="img">
-            <img src="/img/gildesalen-dekket-bred.jpg" alt="Gildesalen dekket med lange bord og hvite stoltrekk" loading="lazy" />
-          </div>
+          <div className="img"><Bilde src="/img/gildesalen-dekket-bred.jpg" alt="Gildesalen dekket med lange bord og hvite stoltrekk" /></div>
           <div className="body">
-            <svg className="ic" aria-hidden="true"><use href="#i-fjos"></use></svg>
-            <p className="eyebrow" style={{ margin: "0" }}>180 kvm, inntil 100 gjester</p>
             <h2>Gildesalen</h2>
             <p>
-              Den store salen ligger i gammelfjøset i låven fra 1923, med tømmervegger og runde stolper. Kjøkkenet følger med, vi har dekketøy til 100 personer, og kjøkkenhjelp kan leies for kr 300 per time.
+              Den store salen ligger i gammelfjøset i låven fra 1923, med tømmervegger og runde stolper. Kjøkkenet følger med, vi har dekketøy til 100 personer, og kjøkkenhjelp kan leies for kr 300 per time.
             </p>
             <table><tbody>
-              <tr>
-                <td>Leie</td>
-                <td>kr 4 000</td>
-              </tr>
-              <tr>
-                <td>Tre dager eller mer</td>
-                <td>kr 6 000</td>
-              </tr>
-              <tr>
-                <td>Rengjøring</td>
-                <td>kr 1 000</td>
-              </tr>
-              <tr>
-                <td>Kjøkkenhjelp</td>
-                <td>kr 300 per time</td>
-              </tr>
+              <tr><td>Størrelse</td><td>180 kvm, inntil 100 gjester</td></tr>
+              <tr><td>Leie</td><td>kr 4 000</td></tr>
+              <tr><td>Tre dager eller mer</td><td>kr 6 000</td></tr>
+              <tr><td>Rengjøring</td><td>kr 1 000</td></tr>
             </tbody></table>
           </div>
         </div>
       </section>
-      <section id="grisehuset" className="paper reveal">
+      <section id="grisehuset" className="reveal">
         <div className="wrap split rev">
-          <div className="img">
-            <img src="/bilder/grisehuset.jpg" alt="Grisehuset med bord satt opp i hestesko" loading="lazy" />
-          </div>
+          <div className="img"><Bilde src="/bilder/grisehuset.jpg" alt="Grisehuset med bord satt opp i hestesko" /></div>
           <div className="body">
-            <svg className="ic" aria-hidden="true"><use href="#i-hus"></use></svg>
-            <p className="eyebrow" style={{ margin: "0" }}>80 kvm, ca. 35 gjester</p>
             <h2>Grisehuset</h2>
             <p>Det mindre lokalet, levert ferdig vasket. Passer til mindre selskap, eller som ekstra plass og mingleområde.</p>
             <table><tbody>
-              <tr>
-                <td>Leie</td>
-                <td>kr 2 500</td>
-              </tr>
-              <tr>
-                <td>Rengjøring</td>
-                <td>kr 500</td>
-              </tr>
+              <tr><td>Størrelse</td><td>80 kvm, ca. 35 gjester</td></tr>
+              <tr><td>Leie</td><td>kr 2 500</td></tr>
+              <tr><td>Rengjøring</td><td>kr 500</td></tr>
+              <tr><td>Sammen med Gildesalen</td><td>kr 5 000</td></tr>
             </tbody></table>
           </div>
         </div>
       </section>
-      <section className="reveal">
+      <section className="paper reveal">
         <div className="wrap">
-          <div className="head">
-            <div>
-              <p className="eyebrow">Ute</p>
-              <h2>Tunet og resten av gården</h2>
-            </div>
-          </div>
+          <h2 className="over">Ute på tunet</h2>
           <ul className="incl">
-            <li>
-              <svg className="ic" aria-hidden="true"><use href="#i-vielse"></use></svg>
-              <div><b>Vielse på tunet</b><span>Seremonien kan stå ute mellom husene.</span></div>
-            </li>
-            <li>
-              <svg className="ic" aria-hidden="true"><use href="#i-tre"></use></svg>
-              <div><b>Treet midt på tunet</b><span>Samlingspunkt til bilder og mingling.</span></div>
-            </li>
-            <li>
-              <svg className="ic" aria-hidden="true"><use href="#i-parkering"></use></svg>
-              <div><b>Parkering</b><span>Plass til over 100 biler.</span></div>
-            </li>
-            <li>
-              <svg className="ic" aria-hidden="true"><use href="#i-langbord"></use></svg>
-              <div><b>Begge lokaler</b><span>Gildesalen og Grisehuset sammen for kr 5 000.</span></div>
-            </li>
-            <li>
-              <svg className="ic" aria-hidden="true"><use href="#i-bukett"></use></svg>
-              <div><b>Egen pynt</b><span>Dere pynter som dere vil.</span></div>
-            </li>
-            <li>
-              <svg className="ic" aria-hidden="true"><use href="#i-tun"></use></svg>
-              <div><b>Hele tunet</b><span>Bygningene ligger samlet rundt tunet.</span></div>
-            </li>
+            <li><b>Vielse</b><span>Seremonien kan stå ute mellom husene.</span></li>
+            <li><b>Treet midt på tunet</b><span>Samlingspunkt til bilder og mingling.</span></li>
+            <li><b>Parkering</b><span>Plass til over 100 biler.</span></li>
           </ul>
         </div>
       </section>
-      <section className="reveal" style={{ paddingTop: "0" }}>
-        <div className="wrap">
-          <div className="cta">
-            <div>
-              <h2>Vil dere se lokalene?</h2>
-              <p style={{ color: "var(--mute)", marginTop: "10px" }}>
-                Ring eller send oss en dato, så avtaler vi en visning.
-              </p>
-            </div>
-            <div className="btns">
-              <Link className="btn" href="/kontakt">Sjekk dato</Link>
-              <a className="btn ghost" href="tel:+4795284333">Ring 952 84 333</a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Avslutning tittel="Vil dere se lokalene?" tekst="Ring eller send oss en dato, så avtaler vi en visning." />
     </>
   );
 }

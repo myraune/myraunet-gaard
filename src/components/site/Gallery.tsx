@@ -1,30 +1,26 @@
-"use client";
+import Bilde, { forhold } from "./Bilde";
+import Bildeviser from "./Bildeviser";
 
-import { useRef, useState } from "react";
+export type Item = { src: string; alt: string };
 
-type Item = { w: string; src: string; alt: string };
-
-export default function Gallery({ items }: { items: Item[] }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState<Item | null>(null);
-
-  const show = (item: Item) => {
-    setOpen(item);
-    dialog.current?.showModal();
-  };
-
+/** Rader der alle bilder er like høye og ingen er beskåret. Åpnes store i Bildeviser. */
+export default function Gallery({ rader }: { rader: Item[][] }) {
   return (
-    <>
-      <div className="gal">
-        {items.map((item) => (
-          <button key={item.src} className={item.w} type="button" onClick={() => show(item)}>
-            <img src={item.src} alt={item.alt} loading="lazy" />
-          </button>
-        ))}
+    <Bildeviser>
+      <div className="fotoalbum">
+        {rader.map((rad) => {
+          const sum = rad.reduce((s, b) => s + forhold(b.src), 0);
+          return (
+            <div className="foto-rad" key={rad[0].src}>
+              {rad.map((b) => (
+                <button key={b.src} type="button" className="foto" aria-label={`Vis stort: ${b.alt}`} style={{ flex: `${10 * forhold(b.src)} 1 0` }}>
+                  <Bilde src={b.src} alt={b.alt} sizes={`(max-width:700px) 50vw, ${Math.ceil((100 * forhold(b.src)) / sum)}vw`} />
+                </button>
+              ))}
+            </div>
+          );
+        })}
       </div>
-      <dialog ref={dialog} onClick={() => dialog.current?.close()} onClose={() => setOpen(null)}>
-        {open && <img src={open.src} alt={open.alt} />}
-      </dialog>
-    </>
+    </Bildeviser>
   );
 }

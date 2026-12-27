@@ -7,9 +7,9 @@ const NORGE = "M663 211L642 212L652 229L647 247L636 260L647 266L636 279L597 265L
 const GARD = { x: 248.1, y: 753.4 };
 
 export const reisetider = [
-  { tid: "70 minutter", hvordan: "med bil fra Trondheim sentrum" },
-  { tid: "40 minutter", hvordan: "med bil fra Trondheim lufthavn Værnes" },
-  { tid: "15 minutter", hvordan: "med bil fra Åsen stasjon" },
+  { tid: "70 minutter", hvordan: "Med bil fra Trondheim sentrum" },
+  { tid: "40 minutter", hvordan: "Med bil fra Trondheim lufthavn Værnes" },
+  { tid: "15 minutter", hvordan: "Med bil fra Åsen stasjon" },
 ];
 
 export default function Norgeskart() {

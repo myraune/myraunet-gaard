@@ -1,12 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import Bilde from "@/components/site/Bilde";
 import Bildeviser from "@/components/site/Bildeviser";
+import { Brodsmuler } from "@/components/site/Sidetopp";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Historie",
-  description: "Myraunet Gård på Frosta er nevnt første gang i 1557, som Myrum. Drevet av Hanne og Gustav Myraune siden 2013.",
-  alternates: { canonical: "/historie" },
-};
+export const metadata = meta({
+  tittel: "Historien om Myraunet på Frosta siden 1557",
+  beskrivelse: "Myraunet på Frosta er nevnt første gang i 1557, som Myrum. Les om slekta Myraune, se gamle bilder og finn alle som har drevet gården.",
+  sti: "/historie",
+  bilde: "/bilder/slekta/myraunet-1950.jpg",
+  alt: "Myraunet omkring 1950",
+});
 
 type Bilde = { fil: string; b: number; h: number; alt: string; tekst?: string };
 
@@ -103,7 +107,7 @@ function Foto({ bilde }: { bilde: Bilde }) {
   const src = `${bilde.fil.startsWith("/") ? "" : "/bilder/"}${bilde.fil}.jpg`;
   return (
     <button type="button" className="foto" data-tekst={bilde.tekst ?? ""} style={{ flex: `${forhold(bilde)} 1 0` }}>
-      <img src={src} width={bilde.b} height={bilde.h} alt={bilde.alt} loading="lazy" />
+      <Bilde src={src} alt={bilde.alt} sizes="(max-width:700px) 50vw, 25vw" />
     </button>
   );
 }
@@ -111,10 +115,10 @@ function Foto({ bilde }: { bilde: Bilde }) {
 export default function HistoriePage() {
   return (
     <div className="historie">
+      <Brodsmuler sti="/historie" navn="Historie" />
       <section className="topp">
         <div className="wrap">
           <div>
-            <p className="eyebrow">Historie</p>
             <h1>Nevnt første gang i 1557</h1>
             <p>
               Gården het den gang Myrum. Kirka eide jorda til 1832. Slekta som driver gården i dag, kom hit fra Hovdal i 1874, og Hanne og Gustav er femte generasjon.
@@ -126,7 +130,7 @@ export default function HistoriePage() {
             </div>
           </div>
           <figure>
-            <img src="/bilder/slekta/myraunet-1950.jpg" width={1007} height={676} alt="Hovedhuset, låven og stabburet på Myraunet, med hesjer på jordet" />
+            <Bilde src="/bilder/slekta/myraunet-1950.jpg" alt="Hovedhuset, låven og stabburet på Myraunet, med hesjer på jordet" forst />
             <figcaption>Myraunet omkring 1950</figcaption>
           </figure>
         </div>
@@ -134,7 +138,6 @@ export default function HistoriePage() {
       <section className="paper reveal">
         <div className="wrap tid">
           <div>
-            <p className="eyebrow">Tidslinje</p>
             <h2>Over 450 år på samme sted</h2>
             <div className="years">
               <div>
@@ -198,7 +201,6 @@ export default function HistoriePage() {
       <Bildeviser>
         <section id="slekta" className="reveal">
           <div className="wrap">
-            <p className="eyebrow">Slekta</p>
             <h2>Fem generasjoner på Myraunet</h2>
             <p className="for-myraunet">
               Før Myraunet bodde slekta på Hovdal. I folketellingen fra 1801 står gårdmann Villum Joensen og Bereth Helgesdatter der med fem barn. Sønnen Joen var 23 år og soldat. Ifølge slektstrær på MyHeritage var han far til Andreas og farfar til Gunnar.
@@ -220,7 +222,7 @@ export default function HistoriePage() {
             </div>
             <p className="kilde">Kilder: kirkebøker og folketellinger i Digitalarkivet, slektstrær på MyHeritage, Frostingen 1933 og gårdens egen historie</p>
             <div className="solv">
-              <img src="/img/gildesalen-dekket-bred.jpg" alt="Gammelfjøset i dag, dekket til fest med lange bord og hvite stoltrekk" loading="lazy" />
+              <Bilde src="/img/gildesalen-dekket-bred.jpg" alt="Gammelfjøset i dag, dekket til fest med lange bord og hvite stoltrekk" />
               <div>
                 <h3>Festlokalet begynte med et sølvbryllup</h3>
                 <p>
@@ -235,7 +237,6 @@ export default function HistoriePage() {
         </section>
         <section id="familiealbumet" className="paper reveal">
           <div className="wrap">
-            <p className="eyebrow">Fra familiealbumet</p>
             <h2>Slekta i bilder</h2>
             <div className="fotoalbum">
               {album.map((rad) => (
@@ -261,7 +262,6 @@ export default function HistoriePage() {
       <section id="brukerrekka" className="reveal">
         <div className="wrap">
           <div className="ark">
-            <p className="eyebrow" style={{ textAlign: "center" }}>Brukerrekka</p>
             <h2>Alle som har drevet Myraunet</h2>
             <p className="sub">
               22 brukere fra 1557 til i dag. Navnet har skiftet mellom Myr, Myhr, Myrum og Myr-øfnet, og fra 1695 Myraunet: myr og audn, et øde sted eller gard.
@@ -390,10 +390,9 @@ export default function HistoriePage() {
       <section className="paper reveal">
         <div className="wrap fam">
           <div className="img">
-            <img src="/bilder/hanne-og-gustav.jpg" alt="Hanne og Gustav Myraune" loading="lazy" />
+            <Bilde src="/bilder/hanne-og-gustav.jpg" alt="Hanne og Gustav Myraune" />
           </div>
           <div>
-            <p className="eyebrow">Familien</p>
             <p className="q">
               Hanne og Gustav har drevet gården siden 2013. Kom gjerne innom og se den før dere bestemmer dere.
             </p>
@@ -411,6 +410,7 @@ export default function HistoriePage() {
             <p className="q">Bygdeavisa skrev at han «kunde fortelle mang ei historie fra gammal tid».</p>
             <p className="src">
               <a href="https://www.nb.no/items/78230c756fd592e28e3ad18408f52937">Les Frostingen fra 22. desember 1933 hos Nasjonalbiblioteket</a>
+              {" "}eller se <Link href="/i-avisa">alle avissakene om Myraunet og RÅGO</Link>
             </p>
           </div>
         </div>

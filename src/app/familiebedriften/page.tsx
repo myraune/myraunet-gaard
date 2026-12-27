@@ -1,54 +1,56 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import Avslutning from "@/components/site/Avslutning";
+import Bilde from "@/components/site/Bilde";
+import Faq from "@/components/site/Faq";
 import Gallery from "@/components/site/Gallery";
+import Sidetopp from "@/components/site/Sidetopp";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Familien og RÅGO",
-  description: "Hanne og Gustav Myraune driver Myraunet Gård med selskapslokaler, jordbruk og RÅGO, matkasser med grønnsaker fra Frosta pakket i det gamle fjøset.",
-  alternates: { canonical: "/familiebedriften" },
-};
+export const metadata = meta({
+  tittel: "Familien og RÅGO",
+  beskrivelse: "Hanne og Gustav Myraune driver Myraunet Gård på Frosta med selskapslokaler, jordbruk og RÅGO, matkasser med grønnsaker pakket i det gamle fjøset.",
+  sti: "/familiebedriften",
+  bilde: "/img/hanne-gustav-gronnsaker.jpg",
+  alt: "Hanne og Gustav med kasser av grønnsaker foran bilen",
+});
+
+const milepaeler = [
+  ["2014", "Oppstart", "Lansert under Trøndersk Matfestival. De første 50 abonnementene solgt."],
+  ["2015", "Vekst", "Fra 150 til 600 kunder fram til 2017. Fjøset tas i bruk som pakkesentral."],
+  ["2018", "Bygdeutviklingsprisen", "Tildelt Bygdeutviklingsprisen for Trøndelag."],
+  ["2019", "Gasellebedrift", "Kåret til Gasellebedrift fire år på rad, 2019 til 2022."],
+  ["2022", "Bærekraftsprisen", "Bærekraftsprisen på Trøndersk Matfestival."],
+  ["2024", "Ti år", "Ti år med RÅGO, og stabil drift."],
+];
 
 export default function FamiliebedriftenPage() {
   return (
     <>
-      <section className="phero">
-        <div className="wrap">
-          <div className="top">
-            <div>
-              <svg className="ic" aria-hidden="true"><use href="#i-tun"></use></svg>
-              <p className="eyebrow">Familiebedriften</p>
-              <h1>Selskap, jord og råvarer på samme gård</h1>
-            </div>
-            <div className="side">
-              <p>
-                På Myraunet gård har jorda forsørget mange generasjoner. I dag driver Hanne og Gustav selskapslokalene, åkrene og RÅGO herfra.
-              </p>
-              <Link className="btn" href="/kontakt">Sjekk dato for selskap</Link>
-            </div>
-          </div>
-          <div className="photo">
-            <img src="/img/hanne-gustav-gronnsaker.jpg" alt="Hanne og Gustav med kasser av grønnsaker foran bilen" style={{ objectPosition: "50% 12%" }} />
-          </div>
-        </div>
-      </section>
-      <section className="reveal">
-        <div className="wrap intro">
-          <p className="eyebrow">Røtter og drift</p>
+      <Sidetopp
+        sti="/familiebedriften"
+        navn="Familien og RÅGO"
+        tittel="Selskap, jord og råvarer på samme gård"
+        tekst="På Myraunet gård har jorda forsørget mange generasjoner. I dag driver Hanne og Gustav selskapslokalene, åkrene og RÅGO herfra."
+        bilde={{ src: "/img/hanne-gustav-gronnsaker.jpg", alt: "Hanne og Gustav med kasser av grønnsaker foran bilen" }}
+      >
+        <Link className="btn" href="/kontakt">Sjekk dato for selskap</Link>
+        <Link className="btn ghost" href="/i-avisa">Les om oss i avisa</Link>
+      </Sidetopp>
+      <section className="paper reveal">
+        <div className="wrap split">
+          <div className="img"><Bilde src="/img/raago-aker.jpg" alt="Hanne og Gustav i grønnsaksåkeren" /></div>
           <div className="body">
-            <p className="lead">Myraunet gård ligger midt på Frosta, kjent som Trondheims kjøkkenhage.</p>
+            <h2>Myraunet gård ligger midt på Frosta, kjent som Trondheims kjøkkenhage</h2>
             <p>
               Her har det vært husdyr og grønnsaker i generasjoner. Driftsbygningen er rehabilitert til selskapslokaler, mens tunet og åkerlappene fortsatt er daglig arbeidsplass. Vi dyrker blant annet potet, gulrot og utvalgte sesonggrønnsaker, og samarbeider tett med andre produsenter på Frosta.
             </p>
           </div>
         </div>
       </section>
-      <section className="paper reveal">
-        <div className="wrap split">
-          <div className="img">
-            <img src="/img/raago-pakking.jpg" alt="Pakking av grønnsakskasser i pakkesentralen i det gamle fjøset" loading="lazy" />
-          </div>
+      <section className="reveal">
+        <div className="wrap split rev">
+          <div className="img"><Bilde src="/img/raago-pakking.jpg" alt="Pakking av grønnsakskasser i pakkesentralen i det gamle fjøset" /></div>
           <div className="body">
-            <p className="eyebrow" style={{ margin: "0" }}>2014</p>
             <h2>Fra fjøs til pakkesentral</h2>
             <p>
               I 2014 gjorde Hanne og Gustav en enkel idé til handling: koble lokale råvarer direkte til folk. Det gamle kufjøset ble bygget om til kjølelager og pakkesentral, og RÅGO ble til.
@@ -59,13 +61,10 @@ export default function FamiliebedriftenPage() {
           </div>
         </div>
       </section>
-      <section className="reveal">
-        <div className="wrap split rev">
-          <div className="img">
-            <img src="/img/raago-hero.jpg" alt="Gustav med en kasse grønnsaker fra RÅGO" loading="lazy" />
-          </div>
+      <section className="paper reveal">
+        <div className="wrap split">
+          <div className="img"><Bilde src="/img/raago-hero.jpg" alt="Gustav med en kasse grønnsaker fra RÅGO" /></div>
           <div className="body">
-            <p className="eyebrow" style={{ margin: "0" }}>RÅGO</p>
             <h2>Matkasser fra Frosta</h2>
             <p>
               RÅGO er merkevaren til Trondheims Kjøkkenhage AS, etablert på Myraunet gård i 2014. Konseptet er sesongbaserte matkasser med grønnsaker og lokalmat fra Frosta og resten av Trøndelag, levert hjem.
@@ -76,115 +75,50 @@ export default function FamiliebedriftenPage() {
           </div>
         </div>
       </section>
-      <section className="paper reveal">
+      <section className="reveal tid">
         <div className="wrap">
-          <div className="head">
-            <div>
-              <p className="eyebrow">Milepæler</p>
-              <h2>Ti år med RÅGO</h2>
-            </div>
+          <h2 className="over">Ti år med RÅGO</h2>
+          <div className="years">
+            {milepaeler.map(([ar, hva, tekst]) => (
+              <div key={ar}>
+                <b>{ar}</b>
+                <h3>{hva}</h3>
+                <p>{tekst}</p>
+              </div>
+            ))}
           </div>
-          <ul className="events">
-            <li>
-              <span className="k">2014</span>
-              <h3>Oppstart</h3>
-              <p>Lansert under Trøndersk Matfestival. De første 50 abonnementene solgt.</p>
-            </li>
-            <li>
-              <span className="k">2015</span>
-              <h3>Vekst</h3>
-              <p>Fra 150 til 600 kunder fram til 2017. Fjøset tas i bruk som pakkesentral.</p>
-            </li>
-            <li>
-              <span className="k">2018</span>
-              <h3>Bygdeutviklingsprisen</h3>
-              <p>Tildelt Bygdeutviklingsprisen for Trøndelag.</p>
-            </li>
-            <li>
-              <span className="k">2019</span>
-              <h3>Gasellebedrift</h3>
-              <p>Kåret til Gasellebedrift fire år på rad, 2019 til 2022.</p>
-            </li>
-            <li>
-              <span className="k">2022</span>
-              <h3>Bærekraftsprisen</h3>
-              <p>Bærekraftsprisen på Trøndersk Matfestival.</p>
-            </li>
-            <li>
-              <span className="k">2024</span>
-              <h3>Ti år</h3>
-              <p>Ti år med RÅGO, og stabil drift.</p>
-            </li>
-          </ul>
         </div>
       </section>
-      <section className="reveal">
+      <section className="reveal tett">
         <div className="wrap">
-          <div className="head">
-            <div>
-              <p className="eyebrow">I bilder</p>
-              <h2>Fra pakking til levering</h2>
-            </div>
-          </div>
+          <h2 className="over">Fra pakking til levering</h2>
           <Gallery
-            items={[
-              {"w": "w6", "src": "/img/raago-team.jpg", "alt": "RÅGO-teamet med grønnsaker i pakkesentralen"},
-              {"w": "w6", "src": "/img/raago-aker.jpg", "alt": "Hanne og Gustav i grønnsaksåkeren"},
-              {"w": "w4", "src": "/img/raago-kasser.jpg", "alt": "Ferdigpakkede kasser med grønnsaker"},
-              {"w": "w4", "src": "/img/raago-dor.jpg", "alt": "Levering av en kasse på døra"},
-              {"w": "w4", "src": "/img/raago-stand.jpg", "alt": "RÅGO-stand med grønnsaker fra Trøndelag"},
-              {"w": "w6", "src": "/img/raago-vinter.jpg", "alt": "Varebil foran fjøset om vinteren"},
-              {"w": "w6", "src": "/img/raago-tun.jpg", "alt": "Tunet med våningshuset og det røde fjøset"}
+            rader={[
+              [
+                { src: "/img/raago-team.jpg", alt: "RÅGO-teamet med grønnsaker i pakkesentralen" },
+                { src: "/img/raago-kasser.jpg", alt: "Ferdigpakkede kasser med grønnsaker" },
+                { src: "/img/raago-dor.jpg", alt: "Levering av en kasse på døra" },
+              ],
+              [
+                { src: "/img/raago-stand.jpg", alt: "RÅGO-stand med grønnsaker fra Trøndelag" },
+                { src: "/img/raago-vinter.jpg", alt: "Varebil foran fjøset om vinteren" },
+                { src: "/img/raago-tun.jpg", alt: "Tunet med våningshuset og det røde fjøset" },
+              ],
             ]}
           />
         </div>
       </section>
       <section className="paper reveal">
-        <div className="wrap">
-          <div className="head">
-            <div>
-              <p className="eyebrow">Spørsmål</p>
-              <h2>RÅGO og gården</h2>
-            </div>
-          </div>
-          <div className="faq">
-            <details>
-              <summary>Hvordan henger RÅGO sammen med Myraunet gård?</summary>
-              <p>
-                RÅGO er merkevaren til Trondheims Kjøkkenhage AS, etablert på gården. Gården er base for både selskapslokalene og RÅGO.
-              </p>
-            </details>
-            <details>
-              <summary>Kan dere levere mat til arrangementet hos dere?</summary>
-              <p>
-                Etter kapasitet og i sesong kan RÅGO og samarbeidspartnere bidra med lokale råvarer og servering. Dette avklares ved booking.
-              </p>
-            </details>
-            <details>
-              <summary>Hva betyr sesongbasert?</summary>
-              <p>
-                Når en råvare er ute av sesong, venter vi til den er tilbake. Det gir bedre smak, mindre svinn og kortere vei fra jord til bord.
-              </p>
-            </details>
-          </div>
-        </div>
+        <Faq
+          tittel="Spørsmål om RÅGO og gården"
+          items={[
+            { q: "Hvordan henger RÅGO sammen med Myraunet gård?", a: "RÅGO er merkevaren til Trondheims Kjøkkenhage AS, etablert på gården. Gården er base for både selskapslokalene og RÅGO." },
+            { q: "Kan dere levere mat til arrangementet hos dere?", a: "Etter kapasitet og i sesong kan RÅGO og samarbeidspartnere bidra med lokale råvarer og servering. Dette avklares ved booking." },
+            { q: "Hva betyr sesongbasert?", a: "Når en råvare er ute av sesong, venter vi til den er tilbake. Det gir bedre smak, mindre svinn og kortere vei fra jord til bord." },
+          ]}
+        />
       </section>
-      <section className="reveal" style={{ paddingTop: "0" }}>
-        <div className="wrap">
-          <div className="cta">
-            <div>
-              <h2>Vil dere feire på gården?</h2>
-              <p style={{ color: "var(--mute)", marginTop: "10px" }}>
-                Send oss datoen, så svarer vi vanligvis innen 24 timer.
-              </p>
-            </div>
-            <div className="btns">
-              <Link className="btn" href="/kontakt">Sjekk dato</Link>
-              <a className="btn ghost" href="tel:+4795284333">Ring 952 84 333</a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Avslutning tittel="Vil dere feire på gården?" tekst="Send oss datoen, så svarer vi vanligvis innen 24 timer." />
     </>
   );
 }

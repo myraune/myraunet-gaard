@@ -19,6 +19,9 @@ type Payload = {
 const clean = (value: unknown, max = 2000) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
 
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 export async function POST(request: Request) {
   let body: Payload;
 
@@ -90,12 +93,12 @@ export async function POST(request: Request) {
       ${lines
         .map(
           ([label, value]) =>
-            `<tr><td style="padding:4px 16px 4px 0;color:#666">${label}</td><td style="padding:4px 0"><strong>${value}</strong></td></tr>`,
+            `<tr><td style="padding:4px 16px 4px 0;color:#666">${label}</td><td style="padding:4px 0"><strong>${esc(value)}</strong></td></tr>`,
         )
         .join("")}
     </table>
     <p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap">${
-      melding || "(ingen melding)"
+      esc(melding) || "(ingen melding)"
     }</p>
   `;
 

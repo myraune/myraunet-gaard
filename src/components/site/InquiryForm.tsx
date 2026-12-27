@@ -83,7 +83,7 @@ export default function InquiryForm({
   };
 
   return (
-    <form onSubmit={submit}>
+    <form className="skjema" onSubmit={submit}>
       <label>
         {kind === "foto" ? "Type produksjon" : "Anledning"}
         <select name="type" defaultValue={type}>
@@ -107,12 +107,7 @@ export default function InquiryForm({
           <label>Antall gjester<input type="number" name="gjester" min="1" inputMode="numeric" /></label>
           <label>Navn<input type="text" name="navn" autoComplete="name" required /></label>
           <label>E-post<input type="email" name="epost" autoComplete="email" required /></label>
-          <label>
-            <span>
-              <input type="checkbox" name="visning" style={{ height: "auto", width: "auto", marginRight: "8px" }} />
-              Vi vil gjerne komme og se gården
-            </span>
-          </label>
+          <label className="kryss"><input type="checkbox" name="visning" /> Vi vil gjerne komme og se gården</label>
         </>
       )}
       {/* Honningkrukke for boter, skjult for folk. */}

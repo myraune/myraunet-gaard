@@ -41,6 +41,7 @@ export const allPages = [
   { href: "/galleri", label: "Galleri" },
   { href: "/historie", label: "Historie" },
   { href: "/familiebedriften", label: "Familien og RÅGO" },
+  { href: "/i-avisa", label: "I avisa" },
   { href: "/overnatting", label: "Overnatting" },
   { href: "/kontakt", label: "Kontakt oss" },
 ];

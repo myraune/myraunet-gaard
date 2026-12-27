@@ -3,6 +3,7 @@ import { Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
+import JsonLd from "@/components/site/JsonLd";
 import Reveal from "@/components/site/Reveal";
 import { SYMBOLS } from "@/components/site/symbols";
 import { site, venues } from "@/lib/content";
@@ -19,60 +20,15 @@ const sans = Instrument_Sans({
   weight: ["400", "500"],
 });
 
-const heroImage = "/bilder/tunet-sommer.jpg";
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: "Myraunet Gård - Selskapslokaler på Frosta i Trøndelag",
-    template: "%s | Myraunet Gård",
-  },
-  description:
-    "Leie av selskapslokaler på gård i Trøndelag. Gildesalen tar inntil 100 gjester, Grisehuset ca. 35. Bryllup, konfirmasjon, familiefest, bursdag, foto og film på Frosta.",
-  keywords: [
-    "selskapslokaler Frosta",
-    "selskapslokaler Trøndelag",
-    "bryllup Trøndelag",
-    "konfirmasjon Frosta",
-    "bursdagsfest Trøndelag",
-    "Myraunet Gård",
-    "Olavsrosa",
-  ],
+  title: { default: "Myraunet Gård | Selskapslokaler på Frosta i Trøndelag", template: "%s | Myraunet Gård" },
   authors: [{ name: site.drivers }],
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "nb_NO",
-    url: "/",
-    siteName: site.name,
-    title: "Myraunet Gård - Selskapslokaler på Frosta i Trøndelag",
-    description:
-      "Leie av selskapslokaler på gård i Trøndelag. Gildesalen tar inntil 100 gjester, Grisehuset ca. 35. Bryllup, konfirmasjon, familiefest, bursdag, foto og film på Frosta.",
-    images: [
-      {
-        url: heroImage,
-        width: 1800,
-        height: 1350,
-        alt: "Myraunet Gård selskapslokaler på Frosta",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Myraunet Gård - Selskapslokaler på Frosta i Trøndelag",
-    description:
-      "Leie av selskapslokaler på gård i Trøndelag. Gildesalen tar inntil 100 gjester, Grisehuset ca. 35.",
-    images: [heroImage],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
 
 const jsonLd = {
-  "@context": "https://schema.org",
+  "@id": `${site.url}/#gard`,
   "@type": ["EventVenue", "LocalBusiness"],
   name: site.name,
   description:
@@ -94,18 +50,12 @@ const jsonLd = {
     longitude: site.coordinates.lng,
   },
   hasMap: site.mapLink,
-  image: [`${site.url}${heroImage}`],
+  image: [`${site.url}/bilder/tunet-sommer.jpg`, `${site.url}/img/gildesalen-dekket-bred.jpg`, `${site.url}/bilder/tun-bryllup.jpg`],
   sameAs: [site.facebook, site.olavsrosa],
   priceRange: "kr 2500-10000",
   maximumAttendeeCapacity: 100,
   areaServed: { "@type": "Place", name: "Trøndelag" },
   award: "Olavsrosa, Norsk Kulturarv",
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      description: "Besøk etter avtale. Ring for visning.",
-    },
-  ],
   containsPlace: venues.map((venue) => ({
     "@type": "EventVenue",
     name: venue.name,
@@ -133,10 +83,7 @@ export default function RootLayout({
         <main id="innhold">{children}</main>
         <Footer />
         <Reveal />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={jsonLd} />
       </body>
     </html>
   );
