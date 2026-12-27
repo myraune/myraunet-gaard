@@ -260,7 +260,6 @@ nav a[aria-current="page"]{color:var(--ink)}
 .usp .ic{width:34px;height:34px;flex:none}
 .usp b{display:block;font:400 19px/1.25 var(--serif)}
 .usp span{color:var(--mute);font-size:14px}
-img.blend{mix-blend-mode:multiply;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 52%,#000 62%,transparent 100%)}
 .occ{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:14px}
 .occ a{position:relative;display:block;border-radius:10px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:4/3;background:var(--paper)}
 .occ a.big{grid-row:span 2;aspect-ratio:auto;min-height:520px}
@@ -370,7 +369,9 @@ header.home.scrolled nav a{color:var(--mute)}
 .historie .topp{padding:clamp(24px,3vw,44px) 0}
 .topp h1{text-wrap:balance;font-size:clamp(38px,4.6vw,68px);line-height:1.04}
 .topp p:not(.eyebrow){color:var(--mute);max-width:46ch;margin:20px 0 24px}
-.topp img{width:100%;height:auto}
+.topp figure{margin:0}
+.topp img{width:100%;height:auto;border-radius:6px}
+.topp figcaption{color:var(--mute);font-size:13px;margin-top:10px}
 .hopp{display:flex;flex-wrap:wrap;gap:10px}
 .tid .years{grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 24px;margin:0}
 .tid .years div{display:block;padding-top:14px}

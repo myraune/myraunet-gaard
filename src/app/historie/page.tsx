@@ -74,7 +74,6 @@ const album: Bilde[][] = [
   [
     { fil: "slekta/06-tre-i-hestevogn", b: 1130, h: 734, alt: "Lars og Bergitte i hestevogn på et tun, sammen med en tredje person", tekst: "Lars og Bergitte i vogna" },
     { fil: "slekta/05-mann-med-foll", b: 1156, h: 786, alt: "Mann med føll foran en driftsbygning" },
-    { fil: "slekta/myraunet-1950", b: 1007, h: 676, alt: "Hovedhuset, låven og stabburet på Myraunet, med hesjer på jordet", tekst: "Myraunet omkring 1950" },
     { fil: "slekta/lars-kjorer-hoy", b: 1007, h: 719, alt: "Lars med hest og høylass på veien", tekst: "Lars kjører høy" },
     { fil: "slekta/traktor-og-folk", b: 1007, h: 650, alt: "Voksne og barn samlet rundt en traktor på jordet", tekst: "Voksne og barn ved traktoren" },
   ],
@@ -126,7 +125,10 @@ export default function HistoriePage() {
               <a className="btn ghost" href="#brukerrekka">Brukerrekka</a>
             </div>
           </div>
-          <img className="blend" src="/gemini/tunet-akvarell.jpg" alt="Akvarell av tunet på Myraunet Gård: våningshuset, låven, stabburet og treet" />
+          <figure>
+            <img src="/bilder/slekta/myraunet-1950.jpg" width={1007} height={676} alt="Hovedhuset, låven og stabburet på Myraunet, med hesjer på jordet" />
+            <figcaption>Myraunet omkring 1950</figcaption>
+          </figure>
         </div>
       </section>
       <section className="paper reveal">
