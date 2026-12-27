@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { allPages, site } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-10-26");
+  const lastModified = new Date("2026-12-27");
   return [
     { url: site.url, lastModified, changeFrequency: "monthly", priority: 1 },
     ...allPages.map((page) => ({

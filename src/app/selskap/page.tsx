@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Selskap og konfirmasjon",
-  description: "Konfirmasjon og selskap på Myraunet Gård. Gildesalen ca. 120 gjester, Grisehuset ca. 35. Egen mat og drikke.",
+  title: "Konfirmasjon, familiefest og bursdag",
+  description: "Konfirmasjon, familiefest og bursdag på Myraunet Gård. Gildesalen inntil 100 gjester, Grisehuset ca. 35. Egen mat og drikke.",
   alternates: { canonical: "/selskap" },
 };
 
@@ -16,7 +16,7 @@ export default function SelskapPage() {
             <div>
               <svg className="ic" aria-hidden="true"><use href="#i-langbord"></use></svg>
               <p className="eyebrow">Selskap</p>
-              <h1>Konfirmasjon og familiefest</h1>
+              <h1>Konfirmasjon, familiefest og bursdag</h1>
             </div>
             <div className="side">
               <p>
@@ -38,7 +38,7 @@ export default function SelskapPage() {
               <h2>Stort eller lite selskap</h2>
             </div>
           </div>
-          <div className="halls">
+          <div className="halls to">
             <Link className="hall" href="/lokaler#gildesalen" style={{ textDecoration: "none" }}>
               <div className="img">
                 <img src="/bilder/gildesalen-sal.jpg" alt="Gildesalen pyntet med hvite stoltrekk og tømmervegger" loading="lazy" />
@@ -49,7 +49,7 @@ export default function SelskapPage() {
                 <dt>Størrelse</dt>
                 <dd>180 kvm</dd>
                 <dt>Gjester</dt>
-                <dd>ca. 120</dd>
+                <dd>inntil 100</dd>
                 <dt>Pris</dt>
                 <dd>kr 4 000</dd>
               </dl>
@@ -69,17 +69,6 @@ export default function SelskapPage() {
                 <dd>kr 2 500</dd>
               </dl>
             </Link>
-            <Link className="hall" href="/lokaler#stabburet" style={{ textDecoration: "none" }}>
-              <div className="img">
-                <img src="/bilder/stabburet.jpg" alt="Det røde stabburet" loading="lazy" />
-              </div>
-              <h3>Stabburet</h3>
-              <p>Det gamle stabburet, brukt som lunsj- eller pauserom.</p>
-              <dl>
-                <dt>Bruk</dt>
-                <dd>Lunsj og pauser</dd>
-              </dl>
-            </Link>
           </div>
         </div>
       </section>
@@ -96,7 +85,7 @@ export default function SelskapPage() {
               <svg className="ic" aria-hidden="true"><use href="#i-langbord"></use></svg>
               <div>
                 <b>Egen mat og drikke</b>
-                <span>Kjøkkenet følger med. Kjøkkenhjelp kr 300 per time.</span>
+                <span>Kjøkkenet følger med, og dekketøy til 100. Kjøkkenhjelp kr 300 per time.</span>
               </div>
             </li>
             <li>
@@ -126,7 +115,7 @@ export default function SelskapPage() {
         <div className="wrap">
           <div className="cta">
             <div>
-              <h2>Når er konfirmasjonen?</h2>
+              <h2>Når skal dere feire?</h2>
               <p style={{ color: "var(--mute)", marginTop: "10px" }}>
                 Send datoen og antall gjester, så svarer vi raskt.
               </p>

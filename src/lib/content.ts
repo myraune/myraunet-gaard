@@ -2,7 +2,7 @@
 
 export const site = {
   name: "Myraunet Gård",
-  tagline: "Selskapslokaler på Frosta, anno 1557",
+  tagline: "Selskapslokaler på Frosta",
   url: "https://myraunet.no",
   address: {
     street: "Kvamdalsvegen 355",
@@ -22,26 +22,25 @@ export const site = {
 } as const;
 
 export const venues = [
-  { slug: "gildesalen", name: "Gildesalen", lead: "Den store salen, med tømmervegger og runde stolper. 180 kvm, ca. 120 gjester." },
+  { slug: "gildesalen", name: "Gildesalen", lead: "Den store salen, med tømmervegger og runde stolper. 180 kvm, inntil 100 gjester." },
   { slug: "grisehuset", name: "Grisehuset", lead: "Det mindre lokalet, levert ferdig vasket. 80 kvm, ca. 35 gjester." },
-  { slug: "stabburet", name: "Stabburet", lead: "Det gamle stabburet, brukt som lunsj- eller pauserom." },
 ] as const;
 
+// Hovedmenyen. Resten av sidene ligger i bunnen av siden.
 export const nav = [
-  { href: "/lokaler", label: "Lokaler" },
-  { href: "/bryllup", label: "Bryllup" },
-  { href: "/selskap", label: "Selskap" },
-  { href: "/bedrift", label: "Bedrift" },
-  { href: "/foto-og-film", label: "Foto og film" },
-  { href: "/priser", label: "Priser" },
-  { href: "/kontakt", label: "Kontakt" },
+  { href: "/historie", label: "Historie" },
+  { href: "/kontakt", label: "Kontakt oss" },
 ];
 
 export const allPages = [
-  ...nav,
-  { href: "/julebord", label: "Julebord" },
+  { href: "/bryllup", label: "Bryllup" },
+  { href: "/selskap", label: "Selskap" },
+  { href: "/foto-og-film", label: "Foto og film" },
+  { href: "/lokaler", label: "Lokaler" },
+  { href: "/priser", label: "Priser" },
+  { href: "/galleri", label: "Galleri" },
   { href: "/historie", label: "Historie" },
   { href: "/familiebedriften", label: "Familien og RÅGO" },
-  { href: "/galleri", label: "Galleri" },
   { href: "/overnatting", label: "Overnatting" },
+  { href: "/kontakt", label: "Kontakt oss" },
 ];

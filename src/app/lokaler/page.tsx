@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Lokaler",
-  description: "Gildesalen (180 kvm, ca. 120 gjester), Grisehuset (80 kvm, ca. 35 gjester) og Stabburet på Myraunet Gård, Frosta.",
+  description: "Gildesalen (180 kvm, inntil 100 gjester) og Grisehuset (80 kvm, ca. 35 gjester) på Myraunet Gård, Frosta.",
   alternates: { canonical: "/lokaler" },
 };
 
@@ -16,11 +16,11 @@ export default function LokalerPage() {
             <div>
               <svg className="ic" aria-hidden="true"><use href="#i-tun"></use></svg>
               <p className="eyebrow">Lokaler</p>
-              <h1>Tre hus rundt ett tun</h1>
+              <h1>Gildesalen og Grisehuset</h1>
             </div>
             <div className="side">
               <p>
-                Gildesalen til de store selskapene, Grisehuset til de små, og Stabburet til lunsj og pauser.
+                Gildesalen til de store selskapene, Grisehuset til de små eller som ekstra plass.
               </p>
               <Link className="btn" href="/kontakt">Sjekk om datoen er ledig</Link>
             </div>
@@ -37,10 +37,10 @@ export default function LokalerPage() {
           </div>
           <div className="body">
             <svg className="ic" aria-hidden="true"><use href="#i-fjos"></use></svg>
-            <p className="eyebrow" style={{ margin: "0" }}>180 kvm, ca. 120 gjester</p>
+            <p className="eyebrow" style={{ margin: "0" }}>180 kvm, inntil 100 gjester</p>
             <h2>Gildesalen</h2>
             <p>
-              Den store salen, med tømmervegger og runde stolper. Her står middagen i bryllup og konfirmasjon, og julebordet i desember. Kjøkkenet følger med, og kjøkkenhjelp kan leies for kr 300 per time.
+              Den store salen ligger i gammelfjøset i låven fra 1923, med tømmervegger og runde stolper. Kjøkkenet følger med, vi har dekketøy til 100 personer, og kjøkkenhjelp kan leies for kr 300 per time.
             </p>
             <table><tbody>
               <tr>
@@ -72,7 +72,7 @@ export default function LokalerPage() {
             <svg className="ic" aria-hidden="true"><use href="#i-hus"></use></svg>
             <p className="eyebrow" style={{ margin: "0" }}>80 kvm, ca. 35 gjester</p>
             <h2>Grisehuset</h2>
-            <p>Det mindre lokalet, levert ferdig vasket. Passer til mindre selskap, møter og kurs.</p>
+            <p>Det mindre lokalet, levert ferdig vasket. Passer til mindre selskap, eller som ekstra plass og mingleområde.</p>
             <table><tbody>
               <tr>
                 <td>Leie</td>
@@ -86,20 +86,7 @@ export default function LokalerPage() {
           </div>
         </div>
       </section>
-      <section id="stabburet" className="reveal">
-        <div className="wrap split">
-          <div className="img">
-            <img src="/bilder/stabburet.jpg" alt="Det røde stabburet" loading="lazy" />
-          </div>
-          <div className="body">
-            <svg className="ic" aria-hidden="true"><use href="#i-stabbur"></use></svg>
-            <p className="eyebrow" style={{ margin: "0" }}>Lunsj- og pauserom</p>
-            <h2>Stabburet</h2>
-            <p>Det gamle stabburet på tunet, brukt som lunsj- eller pauserom til kurs, møter og selskap.</p>
-          </div>
-        </div>
-      </section>
-      <section className="paper reveal">
+      <section className="reveal">
         <div className="wrap">
           <div className="head">
             <div>

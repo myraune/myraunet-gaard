@@ -1,16 +1,11 @@
 import Link from "next/link";
 import { allPages, site } from "@/lib/content";
-import { VB_SKRIFT, VB_TEGNING } from "./symbols";
 
 export default function Footer() {
   return (
     <footer>
       <div className="wrap">
-        <div className="flogo">
-          <svg className="t" viewBox={VB_TEGNING} aria-hidden="true"><use href="#tegning" /></svg>
-          <svg className="s" viewBox={VB_SKRIFT} role="img" aria-label={site.name}><use href="#skrift" /></svg>
-          <span className="since">Anno 1557</span>
-        </div>
+        <img className="flogo" src="/logo/myraunet-gard-svart.svg" width={996} height={478} alt={site.name} loading="lazy" />
         <div className="contact">
           <span>{site.address.street}, {site.address.postal} {site.address.city}</span>
           <a href={site.phoneHref}>{site.phone}</a>

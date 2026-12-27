@@ -114,8 +114,8 @@ export default function FotoOgFilmPage() {
               <div><b>Innendørs</b><span>Gildesalen og Grisehuset kan brukes som sett eller base.</span></div>
             </li>
             <li>
-              <svg className="ic" aria-hidden="true"><use href="#i-stabbur"></use></svg>
-              <div><b>Pause og mat</b><span>Stabburet kan brukes som lunsj- eller pauserom.</span></div>
+              <svg className="ic" aria-hidden="true"><use href="#i-hus"></use></svg>
+              <div><b>Befaring</b><span>Ring oss, så avtaler vi en tid.</span></div>
             </li>
             <li>
               <svg className="ic" aria-hidden="true"><use href="#i-tre"></use></svg>

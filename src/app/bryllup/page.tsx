@@ -4,7 +4,7 @@ import Gallery from "@/components/site/Gallery";
 
 export const metadata: Metadata = {
   title: "Bryllup",
-  description: "Bryllup på Myraunet Gård: hele helga fredag til søndag for kr 7 000 inkl. rengjøring. Vielse på tunet, ingen sluttid.",
+  description: "Bryllup på Myraunet Gård: hele helga torsdag til søndag for kr 10 000 inkl. vask og mva. Vielse på tunet, ingen sluttid.",
   alternates: { canonical: "/bryllup" },
 };
 
@@ -21,7 +21,7 @@ export default function BryllupPage() {
             </div>
             <div className="side">
               <p>
-                Dere har gården fra fredag til søndag, med vielse på tunet og fest uten sluttid. Kr 7 000 inkludert rengjøring.
+                Dere har gården fra torsdag til søndag, med vielse på tunet og fest uten sluttid. Kr 10 000 inkludert vask og mva.
               </p>
               <Link className="btn" href="/kontakt">Sjekk om datoen er ledig</Link>
             </div>
@@ -36,13 +36,13 @@ export default function BryllupPage() {
           <div className="head">
             <div>
               <p className="eyebrow">Helga</p>
-              <h2>Fredag til søndag</h2>
+              <h2>Torsdag til søndag</h2>
             </div>
             <p>Dere har god tid. Ingen trenger å stresse med rigging eller rydding.</p>
           </div>
           <div className="days">
             <div className="day">
-              <span className="n">Fredag</span>
+              <span className="n">Torsdag og fredag</span>
               <h3>Pynt og rigg</h3>
               <p>Dere kommer når det passer, dekker bord og pynter i ro og mak.</p>
             </div>
@@ -54,15 +54,15 @@ export default function BryllupPage() {
             <div className="day">
               <span className="n">Søndag</span>
               <h3>Rydding og hjemreise</h3>
-              <p>Dere rydder i eget tempo. Rengjøringen er med i prisen.</p>
+              <p>Dere rydder i eget tempo. Vasken er med i prisen.</p>
             </div>
           </div>
           <div className="wed">
             <div>
-              <p className="eyebrow" style={{ marginBottom: "6px" }}>Hele helga, fredag til søndag</p>
-              <b>kr 7 000</b>
+              <p className="eyebrow" style={{ marginBottom: "6px" }}>Hele helga, torsdag til søndag</p>
+              <b>kr 10 000</b>
               {" "}
-              <span style={{ color: "var(--mute)" }}>inkl. rengjøring</span>
+              <span style={{ color: "var(--mute)" }}>inkl. vask og mva.</span>
             </div>
             <Link className="btn" href="/kontakt">Sjekk datoen deres</Link>
           </div>
@@ -79,7 +79,7 @@ export default function BryllupPage() {
           <ul className="incl">
             <li>
               <svg className="ic" aria-hidden="true"><use href="#i-fjos"></use></svg>
-              <div><b>Gildesalen</b><span>180 kvm og plass til ca. 120 gjester.</span></div>
+              <div><b>Gildesalen</b><span>180 kvm og plass til inntil 100 gjester.</span></div>
             </li>
             <li>
               <svg className="ic" aria-hidden="true"><use href="#i-vielse"></use></svg>
@@ -98,7 +98,7 @@ export default function BryllupPage() {
             </li>
             <li>
               <svg className="ic" aria-hidden="true"><use href="#i-bukett"></use></svg>
-              <div><b>Rengjøring</b><span>Inkludert i helgeprisen.</span></div>
+              <div><b>Vask og dekketøy</b><span>Vasken er med i helgeprisen, og vi har dekketøy til 100 personer.</span></div>
             </li>
             <li>
               <svg className="ic" aria-hidden="true"><use href="#i-parkering"></use></svg>

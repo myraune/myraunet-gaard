@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Priser",
-  description: "Priser for leie av Myraunet Gård: bryllupshelg kr 7 000, Gildesalen kr 4 000, Grisehuset kr 2 500, begge lokaler kr 5 000.",
+  description: "Priser for leie av Myraunet Gård: bryllupshelg kr 10 000, Gildesalen kr 4 000, Grisehuset kr 2 500, begge lokaler kr 5 000.",
   alternates: { canonical: "/priser" },
 };
 
@@ -31,8 +31,8 @@ export default function PriserPage() {
           </div>
           <table><tbody>
             <tr>
-              <td>Bryllupshelg<small>Fredag til søndag, inkl. rengjøring</small></td>
-              <td>kr 7 000</td>
+              <td>Bryllupshelg<small>Torsdag til søndag, inkl. vask</small></td>
+              <td>kr 10 000</td>
             </tr>
             <tr>
               <td>Gildesalen<small>kr 6 000 ved 3 dager eller mer</small></td>

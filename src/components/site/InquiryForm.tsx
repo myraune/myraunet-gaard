@@ -7,7 +7,7 @@ type Kind = "selskap" | "foto";
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
 const TYPES: Record<Kind, string[]> = {
-  selskap: ["Bryllup", "Konfirmasjon eller selskap", "Julebord", "Kurs eller konferanse", "Foto eller film", "Annet"],
+  selskap: ["Bryllup", "Konfirmasjon", "Familiefest", "Bursdagsfest", "Foto og film", "Annet"],
   foto: ["Reklamefilm", "Produktbilder", "Photoshoot", "Musikkvideo", "Annet"],
 };
 

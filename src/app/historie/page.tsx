@@ -216,18 +216,19 @@ export default function HistoriePage() {
                 </ol>
               ))}
             </div>
-            <aside className="nekrolog">
-              <a href="https://www.nb.no/items/78230c756fd592e28e3ad18408f52937">
-                <img src="/bilder/nekrolog-1933.jpg" width={760} height={1974} alt="Avisutklipp fra 1933 med overskriften Dødsfall: Gunnar Myraunet er død, 92 år gammel" loading="lazy" />
-              </a>
+            <p className="kilde">Kilder: kirkebøker og folketellinger i Digitalarkivet, slektstrær på MyHeritage, Frostingen 1933 og gårdens egen historie</p>
+            <div className="solv">
+              <img src="/img/gildesalen-dekket-bred.jpg" alt="Gammelfjøset i dag, dekket til fest med lange bord og hvite stoltrekk" loading="lazy" />
               <div>
-                <p className="q">Gunnar ble 92 år. Bygdeavisa skrev at han «kunde fortelle mang ei historie fra gammal tid».</p>
-                <p className="src">
-                  <a href="https://www.nb.no/items/78230c756fd592e28e3ad18408f52937">Les Frostingen fra 22. desember 1933 hos Nasjonalbiblioteket</a>
+                <h3>Festlokalet begynte med et sølvbryllup</h3>
+                <p>
+                  Kjersti og Lars skulle holde sølvbryllup, og da fikk de ideen om å arrangere det i gammelfjøset. Fjøset ble vasket og pyntet, og det ble sølvbryllup!
                 </p>
-                <p className="src">Kilder: kirkebøker og folketellinger i Digitalarkivet, slektstrær på MyHeritage, Frostingen 1933 og gårdens egen historie</p>
+                <p>
+                  Litt etter litt ble lokalene forbedret med stort kjøkken og sanitæranlegg i kjelleren. Siden har Kjersti og Lars, og senere Hanne og Gustav, holdt flere bryllup og mange andre trivelige og livlige selskaper. Det er plass til ca. 100 feststemte personer i gammelfjøset på Myraunet.
+                </p>
               </div>
-            </aside>
+            </div>
           </div>
         </section>
         <section id="familiealbumet" className="paper reveal">
@@ -395,6 +396,20 @@ export default function HistoriePage() {
               Hanne og Gustav har drevet gården siden 2013. Kom gjerne innom og se den før dere bestemmer dere.
             </p>
             <Link className="btn ghost" href="/familiebedriften">Familien og RÅGO</Link>
+          </div>
+        </div>
+      </section>
+      <section id="gunnar" className="reveal">
+        <div className="wrap nekrolog">
+          <a href="https://www.nb.no/items/78230c756fd592e28e3ad18408f52937">
+            <img src="/bilder/nekrolog-1933.jpg" width={760} height={1974} alt="Avisutklipp om Gunnar Myraunet fra Frostingen i 1933" loading="lazy" />
+          </a>
+          <div>
+            <h2>Gunnar ble 92 år på 1930-tallet</h2>
+            <p className="q">Bygdeavisa skrev at han «kunde fortelle mang ei historie fra gammal tid».</p>
+            <p className="src">
+              <a href="https://www.nb.no/items/78230c756fd592e28e3ad18408f52937">Les Frostingen fra 22. desember 1933 hos Nasjonalbiblioteket</a>
+            </p>
           </div>
         </div>
       </section>

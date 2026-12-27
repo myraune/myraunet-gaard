@@ -28,14 +28,13 @@ export const metadata: Metadata = {
     template: "%s | Myraunet Gård",
   },
   description:
-    "Leie av selskapslokaler på gård i Trøndelag. Gildesalen tar ca. 120 gjester, Grisehuset ca. 35. Bryllup, konfirmasjon, julebord, kurs og konferanse på Frosta.",
+    "Leie av selskapslokaler på gård i Trøndelag. Gildesalen tar inntil 100 gjester, Grisehuset ca. 35. Bryllup, konfirmasjon, familiefest, bursdag, foto og film på Frosta.",
   keywords: [
     "selskapslokaler Frosta",
     "selskapslokaler Trøndelag",
     "bryllup Trøndelag",
-    "julebord Trøndelag",
     "konfirmasjon Frosta",
-    "kurs og konferanse gård",
+    "bursdagsfest Trøndelag",
     "Myraunet Gård",
     "Olavsrosa",
   ],
@@ -48,7 +47,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: "Myraunet Gård - Selskapslokaler på Frosta i Trøndelag",
     description:
-      "Leie av selskapslokaler på gård i Trøndelag. Gildesalen tar ca. 120 gjester, Grisehuset ca. 35. Bryllup, konfirmasjon, julebord, kurs og konferanse på Frosta.",
+      "Leie av selskapslokaler på gård i Trøndelag. Gildesalen tar inntil 100 gjester, Grisehuset ca. 35. Bryllup, konfirmasjon, familiefest, bursdag, foto og film på Frosta.",
     images: [
       {
         url: heroImage,
@@ -62,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Myraunet Gård - Selskapslokaler på Frosta i Trøndelag",
     description:
-      "Leie av selskapslokaler på gård i Trøndelag. Gildesalen tar ca. 120 gjester, Grisehuset ca. 35.",
+      "Leie av selskapslokaler på gård i Trøndelag. Gildesalen tar inntil 100 gjester, Grisehuset ca. 35.",
     images: [heroImage],
   },
   robots: {
@@ -77,7 +76,7 @@ const jsonLd = {
   "@type": ["EventVenue", "LocalBusiness"],
   name: site.name,
   description:
-    "Opplevelsesgård på Frosta i Trøndelag med selskapslokaler for bryllup, konfirmasjon, julebord, kurs og konferanser. Registrert i Norsk Kulturarv med Olavsrosa.",
+    "Opplevelsesgård på Frosta i Trøndelag med selskapslokaler for bryllup, konfirmasjon, familiefest og bursdag. Registrert i Norsk Kulturarv med Olavsrosa.",
   url: site.url,
   telephone: site.phoneHref.replace("tel:", ""),
   email: site.email,
@@ -97,8 +96,8 @@ const jsonLd = {
   hasMap: site.mapLink,
   image: [`${site.url}${heroImage}`],
   sameAs: [site.facebook, site.olavsrosa],
-  priceRange: "kr 2500-6000",
-  maximumAttendeeCapacity: 120,
+  priceRange: "kr 2500-10000",
+  maximumAttendeeCapacity: 100,
   areaServed: { "@type": "Place", name: "Trøndelag" },
   award: "Olavsrosa, Norsk Kulturarv",
   openingHoursSpecification: [
