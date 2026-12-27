@@ -407,6 +407,7 @@ header.home.scrolled .menu summary{color:var(--ink);box-shadow:inset 0 0 0 1px v
 .foto img{display:block;width:100%;height:auto;transition:transform .6s ease}
 .foto:hover img{transform:scale(1.03)}
 .foto:focus-visible,.viser button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.for-myraunet{max-width:78ch;margin:-12px 0 32px;font-size:17px;line-height:1.6}
 .ledd{display:grid;gap:40px}
 .ledd ol{list-style:none;margin:0;padding:0;display:flex;gap:24px}
 .ledd li{min-width:0}

@@ -195,6 +195,9 @@ export default function HistoriePage() {
           <div className="wrap">
             <p className="eyebrow">Slekta</p>
             <h2>Fem generasjoner på Myraunet</h2>
+            <p className="for-myraunet">
+              Før Myraunet bodde slekta på Hovdal. I folketellingen fra 1801 står gårdmann Villum Joensen og Bereth Helgesdatter der med fem barn. Sønnen Joen var 23 år og soldat. Ifølge slektstrær på MyHeritage var han far til Andreas og farfar til Gunnar.
+            </p>
             <div className="ledd">
               {[slekta.slice(0, 3), slekta.slice(3)].map((rad) => (
                 <ol key={rad[0].ar}>
@@ -219,7 +222,7 @@ export default function HistoriePage() {
                 <p className="src">
                   <a href="https://www.nb.no/items/78230c756fd592e28e3ad18408f52937">Les Frostingen fra 22. desember 1933 hos Nasjonalbiblioteket</a>
                 </p>
-                <p className="src">Kilder: kirkebøker og folketellinger i Digitalarkivet, Frostingen 1933 og gårdshistorien på myraunet.no</p>
+                <p className="src">Kilder: kirkebøker og folketellinger i Digitalarkivet, slektstrær på MyHeritage, Frostingen 1933 og gårdens egen historie</p>
               </div>
             </aside>
           </div>
