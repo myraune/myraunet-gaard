@@ -302,17 +302,42 @@ function Kart({ familie: { topp, nr }, grener: sidegrener, personer, historie, b
     for (const li of r.querySelectorAll<HTMLElement>("li")) li.style.removeProperty("--skjev");
     const skjev = new Map<HTMLElement, number>();
     for (const li of r.querySelectorAll<HTMLElement>("li")) { li.style.removeProperty("--gren"); li.style.removeProperty("--bro"); }
-    for (const s of grener) {
-      const vert = s.closest("li");
-      // litt ekstra klaring, så forfedrepyramiden over ikke rekker inn i kolonnen
-      const bredde = s.offsetWidth + GAP + 48;
-      vert?.style.setProperty("--gren", `${Math.round(bredde)}px`);
-      for (let li: HTMLElement | null | undefined = vert; li; li = li.parentElement?.closest("li")) {
-        if (li !== vert && li.closest(".sidegren")) break;
-        skjev.set(li, (skjev.get(li) ?? 0) + bredde / 2);
+    /** Gir hver familie plassen sin, og skyver forfedrene over like mye til venstre. */
+    const settBredder = (ekstra: Map<Element, number>) => {
+      skjev.clear();
+      for (const s of grener) {
+        const vert = s.closest("li");
+        const tre = s.firstElementChild as HTMLElement;
+        const bredde = tre.getBoundingClientRect().width / z + GAP + (ekstra.get(s) ?? 0);
+        vert?.style.setProperty("--gren", `${Math.round(bredde)}px`);
+        for (let li: HTMLElement | null | undefined = vert; li; li = li.parentElement?.closest("li")) {
+          if (li !== vert && li.closest(".sidegren")) break;
+          skjev.set(li, (skjev.get(li) ?? 0) + bredde / 2);
+        }
       }
+      for (const li of r.querySelectorAll<HTMLElement>("li")) li.style.removeProperty("--skjev");
+      for (const [li, v] of skjev) li.style.setProperty("--skjev", `${Math.round(v)}px`);
+    };
+    const ekstra = new Map<Element, number>();
+    settBredder(ekstra);
+    // Forfedrene over kan likevel rekke inn i kolonnen. Da måles overlappet og plassen utvides,
+    // og siden det flytter treet igjen gjentas det til ingen kort ligger oppå hverandre.
+    for (let runde = 0; runde < 5; runde++) {
+      let endret = false;
+      for (const s of grener) {
+        // selve treet, ikke den null høye boksen rundt
+        const b = (s.firstElementChild as HTMLElement).getBoundingClientRect();
+        let inn = 0;
+        for (const k of r.querySelectorAll<HTMLElement>(".navn")) {
+          if (s.contains(k)) continue;
+          const a = k.getBoundingClientRect();
+          if (a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom) inn = Math.max(inn, a.right - b.left);
+        }
+        if (inn > 0) { ekstra.set(s, (ekstra.get(s) ?? 0) + Math.ceil(inn / z) + GAP); endret = true; }
+      }
+      if (!endret) break;
+      settBredder(ekstra);
     }
-    for (const [li, v] of skjev) li.style.setProperty("--skjev", `${Math.round(v)}px`);
     // streken fra ektefellen bort til familien sin
     for (const s of grener) {
       const vert = s.closest("li");
