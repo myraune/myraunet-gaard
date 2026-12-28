@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import type { Fortelling, Hendelse, Person, Slektning, Slektsbilde } from "@/lib/slekt";
+import type { Familie, Fortelling, Hendelse, Person, Slektsbilde } from "@/lib/slekt";
 import { Album, Kilder, levetid, linje, slektskap } from "./deler";
 import Levende from "./Levende";
 
@@ -33,7 +33,7 @@ function Ansikt({ p }: { p: Person }) {
     : <span className="ansikt" aria-hidden="true">{p.navn[0]}</span>;
 }
 
-export default function Slektstre({ fortellinger, historie, personer, bilder, levende, album, arkiv }: { arkiv: ReactNode; levende: Slektning; album: ReactNode; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> }) {
+export default function Slektstre({ fortellinger, historie, personer, bilder, levende, album, arkiv }: { arkiv: ReactNode; levende: Familie[]; album: ReactNode; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> }) {
   const [sok, setSok] = useState("");
   const hash = useSyncExternalStore(lytt, lesHash, () => "");
 
@@ -71,7 +71,7 @@ export default function Slektstre({ fortellinger, historie, personer, bilder, le
         </nav>
       </div>
 
-      {fane === "levende" && <Levende topp={levende} personer={personer} historie={historie} bilder={bilder} />}
+      {fane === "levende" && <Levende familier={levende} personer={personer} historie={historie} bilder={bilder} />}
       {fane === "bilder" && album}
       {fane === "arkiv" && arkiv}
 

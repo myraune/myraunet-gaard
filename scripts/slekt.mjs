@@ -44,7 +44,7 @@ const medAnsikt = (l) => l.map((p) => ({ ...p, ansikt: ansikt[p.ansikt], partner
 
 await krypter("tre", Buffer.from(JSON.stringify({
   arkiv,
-  levende: medAnsikt([levende])[0],
+  levende: levende.map((f) => ({ ...f, topp: medAnsikt([f.topp])[0] })),
   fortellinger,
   historie,
   personer: personer.map((p) => ({ ...p, ansikt: ansikt[p.ansikt] })),

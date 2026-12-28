@@ -54,6 +54,10 @@
   
   /* Treet ligger i et kart man flytter seg rundt i. Forfedrene går opp fra toppen, etterkommerne ned. */
   .levende .wrap.vid{width:100%;max-width:2000px;padding-inline:24px}
+  .familier{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}
+  .familier button{padding:10px 18px;border:1px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;cursor:pointer}
+  .familier button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .familier small{opacity:.75;margin-left:4px}
   .styring{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
   .styring button:disabled{opacity:.45;cursor:default}
   .kartflate{position:relative;margin-top:24px;border:1px solid var(--line);border-radius:8px;overflow:hidden}

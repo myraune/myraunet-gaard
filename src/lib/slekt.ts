@@ -80,7 +80,14 @@ export type Arkivsak = {
   /** Id i "bilder". */
   bilde?: string | null;
 };
-export type Tre = { arkiv: Arkivsak[]; levende: Slektning; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> };
+/** Etterkommerne etter ett par. Kartet viser én familie om gangen. */
+export type Familie = {
+  navn: string;
+  /** Paret på toppen, i nummereringen av forfedrene. Faren til n er 2n, moren 2n + 1. */
+  nr: [number, number];
+  topp: Slektning;
+};
+export type Tre = { arkiv: Arkivsak[]; levende: Familie[]; fortellinger: Fortelling[]; historie: Hendelse[]; personer: Person[]; bilder: Record<string, Slektsbilde> };
 
 export const KAKE = "slekt";
 export const VARIGHET = 60 * 60 * 24 * 180;

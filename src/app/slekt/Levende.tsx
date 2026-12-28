@@ -1,12 +1,9 @@
 "use client";
 
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as Tast, type PointerEvent as Peker } from "react";
-import type { Hendelse, Person, Slektning, Slektsbilde } from "@/lib/slekt";
+import type { Familie, Hendelse, Person, Slektning, Slektsbilde } from "@/lib/slekt";
 import { levetid, slektskap } from "./deler";
 import Notat, { type Valgt } from "./Notat";
-
-/** Gunnar og Mette i nummereringen av forfedrene. Faren til n er 2n, moren 2n + 1. */
-const TOPP = [32, 33];
 
 const MINST = 0.1, STORST = 2, STEG = 1.25;
 
@@ -35,6 +32,8 @@ const harInfo = ({ person: p, slektning: s, sosialt }: Valgt) =>
 
 /** Alt kortene trenger, samlet så det kan sendes nedover i treet. */
 type Felles = {
+  /** Numrene til paret på toppen. */
+  topp: [number, number];
   person: (id?: number) => Person | undefined;
   forfar: (nr: number) => Person | undefined;
   lukket: Set<string>;
@@ -113,7 +112,7 @@ function Ledd({ p, sti, f }: { p: Slektning; sti: string; f: Felles }) {
   );
   const par = (
     <div className="par">
-      {rot ? <><div className="kortboks"><KnappOpp nr={TOPP[0]} f={f} />{kort}</div><div className="kortboks"><KnappOpp nr={TOPP[1]} f={f} />{make}</div></> : <>{kort}{make}</>}
+      {rot ? <><div className="kortboks"><KnappOpp nr={f.topp[0]} f={f} />{kort}</div><div className="kortboks"><KnappOpp nr={f.topp[1]} f={f} />{make}</div></> : <>{kort}{make}</>}
       {barn.length > 0 && (
         <button type="button" className="bryter" data-sti={sti} aria-expanded={apen} aria-label={`${apen ? "Lukk" : "Åpne"} grenen under ${p.navn}, ${antall} etterkommere`} onClick={(e) => f.bytt(sti, e.currentTarget)}>
           {apen ? "−" : `+ ${antall}`}
@@ -124,7 +123,7 @@ function Ledd({ p, sti, f }: { p: Slektning; sti: string; f: Felles }) {
   return (
     <li className={[rot && "rotledd", visPar(p) && "gift", barn.length && "gren", apen && "harbarn"].filter(Boolean).join(" ") || undefined}>
       {rot
-        ? <div className="rot"><div className="opphav">{TOPP.map((n) => <div key={n}><Foreldre nr={n} f={f} /></div>)}</div>{par}</div>
+        ? <div className="rot"><div className="opphav">{f.topp.map((n) => <div key={n}><Foreldre nr={n} f={f} /></div>)}</div>{par}</div>
         : par}
       {merknad && <p className="merknad">{merknad.tom}</p>}
       {apen && <ul>{barn.map((b, i) => <Ledd key={b.navn ?? b.tom} p={b} sti={`${sti}-${i}`} f={f} />)}</ul>}
@@ -132,18 +131,39 @@ function Ledd({ p, sti, f }: { p: Slektning; sti: string; f: Felles }) {
   );
 }
 
-export default function Levende({ topp, personer, historie, bilder }: { topp: Slektning; personer: Person[]; historie: Hendelse[]; bilder: Record<string, Slektsbilde> }) {
+type Oppslag = { personer: Person[]; historie: Hendelse[]; bilder: Record<string, Slektsbilde> };
+
+export default function Levende({ familier, ...oppslag }: { familier: Familie[] } & Oppslag) {
+  const [valgt, setValgt] = useState(familier[0]);
+  return (
+    <section className="levende">
+      <div className="wrap">
+        <h2>Slekta fra 1700-tallet til i dag</h2>
+        <div className="familier" role="group" aria-label="Velg familie">
+          {familier.map((x) => (
+            <button key={x.navn} type="button" aria-pressed={x === valgt} onClick={() => setValgt(x)}>
+              {x.navn} <small>{medNavn(x.topp)} navn</small>
+            </button>
+          ))}
+        </div>
+      </div>
+      <Kart key={valgt.navn} familie={valgt} {...oppslag} />
+    </section>
+  );
+}
+
+function Kart({ familie: { topp, nr }, personer, historie, bilder }: { familie: Familie } & Oppslag) {
   const alle = grener(topp);
   const aner = new Map(personer.filter((p) => p.nr).map((p) => [p.nr!, p]));
   const medForeldre = [...aner.keys()].filter((n) => {
     if (!aner.has(2 * n) && !aner.has(2 * n + 1)) return false;
     let x = n;
-    while (x > TOPP[1]) x = Math.floor(x / 2);
-    return TOPP.includes(x);
+    while (x > nr[1]) x = Math.floor(x / 2);
+    return nr.includes(x);
   });
   // Starter med grenen til Andreas og Magnus og ett ledd opp. Resten åpnes ledd for ledd.
   const [lukket, setLukket] = useState(() => new Set(alle.filter(({ sti, p }) => !harMeg(p) && (p.tre || sti.split("-").length === 2)).map(({ sti }) => sti)));
-  const [oppe, setOppe] = useState(() => new Set(TOPP));
+  const [oppe, setOppe] = useState(() => new Set(nr));
   const [valgt, setValgt] = useState<Valgt | null>(null);
 
   const [zoom, setZoom] = useState(1);
@@ -322,16 +342,15 @@ export default function Levende({ topp, personer, historie, bilder }: { topp: Sl
   const f: Felles = {
     person: (id) => (id === undefined ? undefined : personer.find((p) => p.id === id)),
     forfar: (nr) => aner.get(nr),
-    lukket, oppe, valgt: valgt?.nokkel, bytt, byttOpp,
+    topp: nr, lukket, oppe, valgt: valgt?.nokkel, bytt, byttOpp,
     velg: (v) => setValgt(valgt?.nokkel === v.nokkel ? null : v),
   };
 
   return (
-    <section className="levende">
+    <>
       <div className="wrap">
-        <h2>Slekta fra 1700-tallet til i dag</h2>
         <p className="ingress">
-          Dra treet dit du vil, eller bruk piltastene. Zoom med + og −, eller klyp med to fingre. Trykk på et kort med «i» for å lese notatet. Grå kort er de som er døde. Vi vet om minst {medNavn(topp) + utenNavn(topp)} etterkommere av Gunnar og Mette som lever i dag, og har navnet på {medNavn(topp)}. Dødslistene på nett stopper i 2017.
+          Dra treet dit du vil, eller bruk piltastene. Zoom med + og −, eller klyp med to fingre. Trykk på et kort med «i» for å lese notatet. Grå kort er de som er døde. Vi vet om minst {medNavn(topp) + utenNavn(topp)} etterkommere av {topp.navn!.split(" ")[0]} og {topp.partner!.navn.split(" ")[0]} som trolig lever i dag, og har navnet på {medNavn(topp)}. Dødslistene på nett stopper i 2017.
         </p>
         <div className="styring">
           <button type="button" className="btn ghost" disabled={lukket.size === 0 && medForeldre.every((n) => oppe.has(n))} onClick={() => { setLukket(new Set()); setOppe(new Set(medForeldre)); }}>Åpne alle grener</button>
@@ -356,6 +375,6 @@ export default function Levende({ topp, personer, historie, bilder }: { topp: Sl
         </div>
       </div>
       <div className="wrap"><p className="ingress">Mangler det noen, eller er noe feil? Si fra til Andreas.</p></div>
-    </section>
+    </>
   );
 }
