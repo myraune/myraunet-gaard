@@ -42,8 +42,11 @@ const slekta: { ar: string; navn: string; tekst: string; bilder: Bilde[] }[] = [
   {
     ar: "1982",
     navn: "Kjersti og Lars",
-    tekst: "Kjersti Sannes Myraune og Lars Myraune drev gården i 30 år. Lars var også ordfører på Frosta og stortingsrepresentant. Her er de med barna.",
-    bilder: [{ fil: "slekta/lars-kjersti-barna", b: 988, h: 665, alt: "Kjersti og Lars Myraune med barna, i bunad og med gamle gårdsredskaper", tekst: "Kjersti og Lars med barna" }],
+    tekst: "Kjersti Sannes Myraune og Lars Myraune drev gården i 30 år. Lars var også ordfører på Frosta og stortingsrepresentant. Her er de med barna, og med barn og barnebarn.",
+    bilder: [
+      { fil: "slekta/lars-kjersti-barna", b: 988, h: 665, alt: "Kjersti og Lars Myraune med barna, i bunad og med gamle gårdsredskaper", tekst: "Kjersti og Lars med barna" },
+      { fil: "slekta/lars-kjersti-barnebarn", b: 1400, h: 936, alt: "Kjersti og Lars Myraune med barn og barnebarn under bjørkene, flere i bunad", tekst: "Kjersti og Lars med barn og barnebarn" },
+    ],
   },
   {
     ar: "2013",
@@ -206,7 +209,7 @@ export default function HistoriePage() {
               Før Myraunet bodde slekta på Hovdal. I folketellingen fra 1801 står gårdmann Villum Joensen og Bereth Helgesdatter der med fem barn. Sønnen Joen var 23 år og soldat. Ifølge slektstrær på MyHeritage var han far til Andreas og farfar til Gunnar.
             </p>
             <div className="ledd">
-              {[slekta.slice(0, 3), slekta.slice(3)].map((rad) => (
+              {[slekta.slice(0, 2), slekta.slice(2, 4), slekta.slice(4)].map((rad) => (
                 <ol key={rad[0].ar}>
                   {rad.map((ledd) => (
                     <li key={ledd.ar} style={{ flex: `${ledd.bilder.reduce((sum, b) => sum + forhold(b), 0)} 1 ${(ledd.bilder.length - 1) * 10}px` }}>
