@@ -5,7 +5,7 @@ import type { Familie, Hendelse, Person, Slektning, Slektsbilde } from "@/lib/sl
 import { levetid, slektskap } from "./deler";
 import Notat, { type Valgt } from "./Notat";
 
-const MINST = 0.1, STORST = 2, STEG = 1.25;
+const MINST = 0.1, STORST = 2, STEG = 1.25, GAP = 6;
 
 const sum = (p: Slektning, tell: (p: Slektning) => number): number => tell(p) + (p.barn ?? []).reduce((n, b) => n + sum(b, tell), 0);
 const medNavn = (p: Slektning) => sum(p, (x) => (x.navn && !x.d ? 1 : 0));
@@ -144,7 +144,6 @@ function Ledd({ p, sti, f, rot = sti === "0", bro }: { p: Slektning; sti: string
         {harGren ? (
           <div className="medgren">
             <div className="kortboks"><KnappGren nr={makeNr!} f={f} />{make}</div>
-            {utfoldet && <Sidegren nr={makeNr!} person={p.partner!.person!} f={f} />}
           </div>
         ) : make}
       </>}
@@ -160,6 +159,7 @@ function Ledd({ p, sti, f, rot = sti === "0", bro }: { p: Slektning; sti: string
       {rot
         ? <div className="rot"><div className="opphav">{f.topp.map((n) => <div key={n}><Foreldre nr={n} f={f} /></div>)}</div>{par}</div>
         : par}
+      {utfoldet && <Sidegren nr={makeNr!} person={p.partner!.person!} f={f} />}
       {merknad && <p className="merknad">{merknad.tom}</p>}
       {apen && (
         <ul>
@@ -232,11 +232,7 @@ function Kart({ familie: { topp, nr }, grener: sidegrener, personer, historie, b
   function byttOpp(nr: number, knapp: HTMLElement) {
     husk(`[data-opp="${nr}"]`, knapp);
     const ny = new Set(oppe);
-    if (!ny.delete(nr)) {
-      // Én familie om gangen, ellers legger de seg oppå hverandre i radene.
-      if (vedKort.has(nr)) for (const n of vedKort.keys()) ny.delete(n);
-      ny.add(nr);
-    }
+    if (!ny.delete(nr)) ny.add(nr);
     setOppe(ny);
   }
 
@@ -296,7 +292,7 @@ function Kart({ familie: { topp, nr }, grener: sidegrener, personer, historie, b
     for (const u of r.querySelectorAll<HTMLElement>("ul")) u.style.removeProperty("--luft");
     for (const s of grener) (s.firstElementChild as HTMLElement).style.transform = "none";
     const flytt = grener.map((s) => {
-      const kort = s.parentElement?.querySelector(":scope > .kortboks > .navn");
+      const kort = s.closest("li")?.querySelector(":scope > .par .medgren > .kortboks > .navn");
       const sosken = s.querySelector("li.bro")?.parentElement?.querySelector(":scope > li:not(.bro) .navn");
       return kort && sosken ? Math.round(topp(kort) - topp(sosken)) : 0;
     });
@@ -305,16 +301,26 @@ function Kart({ familie: { topp, nr }, grener: sidegrener, personer, historie, b
     // Familien tar plass til høyre. Forfedrene over må flytte like mye til venstre for å stå over sine egne barn.
     for (const li of r.querySelectorAll<HTMLElement>("li")) li.style.removeProperty("--skjev");
     const skjev = new Map<HTMLElement, number>();
-    for (const li of r.querySelectorAll<HTMLElement>("li")) li.style.removeProperty("--gren");
+    for (const li of r.querySelectorAll<HTMLElement>("li")) { li.style.removeProperty("--gren"); li.style.removeProperty("--bro"); }
     for (const s of grener) {
-      const bredde = s.offsetWidth + parseFloat(getComputedStyle(s.parentElement!).gap || "0");
-      s.closest("li")?.style.setProperty("--gren", `${Math.round(bredde)}px`);
-      for (let li = s.closest("li")?.parentElement?.closest("li"); li; li = li.parentElement?.closest("li")) {
-        if (li.closest(".sidegren")) break;
+      const vert = s.closest("li");
+      const bredde = s.offsetWidth + GAP;
+      vert?.style.setProperty("--gren", `${Math.round(bredde)}px`);
+      for (let li: HTMLElement | null | undefined = vert; li; li = li.parentElement?.closest("li")) {
+        if (li !== vert && li.closest(".sidegren")) break;
         skjev.set(li, (skjev.get(li) ?? 0) + bredde / 2);
       }
     }
     for (const [li, v] of skjev) li.style.setProperty("--skjev", `${Math.round(v)}px`);
+    // streken fra ektefellen bort til familien sin
+    for (const s of grener) {
+      const vert = s.closest("li");
+      const kort = vert?.querySelector(":scope > .par .medgren > .kortboks > .navn");
+      const bro = s.querySelector("li.bro");
+      if (!kort || !bro || !vert) continue;
+      const a = kort.getBoundingClientRect(), b = bro.getBoundingClientRect();
+      vert.style.setProperty("--bro", `${Math.max(0, Math.round((b.left - a.right) / z))}px`);
+    }
   });
 
   /** Punktet i treet (fx, fy) skal ligge på (x, y) på skjermen etter zoomingen. */
@@ -466,7 +472,7 @@ function Kart({ familie: { topp, nr }, grener: sidegrener, personer, historie, b
           Dra treet dit du vil, eller bruk piltastene. Zoom med hjulet, med + og −, eller klyp med to fingre. Trykk på et kort med «i» for å lese notatet, og på «+ {sidegrener.map((g) => g.navn).join("» eller «+ ")}» for å folde ut den familien over kortet den hører til. Grå kort er de som er døde. Vi vet om minst {antallAlle} etterkommere som trolig lever i dag, og har navnet på {navnAlle}. Dødslistene på nett stopper i 2017.
         </p>
         <div className="styring">
-          <button type="button" className="btn ghost" disabled={lukket.size === 0 && medForeldre.every((n) => oppe.has(n))} onClick={() => { setLukket(new Set()); setOppe(new Set(medForeldre.filter((n) => !vedKort.has(n) || oppe.has(n)))); }}>Åpne alle grener</button>
+          <button type="button" className="btn ghost" disabled={lukket.size === 0 && medForeldre.every((n) => oppe.has(n))} onClick={() => { setLukket(new Set()); setOppe(new Set(medForeldre)); }}>Åpne alle grener</button>
           <button type="button" className="btn ghost" onClick={() => { setLukket(new Set([...alle.filter(({ p }) => p.tre).map(({ sti }) => sti), ...grenStier.filter((sti) => sti.includes("-"))])); setOppe(new Set()); }}>Lukk grenene</button>
         </div>
       </div>

@@ -140,18 +140,22 @@
   .medgren > .kortboks::before{content:"";position:absolute;left:calc(-1*var(--g) - 1px);top:50%;width:var(--g);border-top:1px solid var(--strek)}
   .medgren > .kortboks > .bryter{top:-20px;height:24px;min-width:24px;font-size:13px}
   /* null høy, så familien henger oppover uten å dytte kortet ned. Luften over raden lages i Levende.tsx. */
-  .sidegren{flex:none;height:0;display:flex;align-items:flex-end;--luft:0px}
+  .sidegren{flex:none;height:0;display:flex;align-items:flex-end}
   /* barna til paret står til venstre, familien som er foldet ut har sin egen plass til høyre */
-  .utfoldet{--inn:calc(50% - var(--skjev) - var(--gren,0px)/2)}
-  /* barna hører til paret, ikke til familien som er foldet ut ved siden av */
-  .utfoldet > ul:not(.opp){justify-content:flex-start;padding-right:var(--gren,0px)}
+  /* familien står i sin egen kolonne til høyre, og barna til paret får resten av plassen */
+  .utfoldet{position:relative}
+  .utfoldet > .sidegren{position:absolute;right:0;top:0}
+  .utfoldet > ul:not(.opp){padding-right:var(--gren,0px)}
   .par{transform:translateX(calc(-1 * var(--skjev)))}
+  /* på roten flyttes forfedrene over sammen med paret */
+  .rot{transform:translateX(calc(-1 * var(--skjev)))}
+  .rot > .par{transform:none}
   .sidegren > ul{flex:none}
   /* plassen til ektefellen i søskenflokken: streken kommer ned og bøyer av inn til kortet */
   .stamtre li.bro{flex:none;width:0;min-width:0;padding:0;align-self:stretch}
   li.bro::before,li.bro::after{content:none}
   li.bro > span{position:absolute;left:0;top:0;bottom:50%;border-left:1px solid var(--strek)}
-  li.bro > span::after{content:"";position:absolute;left:calc(-1*var(--g) - 1px);bottom:0;width:calc(var(--g) + 1px);border-bottom:1px solid var(--strek)}
+  li.bro > span::after{content:"";position:absolute;right:0;bottom:0;width:calc(var(--bro,0px) + var(--g) + 1px);border-bottom:1px solid var(--strek)}
 
   .kortboks{display:flex}
 
