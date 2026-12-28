@@ -167,9 +167,6 @@ textarea{height:auto;min-height:120px;padding:12px 14px;resize:vertical}
 .hall dt{color:var(--mute)}
 .hall dd{margin:0;font:400 22px/1.3 var(--serif)}
 
-.motiv{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(16px,2vw,32px)}
-.motiv .img{aspect-ratio:3/2;margin-bottom:14px}
-.motiv p{color:var(--mute);margin-top:4px}
 
 .stay{display:grid;grid-template-columns:repeat(6,1fr);gap:36px clamp(16px,2vw,32px)}
 .stay a{grid-column:span 2;text-decoration:none}
@@ -312,7 +309,6 @@ address a:hover{text-decoration:underline}
   .split.rev .img{order:0}
   .steps,.incl,.halls,.utvalgte{grid-template-columns:1fr}
   .incl,.steps{gap:22px}
-  .motiv{grid-template-columns:1fr 1fr}
   .occ{grid-template-columns:1fr 1fr}
   .occ a.big{grid-column:span 2;aspect-ratio:3/2}
   .stay a,.stay a:nth-child(-n+2){grid-column:span 3}

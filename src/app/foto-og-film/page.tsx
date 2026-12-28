@@ -1,5 +1,6 @@
 import Bilde from "@/components/site/Bilde";
 import Faq from "@/components/site/Faq";
+import Gallery from "@/components/site/Gallery";
 import InquiryForm from "@/components/site/InquiryForm";
 import Sidetopp from "@/components/site/Sidetopp";
 import { meta } from "@/lib/seo";
@@ -11,15 +12,6 @@ export const metadata = meta({
   bilde: "/bilder/tun-vinter.jpg",
   alt: "Tunet i snø med lysslynger",
 });
-
-const motiver = [
-  { navn: "Røde gårdsbygninger", tekst: "Låve, fjøs og tun med klassisk trøndersk gårdsuttrykk.", src: "/bilder/tunet-sommer.jpg", alt: "Røde gårdsbygninger rundt tunet" },
-  { navn: "Tømmer og stolper", tekst: "Gildesalen har tømmervegger og runde stolper, fint for varme interiørbilder.", src: "/bilder/gildesalen-sal.jpg", alt: "Tømmervegger og runde stolper i Gildesalen" },
-  { navn: "Våningshuset", tekst: "Hvitt hus med steintrapp og hage.", src: "/bilder/hovedhuset-trapp.jpg", alt: "Steintrappen opp til det hvite våningshuset" },
-  { navn: "Stabburet", tekst: "Gammelt rødt stabbur på tunet.", src: "/bilder/stabburet.jpg", alt: "Det røde stabburet" },
-  { navn: "Vinter", tekst: "Snø på tunet gir et helt annet motiv enn sommeren.", src: "/bilder/vinter-kveld.jpg", alt: "Gården i snø ved blåtimen" },
-  { navn: "Detaljer", tekst: "Langbord, tømmervegger og gamle materialer til produktbilder.", src: "/bilder/detalj-bord.jpg", alt: "Borddekking mot tømmervegg" },
-];
 
 export default function FotoOgFilmPage() {
   return (
@@ -36,15 +28,20 @@ export default function FotoOgFilmPage() {
       <section className="paper reveal">
         <div className="wrap">
           <h2 className="over">Dette kan dere filme og fotografere</h2>
-          <div className="motiv">
-            {motiver.map((m) => (
-              <div key={m.navn}>
-                <div className="img"><Bilde src={m.src} alt={m.alt} sizes="(max-width:900px) 50vw, 33vw" /></div>
-                <h3>{m.navn}</h3>
-                <p>{m.tekst}</p>
-              </div>
-            ))}
-          </div>
+          <Gallery
+            rader={[
+              [
+                { src: "/bilder/tunet-sommer.jpg", alt: "Røde gårdsbygninger rundt tunet" },
+                { src: "/bilder/gildesalen-sal.jpg", alt: "Tømmervegger og runde stolper i Gildesalen" },
+                { src: "/bilder/hovedhuset-trapp.jpg", alt: "Steintrappen opp til det hvite våningshuset" },
+              ],
+              [
+                { src: "/bilder/stabburet.jpg", alt: "Det røde stabburet" },
+                { src: "/bilder/vinter-kveld.jpg", alt: "Gården i snø ved blåtimen" },
+                { src: "/bilder/detalj-bord.jpg", alt: "Borddekking mot tømmervegg" },
+              ],
+            ]}
+          />
         </div>
       </section>
       <section className="reveal">
