@@ -151,6 +151,10 @@
   .rot{transform:translateX(calc(-1 * var(--skjev)))}
   .rot > .par{transform:none}
   .sidegren > ul{flex:none}
+  /* Den utfoldede familien er absolutt plassert, men søskenlista kommer etter den i koden og
+     fanger klikkene gjennom sin gjennomsiktige boks. Bare kortene og bryterne tar imot klikk. */
+  .stamtre ul{pointer-events:none}
+  .stamtre .navn,.stamtre .bryter,.stamtre .merknad{pointer-events:auto}
   /* plassen til ektefellen i søskenflokken: streken kommer ned og bøyer av inn til kortet */
   .stamtre li.bro{flex:none;width:0;min-width:0;padding:0;align-self:stretch}
   li.bro::before,li.bro::after{content:none}
