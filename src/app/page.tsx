@@ -41,6 +41,9 @@ export default function HomePage() {
             <p>
               Gildesalen ligger i låven fra 1923, og er et rustikt selskapslokale med tømmervegger i gammelfjøset på gården. Passer godt for enhver anledning.
             </p>
+            <p>
+              Rundt tunet ligger 637 mål med jorder og skog sammen med nabogården Rønningen, av det 200 mål dyrka mark og 370 mål skog.
+            </p>
           </div>
           <form className="quick" action="/kontakt" method="get">
             <label>
