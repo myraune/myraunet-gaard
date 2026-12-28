@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Bilde from "@/components/site/Bilde";
 import Gallery from "@/components/site/Gallery";
+import { VB_SKRIFT } from "@/components/site/symbols";
 import { meta } from "@/lib/seo";
 
 export const metadata = meta({
@@ -26,7 +27,7 @@ export default function HomePage() {
         <Bilde src="/bilder/tunet-sommer.jpg" alt="Tunet mellom de røde bygningene en sommerdag, gjester ved langbord" forst sizes="100vw" />
         <div className="cover-in">
           <h1>
-            <svg className="s" viewBox="0 0 797.2 146.0" role="img" aria-label="Myraunet Gård">
+            <svg className="s" viewBox={VB_SKRIFT} role="img" aria-label="Myraunet Gård">
               <use href="#skrift"></use>
             </svg>
           </h1>
