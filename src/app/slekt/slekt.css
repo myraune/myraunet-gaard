@@ -142,6 +142,7 @@
   .notat{position:absolute;z-index:2;top:12px;right:12px;width:min(380px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:22px 22px 24px;background:#fffefb;border:1px solid rgba(28,28,26,.28);border-radius:8px;box-shadow:0 10px 30px rgba(28,28,26,.14)}
   .notat:focus{outline:none}
   .notat h3{font-size:25px;line-height:1.15;padding-right:44px}
+  .notat>.ansikt{width:88px;height:88px;margin-bottom:12px}
   .notat .rolle{color:var(--mute);font-size:15px;margin:0 44px 4px 0}
   .notat dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0 0;font-size:15px}
   .notat dt{color:var(--mute)}

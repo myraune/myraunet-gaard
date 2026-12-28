@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
-import type { Hendelse, Lenke, Person, Slektning, Slektsbilde } from "@/lib/slekt";
+import type { Fodt, Hendelse, Lenke, Person, Slektning, Slektsbilde } from "@/lib/slekt";
 import { Album, Kilder, levetid, linje, slektskap } from "./deler";
 
 /** Kortet det gjelder. Etterkommere har "slektning", forfedre har bare "person". */
-export type Valgt = { nokkel: string; navn: string; rolle?: string; person?: Person; slektning?: Slektning; sosialt?: Lenke[] };
+export type Valgt = { nokkel: string; navn: string; rolle?: string; person?: Person; slektning?: Slektning; sosialt?: Lenke[]; fodt?: Fodt; alder?: string; ansikt?: string };
 
 export default function Notat({ valgt, personer, historie, bilder, lukk }: { valgt: Valgt; personer: Person[]; historie: Hendelse[]; bilder: Record<string, Slektsbilde>; lukk: () => void }) {
   const boks = useRef<HTMLElement>(null);
@@ -22,11 +22,13 @@ export default function Notat({ valgt, personer, historie, bilder, lukk }: { val
   return (
     <aside ref={boks} className="notat" id="notat" role="dialog" aria-label={`Notat om ${valgt.navn}`} tabIndex={-1} onKeyDown={(e) => e.key === "Escape" && lukk()}>
       <button type="button" className="lukk" aria-label="Lukk notatet" onClick={lukk}>×</button>
+      {valgt.ansikt && <img className="ansikt" src={`/slekt/bilde/${valgt.ansikt}`} alt="" width={88} height={88} />}
       {(valgt.rolle || p?.nr) && <p className="rolle">{valgt.rolle || slektskap(p!.nr!)}</p>}
       <h3>{p?.navn ?? valgt.navn}</h3>
       <dl>
         {p && (p.f || p.fs) && <><dt>Født</dt><dd>{linje(p.f, p.fs)}</dd></>}
         {p && (p.d || p.ds) && <><dt>Død</dt><dd>{linje(p.d, p.ds)}</dd></>}
+        {valgt.alder && <><dt>Alder</dt><dd>{valgt.alder}{valgt.fodt?.kilde && <> <Kilder kilder={[valgt.fodt.kilde]} /></>}</dd></>}
         {!p && s?.d && <><dt>Levde</dt><dd>{s.d}</dd></>}
         {s?.partner && <><dt>Gift med</dt><dd>{s.partner.navn}{s.partner.sosialt && <> <Kilder kilder={s.partner.sosialt} /></>}</dd></>}
         {barn.length > 0 && <><dt>Barn i treet</dt><dd>{barn.map((b) => b.navn).join(", ")}</dd></>}

@@ -27,8 +27,8 @@ const bredde = (p: Slektning, lukket: Set<string>, sti = "0"): number =>
   Math.max(visPar(p) ? 2 : 1, lukket.has(sti) ? 0 : kortUnder(p).reduce((n, b, i) => n + bredde(b, lukket, `${sti}-${i}`), 0));
 
 /** Et notat må si noe mer enn navnet. */
-const harInfo = ({ person: p, slektning: s, sosialt }: Valgt) =>
-  Boolean(sosialt || s?.sist || s?.usikker || (p && (p.f || p.d || p.merk || p.kilder || p.bilder?.length || p.fortelling)));
+const harInfo = ({ person: p, slektning: s, sosialt, fodt }: Valgt) =>
+  Boolean(sosialt || fodt || s?.sist || s?.usikker || (p && (p.f || p.d || p.merk || p.kilder || p.bilder?.length || p.fortelling)));
 
 /** Alt kortene trenger, samlet så det kan sendes nedover i treet. */
 type Felles = {
@@ -57,7 +57,7 @@ function Kort({ v, d, ansikt, klasse = "", ekstra, f }: { v: Valgt; d?: string; 
     </>
   );
   return harInfo(v)
-    ? <button type="button" className={`navn ${klasse}`} data-kort={v.nokkel} aria-expanded={f.valgt === v.nokkel} aria-controls="notat" onClick={() => f.velg(v)}>{innhold}<span className="mer" aria-hidden="true">i</span></button>
+    ? <button type="button" className={`navn ${klasse}`} data-kort={v.nokkel} aria-expanded={f.valgt === v.nokkel} aria-controls="notat" onClick={() => f.velg({ ...v, ansikt })}>{innhold}<span className="mer" aria-hidden="true">i</span></button>
     : <span className={`navn ${klasse}`}>{innhold}</span>;
 }
 
@@ -104,11 +104,11 @@ function Ledd({ p, sti, f }: { p: Slektning; sti: string; f: Felles }) {
   const merknad = (p.barn ?? []).find((b) => !b.navn && !b.antall);
   const rot = sti === "0";
   const kort = p.navn
-    ? <Kort f={f} v={{ nokkel: sti, navn: p.navn, rolle: p.rel, person: f.person(p.person), slektning: p, sosialt: p.sosialt }} d={p.d} ansikt={p.ansikt} klasse={`${p.d ? "borte" : ""}${p.rel ? "" : " meg"}`}
+    ? <Kort f={f} v={{ nokkel: sti, navn: p.navn, rolle: p.rel, person: f.person(p.person), slektning: p, sosialt: p.sosialt, fodt: p.fodt, alder: p.alder }} d={p.d ?? p.alder} ansikt={p.ansikt} klasse={`${p.d ? "borte" : ""}${p.rel ? "" : " meg"}`}
         ekstra={[p.partner && !visPar(p) ? `Gift med ${p.partner.navn}` : "", p.usikker ?? ""].filter(Boolean)} />
     : <span className="navn ukjent">{p.tom}</span>;
   const make = visPar(p) && p.partner && (
-    <Kort f={f} v={{ nokkel: `${sti}m`, navn: p.partner.navn, person: f.person(p.partner.person), sosialt: p.partner.sosialt }} d={p.partner.d} ansikt={p.partner.ansikt} klasse={p.partner.d ? "borte" : ""} />
+    <Kort f={f} v={{ nokkel: `${sti}m`, navn: p.partner.navn, person: f.person(p.partner.person), sosialt: p.partner.sosialt, fodt: p.partner.fodt, alder: p.partner.alder }} d={p.partner.d ?? p.partner.alder} ansikt={p.partner.ansikt} klasse={p.partner.d ? "borte" : ""} />
   );
   const par = (
     <div className="par">

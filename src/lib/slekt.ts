@@ -40,6 +40,8 @@ export type Fortelling = {
 };
 /** En som lever i dag, eller avdøde foreldre som binder dem sammen. Bare "tom" når vi mangler navnet. */
 export type Lenke = { t: string; u: string };
+/** Født mellom to datoer. De er like når vi vet dagen. */
+export type Fodt = { fra: string; til: string; kilde?: Lenke; trolig?: boolean };
 export type Slektning = {
   navn?: string;
   tom?: string;
@@ -47,13 +49,16 @@ export type Slektning = {
   antall?: number;
   /** Hva personen er for Andreas og Magnus. */
   rel?: string;
-  partner?: { navn: string; d?: string; ansikt?: string; person?: number; sosialt?: Lenke[] };
+  partner?: { navn: string; d?: string; ansikt?: string; person?: number; sosialt?: Lenke[]; fodt?: Fodt; alder?: string };
   /** Id i "personer", når vi vet mer enn det som står på kortet. */
   person?: number;
   /** Toppen av en hovedgren, som kan lukkes samlet. */
   tre?: string;
   /** Leveår for dem som er døde. */
   d?: string;
+  fodt?: Fodt;
+  /** Regnes ut når siden åpnes, for eksempel "24 år" eller "31–32 år". */
+  alder?: string;
   /** Året og avisa der navnet sist er funnet. */
   sist?: Lenke;
   /** Profiler på sosiale medier. */
@@ -134,9 +139,24 @@ async function lesFil(navn: string) {
   return Buffer.concat([d.update(fil.subarray(28)), d.final()]);
 }
 
+const helAr = (fodt: string, idag: string) => Number(idag.slice(0, 4)) - Number(fodt.slice(0, 4)) - (idag.slice(5) < fodt.slice(5) ? 1 : 0);
+
+function alder({ fra, til, trolig }: Fodt, idag: string) {
+  const [yngst, eldst] = [helAr(til, idag), helAr(fra, idag)];
+  return `${trolig ? "trolig " : ""}${yngst === eldst ? eldst : `${yngst}–${eldst}`} år`;
+}
+
+function settAlder(p: Slektning, idag: string) {
+  for (const x of [p, p.partner]) if (x?.fodt) x.alder = alder(x.fodt, idag);
+  p.barn?.forEach((b) => settAlder(b, idag));
+}
+
 export async function lesTre(): Promise<Tre> {
   if (!(await innlogget())) throw new Error("Ikke innlogget");
-  return JSON.parse((await lesFil("tre")).toString("utf8"));
+  const tre: Tre = JSON.parse((await lesFil("tre")).toString("utf8"));
+  const idag = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Oslo" });
+  tre.levende.forEach((f) => settAlder(f.topp, idag));
+  return tre;
 }
 
 export async function lesBilde(navn: string) {
