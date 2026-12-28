@@ -304,7 +304,8 @@ function Kart({ familie: { topp, nr }, grener: sidegrener, personer, historie, b
     for (const li of r.querySelectorAll<HTMLElement>("li")) { li.style.removeProperty("--gren"); li.style.removeProperty("--bro"); }
     for (const s of grener) {
       const vert = s.closest("li");
-      const bredde = s.offsetWidth + GAP;
+      // litt ekstra klaring, så forfedrepyramiden over ikke rekker inn i kolonnen
+      const bredde = s.offsetWidth + GAP + 48;
       vert?.style.setProperty("--gren", `${Math.round(bredde)}px`);
       for (let li: HTMLElement | null | undefined = vert; li; li = li.parentElement?.closest("li")) {
         if (li !== vert && li.closest(".sidegren")) break;
