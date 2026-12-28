@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as Peker } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as Tast, type PointerEvent as Peker } from "react";
 import type { Hendelse, Person, Slektning, Slektsbilde } from "@/lib/slekt";
 import { levetid, slektskap } from "./deler";
 import Notat, { type Valgt } from "./Notat";
 
 /** Gunnar og Mette i nummereringen av forfedrene. Faren til n er 2n, moren 2n + 1. */
 const TOPP = [32, 33];
+
+const MINST = 0.1, STORST = 2, STEG = 1.25;
 
 const sum = (p: Slektning, tell: (p: Slektning) => number): number => tell(p) + (p.barn ?? []).reduce((n, b) => n + sum(b, tell), 0);
 const medNavn = (p: Slektning) => sum(p, (x) => (x.navn && !x.d ? 1 : 0));
@@ -144,7 +146,12 @@ export default function Levende({ topp, personer, historie, bilder }: { topp: Sl
   const [oppe, setOppe] = useState(() => new Set(TOPP));
   const [valgt, setValgt] = useState<Valgt | null>(null);
 
+  const [zoom, setZoom] = useState(1);
+
   const rulle = useRef<HTMLDivElement>(null);
+  /** Siste ønskede zoom. Klyp kommer raskere enn treet tegnes. */
+  const naZoom = useRef(1);
+  const anker = useRef<{ x: number; y: number; fx: number; fy: number } | null>(null);
   const trykket = useRef<{ hvem: string; x: number; y: number } | null>(null);
   const drag = useRef<{ x: number; y: number; venstre: number; topp: number; flyttet: boolean } | null>(null);
 
@@ -171,11 +178,83 @@ export default function Levende({ topp, personer, historie, bilder }: { topp: Sl
     const rot = r?.querySelector(".rot > .par"), tre = r?.querySelector(".topp-ul");
     if (!r || !rot || !tre) return;
     const a = r.getBoundingClientRect(), b = rot.getBoundingClientRect();
-    r.scrollLeft += b.left + b.width / 2 - (a.left + a.width / 2);
+    // Er det for langt mellom de to, viser vi den første av dem i stedet for tomrommet.
+    const forste = rot.querySelector(".navn")?.getBoundingClientRect();
+    const m = forste && 2 * (b.left + b.width / 2 - forste.left) > a.width ? forste : b;
+    r.scrollLeft += m.left + m.width / 2 - (a.left + a.width / 2);
     r.scrollTop += b.top - a.top - Math.min(44 + b.top - tre.getBoundingClientRect().top, a.height * 0.45);
   }
 
   useLayoutEffect(() => rulle.current?.focus({ preventScroll: true }), []);
+
+  /** Punktet i treet (fx, fy) skal ligge på (x, y) på skjermen etter zoomingen. */
+  function fest() {
+    const a = anker.current, r = rulle.current, tre = r?.querySelector(".topp-ul")?.getBoundingClientRect();
+    anker.current = null;
+    if (!a || !r || !tre) return;
+    r.scrollLeft += tre.left + a.fx * tre.width - a.x;
+    r.scrollTop += tre.top + a.fy * tre.height - a.y;
+  }
+  /** Zoomer rundt et punkt på skjermen, ellers rundt midten av kartet. */
+  function zoomTil(ny: number, punkt?: { x: number; y: number }) {
+    const r = rulle.current, tre = r?.querySelector(".topp-ul")?.getBoundingClientRect();
+    if (!r || !tre) return;
+    const ramme = r.getBoundingClientRect();
+    const { x, y } = punkt ?? { x: ramme.left + ramme.width / 2, y: ramme.top + ramme.height / 2 };
+    anker.current = { x, y, fx: (x - tre.left) / tre.width, fy: (y - tre.top) / tre.height };
+    naZoom.current = Math.min(STORST, Math.max(MINST, ny));
+    setZoom(naZoom.current);
+  }
+  function visHele() {
+    const r = rulle.current, tre = r?.querySelector(".topp-ul")?.getBoundingClientRect();
+    if (!r || !tre) return;
+    const a = r.getBoundingClientRect();
+    const hoyde = a.height - 64; // resten er til knappene nederst
+    naZoom.current = Math.min(1, Math.max(MINST, zoom * Math.min((a.width - 32) / tre.width, (hoyde - 64) / tre.height)));
+    anker.current = { x: a.left + a.width / 2, y: a.top + hoyde / 2 + 12, fx: 0.5, fy: 0.5 };
+    if (naZoom.current === zoom) fest();
+    else setZoom(naZoom.current);
+  }
+  useLayoutEffect(fest, [zoom]);
+
+  // Klyp på styreflate kommer som hjulet med ctrl. Lytterne må kunne stoppe nettleserens egen zoom, og det kan ikke React sine.
+  const zoomer = useEffectEvent(zoomTil);
+  useEffect(() => {
+    const r = rulle.current;
+    if (!r) return;
+    let klyp: { avstand: number; zoom: number } | null = null;
+    const mal = ([a, b]: TouchList | Touch[]) => ({ avstand: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 });
+    const hjul = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      // Et hakk på musehjulet er rundt 100, klyp gir små tall.
+      zoomer(naZoom.current * Math.exp(-Math.max(-25, Math.min(25, e.deltaY)) / 100), { x: e.clientX, y: e.clientY });
+    };
+    const start = (e: TouchEvent) => { klyp = e.touches.length === 2 ? { avstand: mal(e.touches).avstand, zoom: naZoom.current } : null; };
+    const flytt = (e: TouchEvent) => {
+      if (!klyp || e.touches.length !== 2) return;
+      e.preventDefault();
+      const m = mal(e.touches);
+      zoomer((klyp.zoom * m.avstand) / klyp.avstand, m);
+    };
+    r.addEventListener("wheel", hjul, { passive: false });
+    r.addEventListener("touchstart", start, { passive: true });
+    r.addEventListener("touchend", start, { passive: true });
+    r.addEventListener("touchmove", flytt, { passive: false });
+    return () => {
+      r.removeEventListener("wheel", hjul);
+      r.removeEventListener("touchstart", start);
+      r.removeEventListener("touchend", start);
+      r.removeEventListener("touchmove", flytt);
+    };
+  }, []);
+
+  function taster(e: Tast) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "+") zoomTil(zoom * STEG);
+    else if (e.key === "-") zoomTil(zoom / STEG);
+    else if (e.key === "0") zoomTil(1);
+  }
 
   // Treet endrer størrelse når en gren åpnes. Vi flytter kartet etter, så knappen blir liggende under pekeren.
   // Åpnes forfedre, får knappen likevel synke så mye at de nye kortene synes.
@@ -194,7 +273,7 @@ export default function Levende({ topp, personer, historie, bilder }: { topp: Sl
   // Musa over kartet gir det piltastene, men aldri mens noen skriver eller leser et stort bilde.
   function taPiltastene() {
     const a = document.activeElement;
-    if (!a || a === document.body || a.closest(".notat")) rulle.current?.focus({ preventScroll: true });
+    if (!a || a === document.body || a.closest(".notat, .kartknapper")) rulle.current?.focus({ preventScroll: true });
   }
 
   function ned(e: Peker<HTMLDivElement>) {
@@ -252,7 +331,7 @@ export default function Levende({ topp, personer, historie, bilder }: { topp: Sl
       <div className="wrap">
         <h2>Slekta fra 1700-tallet til i dag</h2>
         <p className="ingress">
-          Dra treet dit du vil, eller bruk piltastene. Trykk på et kort med «i» for å lese notatet. Grå kort er de som er døde. Vi vet om minst {medNavn(topp) + utenNavn(topp)} etterkommere av Gunnar og Mette som lever i dag, og har navnet på {medNavn(topp)}. Dødslistene på nett stopper i 2017.
+          Dra treet dit du vil, eller bruk piltastene. Zoom med + og −, eller klyp med to fingre. Trykk på et kort med «i» for å lese notatet. Grå kort er de som er døde. Vi vet om minst {medNavn(topp) + utenNavn(topp)} etterkommere av Gunnar og Mette som lever i dag, og har navnet på {medNavn(topp)}. Dødslistene på nett stopper i 2017.
         </p>
         <div className="styring">
           <button type="button" className="btn ghost" disabled={lukket.size === 0 && medForeldre.every((n) => oppe.has(n))} onClick={() => { setLukket(new Set()); setOppe(new Set(medForeldre)); }}>Åpne alle grener</button>
@@ -260,13 +339,19 @@ export default function Levende({ topp, personer, historie, bilder }: { topp: Sl
         </div>
       </div>
       <div className="wrap vid">
-        <div className="kartflate">
-          <div className="rulle" ref={rulle} tabIndex={0} role="region" aria-label="Slektstre. Bruk piltastene for å flytte deg." onPointerEnter={(e) => e.pointerType === "mouse" && taPiltastene()} onPointerDown={ned} onPointerMove={flytt} onPointerUp={slipp} onPointerCancel={slipp}>
-            <div className="stamtre" style={{ "--n": bredde(topp, lukket) } as CSSProperties}>
+        <div className="kartflate" onKeyDown={taster}>
+          <div className="rulle" ref={rulle} tabIndex={0} role="region" aria-label="Slektstre. Bruk piltastene for å flytte deg, og pluss og minus for å zoome." onPointerEnter={(e) => e.pointerType === "mouse" && taPiltastene()} onPointerDown={ned} onPointerMove={flytt} onPointerUp={slipp} onPointerCancel={slipp}>
+            <div className="stamtre" style={{ "--n": bredde(topp, lukket), "--z": zoom } as CSSProperties}>
               <ul className="topp-ul"><Ledd p={topp} sti="0" f={f} /></ul>
             </div>
           </div>
-          <button type="button" className="midten" onClick={midtstill}>Til midten</button>
+          <div className="kartknapper">
+            <button type="button" aria-label="Zoom ut" disabled={zoom <= MINST} onClick={() => zoomTil(zoom / STEG)}>−</button>
+            <button type="button" aria-label={`Zoom er ${Math.round(zoom * 100)} prosent. Gå til 100 prosent`} onClick={() => zoomTil(1)}>{Math.round(zoom * 100)} %</button>
+            <button type="button" aria-label="Zoom inn" disabled={zoom >= STORST} onClick={() => zoomTil(zoom * STEG)}>+</button>
+            <button type="button" onClick={visHele}>Hele treet</button>
+            <button type="button" onClick={midtstill}>Til midten</button>
+          </div>
           {valgt && <Notat valgt={valgt} personer={personer} historie={historie} bilder={bilder} lukk={lukkNotat} />}
         </div>
       </div>
