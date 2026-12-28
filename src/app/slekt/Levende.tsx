@@ -34,6 +34,8 @@ const harInfo = ({ person: p, slektning: s, sosialt, fodt }: Valgt) =>
 type Felles = {
   /** Numrene til paret på toppen. */
   topp: [number, number];
+  /** Familien som henger på kortet til forfaren med dette nummeret. */
+  gren: (nr?: number) => Familie | undefined;
   person: (id?: number) => Person | undefined;
   forfar: (nr: number) => Person | undefined;
   lukket: Set<string>;
@@ -97,12 +99,33 @@ function Foreldre({ nr, f }: { nr: number; f: Felles }) {
   );
 }
 
-function Ledd({ p, sti, f }: { p: Slektning; sti: string; f: Felles }) {
+/** Familien til en av foreldrene, foldet ut over kortet til barnet deres. */
+function Sidegren({ nr, person, f }: { nr: number; person: number; f: Felles }) {
+  const familie = f.gren(nr)!;
+  return (
+    <div className="sidegren">
+      <ul className="topp-ul"><Ledd p={familie.topp} sti={`g${nr}`} f={{ ...f, topp: familie.nr }} rot bro={person} /></ul>
+    </div>
+  );
+}
+
+/** Knappen som folder familien til foreldrene ut og inn. */
+function KnappGren({ nr, f }: { nr: number; f: Felles }) {
+  const familie = f.gren(nr)!;
+  const apen = f.oppe.has(nr);
+  const antall = medNavn(familie.topp) + utenNavn(familie.topp);
+  return (
+    <button type="button" className="bryter opp" data-opp={nr} aria-expanded={apen} aria-label={`${apen ? "Lukk" : "Åpne"} ${familie.navn}-familien, ${antall} personer`} onClick={(e) => f.byttOpp(nr, e.currentTarget)}>
+      {apen ? "−" : `+ ${familie.navn}`}
+    </button>
+  );
+}
+
+function Ledd({ p, sti, f, rot = sti === "0", bro }: { p: Slektning; sti: string; f: Felles; rot?: boolean; bro?: number }) {
   const barn = kortUnder(p);
   const apen = barn.length > 0 && !f.lukket.has(sti);
   const antall = barn.reduce((n, b) => n + medNavn(b) + utenNavn(b), 0);
   const merknad = (p.barn ?? []).find((b) => !b.navn && !b.antall);
-  const rot = sti === "0";
   const kort = p.navn
     ? <Kort f={f} v={{ nokkel: sti, navn: p.navn, rolle: p.rel, person: f.person(p.person), slektning: p, sosialt: p.sosialt, fodt: p.fodt, alder: p.alder }} d={p.d ?? p.alder} ansikt={p.ansikt} klasse={`${p.d ? "borte" : ""}${p.rel ? "" : " meg"}`}
         ekstra={[p.partner && !visPar(p) ? `Gift med ${p.partner.navn}` : "", p.usikker ?? ""].filter(Boolean)} />
@@ -110,9 +133,21 @@ function Ledd({ p, sti, f }: { p: Slektning; sti: string; f: Felles }) {
   const make = visPar(p) && p.partner && (
     <Kort f={f} v={{ nokkel: `${sti}m`, navn: p.partner.navn, person: f.person(p.partner.person), sosialt: p.partner.sosialt, fodt: p.partner.fodt, alder: p.partner.alder }} d={p.partner.d ?? p.partner.alder} ansikt={p.partner.ansikt} klasse={p.partner.d ? "borte" : ""} />
   );
+  // Er ektefellen barn i en annen familie, bærer kortet den familien over seg.
+  const makeNr = f.person(p.partner?.person)?.nr;
+  const harGren = !rot && Boolean(make && f.gren(makeNr));
+  const utfoldet = harGren && f.oppe.has(makeNr!);
   const par = (
     <div className="par">
-      {rot ? <><div className="kortboks"><KnappOpp nr={f.topp[0]} f={f} />{kort}</div><div className="kortboks"><KnappOpp nr={f.topp[1]} f={f} />{make}</div></> : <>{kort}{make}</>}
+      {rot ? <><div className="kortboks"><KnappOpp nr={f.topp[0]} f={f} />{kort}</div><div className="kortboks"><KnappOpp nr={f.topp[1]} f={f} />{make}</div></> : <>
+        {kort}
+        {harGren ? (
+          <div className="medgren">
+            <div className="kortboks"><KnappGren nr={makeNr!} f={f} />{make}</div>
+            {utfoldet && <Sidegren nr={makeNr!} person={p.partner!.person!} f={f} />}
+          </div>
+        ) : make}
+      </>}
       {barn.length > 0 && (
         <button type="button" className="bryter" data-sti={sti} aria-expanded={apen} aria-label={`${apen ? "Lukk" : "Åpne"} grenen under ${p.navn}, ${antall} etterkommere`} onClick={(e) => f.bytt(sti, e.currentTarget)}>
           {apen ? "−" : `+ ${antall}`}
@@ -121,12 +156,17 @@ function Ledd({ p, sti, f }: { p: Slektning; sti: string; f: Felles }) {
     </div>
   );
   return (
-    <li className={[rot && "rotledd", visPar(p) && "gift", barn.length && "gren", apen && "harbarn"].filter(Boolean).join(" ") || undefined}>
+    <li className={[rot && "rotledd", visPar(p) && "gift", barn.length && "gren", apen && "harbarn", utfoldet && "utfoldet"].filter(Boolean).join(" ") || undefined}>
       {rot
         ? <div className="rot"><div className="opphav">{f.topp.map((n) => <div key={n}><Foreldre nr={n} f={f} /></div>)}</div>{par}</div>
         : par}
       {merknad && <p className="merknad">{merknad.tom}</p>}
-      {apen && <ul>{barn.map((b, i) => <Ledd key={b.navn ?? b.tom} p={b} sti={`${sti}-${i}`} f={f} />)}</ul>}
+      {apen && (
+        <ul>
+          {bro !== undefined && <li className="bro" aria-hidden="true"><span /></li>}
+          {barn.map((b, i) => (bro === undefined || b.person !== bro) && <Ledd key={b.navn ?? b.tom} p={b} sti={`${sti}-${i}`} f={f} />)}
+        </ul>
+      )}
     </li>
   );
 }
@@ -134,35 +174,39 @@ function Ledd({ p, sti, f }: { p: Slektning; sti: string; f: Felles }) {
 type Oppslag = { personer: Person[]; historie: Hendelse[]; bilder: Record<string, Slektsbilde> };
 
 export default function Levende({ familier, ...oppslag }: { familier: Familie[] } & Oppslag) {
-  const [valgt, setValgt] = useState(familier[0]);
   return (
     <section className="levende">
       <div className="wrap">
         <h2>Slekta fra 1700-tallet til i dag</h2>
-        <div className="familier" role="group" aria-label="Velg familie">
-          {familier.map((x) => (
-            <button key={x.navn} type="button" aria-pressed={x === valgt} onClick={() => setValgt(x)}>
-              {x.navn} <small>{medNavn(x.topp)} navn</small>
-            </button>
-          ))}
-        </div>
       </div>
-      <Kart key={valgt.navn} familie={valgt} {...oppslag} />
+      <Kart familie={familier[0]} grener={familier.slice(1)} {...oppslag} />
+      <div className="wrap"><p className="ingress">Mangler det noen, eller er noe feil? Si fra til Andreas.</p></div>
     </section>
   );
 }
 
-function Kart({ familie: { topp, nr }, personer, historie, bilder }: { familie: Familie } & Oppslag) {
+function Kart({ familie: { topp, nr }, grener: sidegrener, personer, historie, bilder }: { familie: Familie; grener: Familie[] } & Oppslag) {
+  // En familie henger på kortet til barnet sitt: er paret på toppen nr 18 og 19, er barnet nr 9.
+  const vedKort = new Map(sidegrener.map((g) => [Math.floor(g.nr[0] / 2), g]));
   const alle = grener(topp);
+  const familier = [topp, ...sidegrener.map((g) => g.topp)];
+  const antallAlle = familier.reduce((n, t) => n + medNavn(t) + utenNavn(t), 0);
+  const navnAlle = familier.reduce((n, t) => n + medNavn(t), 0);
   const aner = new Map(personer.filter((p) => p.nr).map((p) => [p.nr!, p]));
   const medForeldre = [...aner.keys()].filter((n) => {
     if (!aner.has(2 * n) && !aner.has(2 * n + 1)) return false;
-    let x = n;
-    while (x > nr[1]) x = Math.floor(x / 2);
-    return nr.includes(x);
+    if (vedKort.has(n)) return true;
+    const topper = [nr, ...sidegrener.map((g) => g.nr)].flat();
+    for (let x = n; x > 0; x = Math.floor(x / 2)) if (topper.includes(x)) return true;
+    return false;
   });
   // Starter med grenen til Andreas og Magnus og ett ledd opp. Resten åpnes ledd for ledd.
-  const [lukket, setLukket] = useState(() => new Set(alle.filter(({ sti, p }) => !harMeg(p) && (p.tre || sti.split("-").length === 2)).map(({ sti }) => sti)));
+  const grenStier = [...vedKort].flatMap(([barn, g]) => grener(g.topp, `g${barn}`).map(({ sti }) => sti));
+  const [lukket, setLukket] = useState(() => new Set([
+    ...alle.filter(({ sti, p }) => !harMeg(p) && (p.tre || sti.split("-").length === 2)).map(({ sti }) => sti),
+    // Sidegrenene viser bare paret og barna deres til å begynne med.
+    ...grenStier.filter((sti) => sti.includes("-")),
+  ]));
   const [oppe, setOppe] = useState(() => new Set(nr));
   const [valgt, setValgt] = useState<Valgt | null>(null);
 
@@ -188,7 +232,11 @@ function Kart({ familie: { topp, nr }, personer, historie, bilder }: { familie: 
   function byttOpp(nr: number, knapp: HTMLElement) {
     husk(`[data-opp="${nr}"]`, knapp);
     const ny = new Set(oppe);
-    if (!ny.delete(nr)) ny.add(nr);
+    if (!ny.delete(nr)) {
+      // Én familie om gangen, ellers legger de seg oppå hverandre i radene.
+      if (vedKort.has(nr)) for (const n of vedKort.keys()) ny.delete(n);
+      ny.add(nr);
+    }
     setOppe(ny);
   }
 
@@ -206,6 +254,68 @@ function Kart({ familie: { topp, nr }, personer, historie, bilder }: { familie: 
   }
 
   useLayoutEffect(() => rulle.current?.focus({ preventScroll: true }), []);
+
+  /** Hvert ledd er én rad: alle kortene i samme generasjon får høyden til det høyeste. */
+  useLayoutEffect(() => {
+    const r = rulle.current;
+    if (!r) return;
+    const rader = new Map<number, HTMLElement[]>();
+    const sett = (ledd: number, ul: HTMLElement) => rader.set(ledd, [...(rader.get(ledd) ?? []), ul]);
+    /** Går gjennom treet og gir hver rad nummeret til leddet sitt. */
+    const gaa = (ul: HTMLElement, ledd: number) => {
+      sett(ledd, ul);
+      for (const li of ul.children) {
+        if (!(li instanceof HTMLElement) || li.classList.contains("bro")) continue;
+        // forfedrene står over, ett ledd for hver liste
+        for (const opp of li.querySelectorAll<HTMLElement>(":scope > .opphav > div > ul.opp, :scope > ul.opp")) gaa(opp, ledd - 1);
+        // en utfoldet familie starter ett ledd over kortet den henger på
+        for (const side of li.querySelectorAll<HTMLElement>(":scope > .par > .medgren > .sidegren > ul")) gaa(side, ledd - 1);
+        for (const ned of li.querySelectorAll<HTMLElement>(":scope > ul:not(.opp)")) gaa(ned, ledd + 1);
+      }
+    };
+    const topp = r.querySelector<HTMLElement>(".stamtre > ul");
+    if (!topp) return;
+    for (const u of r.querySelectorAll<HTMLElement>("ul")) u.style.removeProperty("--kh");
+    gaa(topp, 0);
+    for (const [, lister] of rader) {
+      let h = 0;
+      for (const ul of lister) for (const k of ul.querySelectorAll<HTMLElement>(":scope > li > .par .navn, :scope > li > .kortboks > .navn")) h = Math.max(h, k.offsetHeight);
+      if (h) for (const ul of lister) ul.style.setProperty("--kh", `${h}px`);
+    }
+  });
+
+  /** En utfoldet familie skal stå i takt med resten: søskenraden på samme rad som ektefellen,
+      og raden over får luft nok til at familien får plass. */
+  useLayoutEffect(() => {
+    const r = rulle.current;
+    if (!r) return;
+    const z = naZoom.current || 1;
+    const topp = (el: Element) => el.getBoundingClientRect().top / z;
+    const grener = [...r.querySelectorAll<HTMLElement>(".sidegren")];
+    // Nullstiller alt først, ellers måles det på et oppsett denne koden selv har endret.
+    for (const u of r.querySelectorAll<HTMLElement>("ul")) u.style.removeProperty("--luft");
+    for (const s of grener) (s.firstElementChild as HTMLElement).style.transform = "none";
+    const flytt = grener.map((s) => {
+      const kort = s.parentElement?.querySelector(":scope > .kortboks > .navn");
+      const sosken = s.querySelector("li.bro")?.parentElement?.querySelector(":scope > li:not(.bro) .navn");
+      return kort && sosken ? Math.round(topp(kort) - topp(sosken)) : 0;
+    });
+    grener.forEach((s, i) => { if (flytt[i]) (s.firstElementChild as HTMLElement).style.transform = `translateY(${flytt[i]}px)`; });
+
+    // Familien tar plass til høyre. Forfedrene over må flytte like mye til venstre for å stå over sine egne barn.
+    for (const li of r.querySelectorAll<HTMLElement>("li")) li.style.removeProperty("--skjev");
+    const skjev = new Map<HTMLElement, number>();
+    for (const li of r.querySelectorAll<HTMLElement>("li")) li.style.removeProperty("--gren");
+    for (const s of grener) {
+      const bredde = s.offsetWidth + parseFloat(getComputedStyle(s.parentElement!).gap || "0");
+      s.closest("li")?.style.setProperty("--gren", `${Math.round(bredde)}px`);
+      for (let li = s.closest("li")?.parentElement?.closest("li"); li; li = li.parentElement?.closest("li")) {
+        if (li.closest(".sidegren")) break;
+        skjev.set(li, (skjev.get(li) ?? 0) + bredde / 2);
+      }
+    }
+    for (const [li, v] of skjev) li.style.setProperty("--skjev", `${Math.round(v)}px`);
+  });
 
   /** Punktet i treet (fx, fy) skal ligge på (x, y) på skjermen etter zoomingen. */
   function fest() {
@@ -245,10 +355,12 @@ function Kart({ familie: { topp, nr }, personer, historie, bilder }: { familie: 
     let klyp: { avstand: number; zoom: number } | null = null;
     const mal = ([a, b]: TouchList | Touch[]) => ({ avstand: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 });
     const hjul = (e: WheelEvent) => {
-      if (!e.ctrlKey && !e.metaKey) return;
+      // Hjulet zoomer, slik det gjør i andre slektskart. Sideveis rulling får flytte treet.
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       e.preventDefault();
-      // Et hakk på musehjulet er rundt 100, klyp gir små tall.
-      zoomer(naZoom.current * Math.exp(-Math.max(-25, Math.min(25, e.deltaY)) / 100), { x: e.clientX, y: e.clientY });
+      // Et hakk på musehjulet er rundt 100, klyp gir små tall. Hjulet skal gå roligere enn klypen.
+      const fart = e.ctrlKey || e.metaKey ? 100 : 320;
+      zoomer(naZoom.current * Math.exp(-Math.max(-25, Math.min(25, e.deltaY)) / fart), { x: e.clientX, y: e.clientY });
     };
     const start = (e: TouchEvent) => { klyp = e.touches.length === 2 ? { avstand: mal(e.touches).avstand, zoom: naZoom.current } : null; };
     const flytt = (e: TouchEvent) => {
@@ -343,6 +455,7 @@ function Kart({ familie: { topp, nr }, personer, historie, bilder }: { familie: 
     person: (id) => (id === undefined ? undefined : personer.find((p) => p.id === id)),
     forfar: (nr) => aner.get(nr),
     topp: nr, lukket, oppe, valgt: valgt?.nokkel, bytt, byttOpp,
+    gren: (n) => (n === undefined ? undefined : vedKort.get(n)),
     velg: (v) => setValgt(valgt?.nokkel === v.nokkel ? null : v),
   };
 
@@ -350,16 +463,16 @@ function Kart({ familie: { topp, nr }, personer, historie, bilder }: { familie: 
     <>
       <div className="wrap">
         <p className="ingress">
-          Dra treet dit du vil, eller bruk piltastene. Zoom med + og −, eller klyp med to fingre. Trykk på et kort med «i» for å lese notatet. Grå kort er de som er døde. Vi vet om minst {medNavn(topp) + utenNavn(topp)} etterkommere av {topp.navn!.split(" ")[0]} og {topp.partner!.navn.split(" ")[0]} som trolig lever i dag, og har navnet på {medNavn(topp)}. Dødslistene på nett stopper i 2017.
+          Dra treet dit du vil, eller bruk piltastene. Zoom med hjulet, med + og −, eller klyp med to fingre. Trykk på et kort med «i» for å lese notatet, og på «+ {sidegrener.map((g) => g.navn).join("» eller «+ ")}» for å folde ut den familien over kortet den hører til. Grå kort er de som er døde. Vi vet om minst {antallAlle} etterkommere som trolig lever i dag, og har navnet på {navnAlle}. Dødslistene på nett stopper i 2017.
         </p>
         <div className="styring">
-          <button type="button" className="btn ghost" disabled={lukket.size === 0 && medForeldre.every((n) => oppe.has(n))} onClick={() => { setLukket(new Set()); setOppe(new Set(medForeldre)); }}>Åpne alle grener</button>
-          <button type="button" className="btn ghost" onClick={() => { setLukket(new Set(alle.filter(({ p }) => p.tre).map(({ sti }) => sti))); setOppe(new Set()); }}>Lukk grenene</button>
+          <button type="button" className="btn ghost" disabled={lukket.size === 0 && medForeldre.every((n) => oppe.has(n))} onClick={() => { setLukket(new Set()); setOppe(new Set(medForeldre.filter((n) => !vedKort.has(n) || oppe.has(n)))); }}>Åpne alle grener</button>
+          <button type="button" className="btn ghost" onClick={() => { setLukket(new Set([...alle.filter(({ p }) => p.tre).map(({ sti }) => sti), ...grenStier.filter((sti) => sti.includes("-"))])); setOppe(new Set()); }}>Lukk grenene</button>
         </div>
       </div>
       <div className="wrap vid">
         <div className="kartflate" onKeyDown={taster}>
-          <div className="rulle" ref={rulle} tabIndex={0} role="region" aria-label="Slektstre. Bruk piltastene for å flytte deg, og pluss og minus for å zoome." onPointerEnter={(e) => e.pointerType === "mouse" && taPiltastene()} onPointerDown={ned} onPointerMove={flytt} onPointerUp={slipp} onPointerCancel={slipp}>
+          <div className="rulle" ref={rulle} tabIndex={0} role="region" aria-label="Slektstre. Bruk piltastene for å flytte deg, og pluss og minus for å zoome. Musehjulet zoomer." onPointerEnter={(e) => e.pointerType === "mouse" && taPiltastene()} onPointerDown={ned} onPointerMove={flytt} onPointerUp={slipp} onPointerCancel={slipp}>
             <div className="stamtre" style={{ "--n": bredde(topp, lukket), "--z": zoom } as CSSProperties}>
               <ul className="topp-ul"><Ledd p={topp} sti="0" f={f} /></ul>
             </div>
@@ -374,7 +487,6 @@ function Kart({ familie: { topp, nr }, personer, historie, bilder }: { familie: 
           {valgt && <Notat valgt={valgt} personer={personer} historie={historie} bilder={bilder} lukk={lukkNotat} />}
         </div>
       </div>
-      <div className="wrap"><p className="ingress">Mangler det noen, eller er noe feil? Si fra til Andreas.</p></div>
     </>
   );
 }
