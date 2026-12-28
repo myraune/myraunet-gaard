@@ -39,6 +39,7 @@ export type Fortelling = {
   bilder: string[];
 };
 /** En som lever i dag, eller avdøde foreldre som binder dem sammen. Bare "tom" når vi mangler navnet. */
+export type Lenke = { t: string; u: string };
 export type Slektning = {
   navn?: string;
   tom?: string;
@@ -46,7 +47,7 @@ export type Slektning = {
   antall?: number;
   /** Hva personen er for Andreas og Magnus. */
   rel?: string;
-  partner?: { navn: string; d?: string; ansikt?: string; person?: number };
+  partner?: { navn: string; d?: string; ansikt?: string; person?: number; sosialt?: Lenke[] };
   /** Id i "personer", når vi vet mer enn det som står på kortet. */
   person?: number;
   /** Toppen av en hovedgren, som kan lukkes samlet. */
@@ -54,7 +55,9 @@ export type Slektning = {
   /** Leveår for dem som er døde. */
   d?: string;
   /** Året og avisa der navnet sist er funnet. */
-  sist?: { t: string; u: string };
+  sist?: Lenke;
+  /** Profiler på sosiale medier. */
+  sosialt?: Lenke[];
   /** Hvorfor koblingen ikke er sikker. */
   usikker?: string;
   ansikt?: string;

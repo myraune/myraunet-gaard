@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
-import type { Hendelse, Person, Slektning, Slektsbilde } from "@/lib/slekt";
+import type { Hendelse, Lenke, Person, Slektning, Slektsbilde } from "@/lib/slekt";
 import { Album, Kilder, levetid, linje, slektskap } from "./deler";
 
 /** Kortet det gjelder. Etterkommere har "slektning", forfedre har bare "person". */
-export type Valgt = { nokkel: string; navn: string; rolle?: string; person?: Person; slektning?: Slektning };
+export type Valgt = { nokkel: string; navn: string; rolle?: string; person?: Person; slektning?: Slektning; sosialt?: Lenke[] };
 
 export default function Notat({ valgt, personer, historie, bilder, lukk }: { valgt: Valgt; personer: Person[]; historie: Hendelse[]; bilder: Record<string, Slektsbilde>; lukk: () => void }) {
   const boks = useRef<HTMLElement>(null);
@@ -28,9 +28,10 @@ export default function Notat({ valgt, personer, historie, bilder, lukk }: { val
         {p && (p.f || p.fs) && <><dt>Født</dt><dd>{linje(p.f, p.fs)}</dd></>}
         {p && (p.d || p.ds) && <><dt>Død</dt><dd>{linje(p.d, p.ds)}</dd></>}
         {!p && s?.d && <><dt>Levde</dt><dd>{s.d}</dd></>}
-        {s?.partner && <><dt>Gift med</dt><dd>{s.partner.navn}</dd></>}
+        {s?.partner && <><dt>Gift med</dt><dd>{s.partner.navn}{s.partner.sosialt && <> <Kilder kilder={s.partner.sosialt} /></>}</dd></>}
         {barn.length > 0 && <><dt>Barn i treet</dt><dd>{barn.map((b) => b.navn).join(", ")}</dd></>}
       </dl>
+      {valgt.sosialt && <><h4>Sosiale medier</h4><Kilder kilder={valgt.sosialt} /></>}
       {p?.merk && <p>{p.merk}</p>}
       {s?.usikker && <p>{s.usikker}. Dette er ikke bekreftet.</p>}
       {hendelser.length > 0 && <><h4>År for år</h4><dl>{hendelser.map((h) => <div key={h.ar} style={{ display: "contents" }}><dt>{h.ar}</dt><dd>{h.tekst}</dd></div>)}</dl></>}
