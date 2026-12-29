@@ -101,6 +101,10 @@ const garden: { tittel: string; bilder: Bilde[] }[] = [
     { fil: "garden/1970-fjoset", b: 382, h: 516, alt: "Kyr på bås i fjøset", tekst: "Myraunet Gård, 1970- og 80-tallet" },
     { fil: "garden/1970-matpause", b: 440, h: 508, alt: "Matpause på jordet ved traktoren", tekst: "Myraunet Gård, 1970- og 80-tallet" },
   ] },
+  { tittel: "Fra lufta i 2000", bilder: [
+    { fil: "garden/2000-flyfoto-myraunet", b: 2000, h: 1417, alt: "Flyfoto av Myraunet med de røde låvene, det hvite hovedhuset og lia bak", tekst: "Myraunet fra lufta, 2000" },
+    { fil: "garden/2000-flyfoto-kvamdalen", b: 2000, h: 1420, alt: "Flyfoto av nabotunet i Kvamdalen, med jordene og skogen bak", tekst: "Nabotunet i Kvamdalen fra lufta, 2000" },
+  ] },
 ];
 
 // Ganget med 10 fordi flex-grow under 1 ikke fyller hele bredden.
