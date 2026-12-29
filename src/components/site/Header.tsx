@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { VB_SKRIFT } from "./symbols";
-import { allPages, nav, site } from "@/lib/content";
+import { allPages, site } from "@/lib/content";
 
 export default function Header() {
   const pathname = usePathname();
@@ -19,7 +19,7 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Mobilmenyen er en <details> og lukker seg ikke av seg selv når man bytter side.
+  // Menyen er en <details> og lukker seg ikke av seg selv når man bytter side.
   useEffect(() => {
     if (menu.current) menu.current.open = false;
   }, [pathname]);
@@ -35,18 +35,8 @@ export default function Header() {
   return (
     <header id="top" className={[home && "home", scrolled && "scrolled"].filter(Boolean).join(" ")}>
       <div className="wrap bar">
-        <Link className="brand" href="/" aria-label={`${site.name}, til toppen av forsiden`} onClick={tilToppen}>
-          <svg viewBox={VB_SKRIFT} aria-hidden="true"><use href="#skrift" /></svg>
-        </Link>
-        <nav aria-label="Hovedmeny">
-          {nav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
         <details className="menu" ref={menu}>
-          <summary>Meny</summary>
+          <summary><i className="burger" aria-hidden="true" /><span>Meny</span></summary>
           <nav className="panel" aria-label="Alle sider">
             {allPages.map((item) => (
               <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
@@ -55,6 +45,10 @@ export default function Header() {
             ))}
           </nav>
         </details>
+        <Link className="brand" href="/" aria-label={`${site.name}, til toppen av forsiden`} onClick={tilToppen}>
+          <svg viewBox={VB_SKRIFT} aria-hidden="true"><use href="#skrift" /></svg>
+        </Link>
+        <Link className="btn liten" href="/kontakt">Sjekk dato</Link>
       </div>
     </header>
   );
