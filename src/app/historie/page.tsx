@@ -103,7 +103,7 @@ const garden: { tittel: string; bilder: Bilde[] }[] = [
   ] },
   { tittel: "Fra lufta i 2000", bilder: [
     { fil: "garden/2000-flyfoto-myraunet", b: 2000, h: 1417, alt: "Flyfoto av Myraunet med de røde låvene, det hvite hovedhuset og lia bak", tekst: "Myraunet fra lufta, 2000" },
-    { fil: "garden/2000-flyfoto-kvamdalen", b: 2000, h: 1420, alt: "Flyfoto av nabotunet i Kvamdalen, med jordene og skogen bak", tekst: "Nabotunet i Kvamdalen fra lufta, 2000" },
+    { fil: "garden/2000-flyfoto-kvamdalen", b: 2000, h: 1420, alt: "Flyfoto av Myraunet sett fra en annen kant, med jordene og skogen bak", tekst: "Myraunet fra en annen kant, 2000" },
   ] },
 ];
 
