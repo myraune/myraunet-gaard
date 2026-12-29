@@ -43,7 +43,7 @@ header.home:not(.scrolled) .brand{visibility:hidden}
 header.home:not(.scrolled) .menu summary{color:#fbfaf5;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 header.home:not(.scrolled) .btn.liten{background:rgba(251,250,245,.95);color:var(--ink)}
 header.home:not(.scrolled) .btn.liten:hover{background:#fff}
-header.home.scrolled{background:rgba(251,250,245,.94);backdrop-filter:blur(8px)}
+header.home.scrolled{background:rgba(251,250,245,.94);backdrop-filter:blur(8px);color:var(--ink)}
 /* For smalt til at navnet kan stå midtstilt uten å treffe knappen. */
 @media (max-width:760px){
   .brand{position:static;transform:none}
