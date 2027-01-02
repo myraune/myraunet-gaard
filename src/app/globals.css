@@ -242,6 +242,8 @@ section:not(.paper) + .slutt{padding-top:0}
 .tid .years div{display:block;padding-top:14px}
 .tid .years b{display:block;font-size:26px;margin-bottom:10px;white-space:nowrap}
 .tid .years p{font-size:15px;line-height:1.5}
+.galleri-hode{margin-bottom:24px}
+.galleri-hode p{margin:8px 0 0;color:var(--mute)}
 .foto-rad{display:flex;gap:10px;align-items:flex-start}
 .foto{display:block;min-width:0;padding:0;border:0;background:none;border-radius:5px;overflow:hidden;cursor:zoom-in}
 .foto img{display:block;width:100%;height:auto;transition:transform .6s ease}

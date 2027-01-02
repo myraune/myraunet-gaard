@@ -17,6 +17,96 @@
    1800
   ]
  },
+ "/bilder/furutoppen/baal-i-sno.jpg": {
+  "b": 1500,
+  "h": 2000,
+  "w": [
+   640,
+   1280,
+   1500
+  ]
+ },
+ "/bilder/furutoppen/hytta-bak-furua.jpg": {
+  "b": 2000,
+  "h": 1500,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/furutoppen/hytta-i-skogen.jpg": {
+  "b": 2000,
+  "h": 1500,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/furutoppen/hytta-kveldssol.jpg": {
+  "b": 2000,
+  "h": 1500,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/furutoppen/sno-solnedgang.jpg": {
+  "b": 2000,
+  "h": 1500,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/furutoppen/solnedgang-furu.jpg": {
+  "b": 2000,
+  "h": 1500,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/furutoppen/spisebord.jpg": {
+  "b": 2000,
+  "h": 1500,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/furutoppen/stua.jpg": {
+  "b": 2000,
+  "h": 1500,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/furutoppen/vedstabel.jpg": {
+  "b": 2000,
+  "h": 1500,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/furutoppen/vinterutsikt.jpg": {
+  "b": 1500,
+  "h": 2000,
+  "w": [
+   640,
+   1280,
+   1500
+  ]
+ },
  "/bilder/gaarden-skilt.jpg": {
   "b": 1800,
   "h": 1200,
@@ -112,6 +202,50 @@
  "/bilder/garden/2000-flyfoto-myraunet.jpg": {
   "b": 2000,
   "h": 1417,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/garden/dalen-sommer.jpg": {
+  "b": 2000,
+  "h": 1500,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/garden/nordlys.jpg": {
+  "b": 2000,
+  "h": 1500,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/garden/regnbue.jpg": {
+  "b": 2000,
+  "h": 1500,
+  "w": [
+   640,
+   1280,
+   1800
+  ]
+ },
+ "/bilder/garden/traktor-i-sno.jpg": {
+  "b": 1200,
+  "h": 1600,
+  "w": [
+   640,
+   1200
+  ]
+ },
+ "/bilder/garden/tunet-vinterkveld.jpg": {
+  "b": 2000,
+  "h": 1500,
   "w": [
    640,
    1280,

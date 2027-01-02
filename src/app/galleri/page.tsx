@@ -5,7 +5,7 @@ import { meta } from "@/lib/seo";
 
 export const metadata = meta({
   tittel: "Bilder fra gården",
-  beskrivelse: "Bilder av Gildesalen, Grisehuset og tunet på Myraunet Gård på Frosta, sommer og vinter.",
+  beskrivelse: "Bilder av Gildesalen, Grisehuset og tunet på Myraunet Gård på Frosta, og hytta Furutoppen i skogen.",
   sti: "/galleri",
   bilde: "/bilder/gildesalen-langbord.jpg",
   alt: "Langbord med markblomster i Gildesalen",
@@ -18,7 +18,7 @@ export default function GalleriPage() {
         sti="/galleri"
         navn="Galleri"
         tittel="Bilder fra gården"
-        tekst="Sommer og vinter, ute på tunet og inne i lokalene. Trykk på et bilde for å se det stort."
+        tekst="Lokalene og tunet, hytta på Furutoppen og gården året rundt. Trykk på et bilde for å se det stort."
       />
       <section className="tett">
         <div className="wrap">
@@ -45,14 +45,64 @@ export default function GalleriPage() {
                 { src: "/bilder/grisehuset.jpg", alt: "Grisehuset med bord i hestesko" },
                 { src: "/img/bord-nummer.jpg", alt: "Bordnummer og blomster" },
               ],
+            ]}
+          />
+        </div>
+      </section>
+      <section className="tett">
+        <div className="wrap">
+          <div className="galleri-hode">
+            <h2>Furutoppen</h2>
+            <p>Hytta vår i skogen, med utsikt mot fjorden.</p>
+          </div>
+          <Gallery
+            rader={[
+              [
+                { src: "/bilder/furutoppen/hytta-kveldssol.jpg", alt: "Hytta på Furutoppen i kveldssol" },
+                { src: "/bilder/furutoppen/stua.jpg", alt: "Stua med store vinduer mot skogen" },
+              ],
+              [
+                { src: "/bilder/furutoppen/vinterutsikt.jpg", alt: "Utsikt fra stolen ved vinduet mot snødekt skog" },
+                { src: "/bilder/furutoppen/spisebord.jpg", alt: "Spisebordet ved vinduene" },
+                { src: "/bilder/furutoppen/baal-i-sno.jpg", alt: "Bål i snøen ved solnedgang" },
+              ],
+              [
+                { src: "/bilder/furutoppen/vedstabel.jpg", alt: "Vedstabel og furuer i kveldslys" },
+                { src: "/bilder/furutoppen/hytta-i-skogen.jpg", alt: "Hytta mellom furuene" },
+                { src: "/bilder/furutoppen/sno-solnedgang.jpg", alt: "Snø utenfor hytta mens sola går ned" },
+              ],
+              [
+                { src: "/bilder/furutoppen/solnedgang-furu.jpg", alt: "Solnedgang bak en furu" },
+                { src: "/bilder/furutoppen/hytta-bak-furua.jpg", alt: "Hytta sett fra furua ved veggen" },
+              ],
+            ]}
+          />
+        </div>
+      </section>
+      <section className="tett">
+        <div className="wrap">
+          <div className="galleri-hode">
+            <h2>Gården året rundt</h2>
+            <p>Tunet, husene og dalen.</p>
+          </div>
+          <Gallery
+            rader={[
+              [
+                { src: "/bilder/garden/tunet-vinterkveld.jpg", alt: "Tunet en vinterkveld med lys i vinduene" },
+                { src: "/bilder/garden/regnbue.jpg", alt: "Regnbue over gården" },
+              ],
               [
                 { src: "/bilder/gaarden-skilt.jpg", alt: "Skiltet Myraunet Gård på plenen om sommeren" },
-                { src: "/img/tun-folk.jpg", alt: "Folk samlet på tunet foran våningshuset" },
                 { src: "/bilder/hovedhuset-trapp.jpg", alt: "Steintrappen opp til det hvite våningshuset, med hunden på toppen" },
+                { src: "/bilder/stabburet.jpg", alt: "Det røde stabburet" },
+              ],
+              [
+                { src: "/bilder/garden/nordlys.jpg", alt: "Nordlys over taket" },
+                { src: "/bilder/garden/traktor-i-sno.jpg", alt: "Traktor i snøen ved den røde låven" },
+                { src: "/bilder/garden/dalen-sommer.jpg", alt: "Driftsbygningen og åsen bak om sommeren" },
               ],
               [
                 { src: "/bilder/tun-vinter.jpg", alt: "Tunet i snø med lysslynger" },
-                { src: "/bilder/stabburet.jpg", alt: "Det røde stabburet" },
                 { src: "/bilder/vinter-kveld.jpg", alt: "Gården i snø ved blåtimen" },
               ],
             ]}
